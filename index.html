@@ -3,33 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>咩都有艺术小组 · Miedou Art Group</title>
-<style>
-:root{--bg:#f4f2ed;--fg:#1a1a18;--muted:#8a877f;--line:#d8d5cd}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{background:var(--bg);color:var(--fg);font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",Georgia,"Times New Roman",serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh}
-header{display:flex;justify-content:space-between;align-items:center;padding:28px 40px}
-.brand{font-size:14px;letter-spacing:.12em}
-.lang{display:flex;gap:10px;font-size:13px;letter-spacing:.08em}
-.lang button{background:none;border:none;cursor:pointer;font:inherit;color:var(--muted);padding:2px 0;border-bottom:1px solid transparent}
-.lang button.active{color:var(--fg);border-bottom-color:var(--fg)}
-main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 40px;max-width:900px;width:100%}
-.title{font-size:clamp(38px,7vw,82px);line-height:1.12;letter-spacing:.02em}
-.subtitle{margin-top:22px;font-size:clamp(15px,2vw,19px);color:var(--muted);letter-spacing:.04em}
-.rule{width:46px;height:1px;background:var(--fg);margin:34px 0 0}
-footer{padding:28px 40px;font-size:12px;color:var(--muted);letter-spacing:.05em;display:flex;justify-content:space-between;width:100%}
-@media(max-width:600px){header,footer{padding:22px}main{padding:0 22px}}
-</style>
+<title>咩都有艺术小组 · omnihere.art</title>
+<meta name="description" content="咩都有艺术小组 / Omni-here Art Group — 一个流动于粤港澳大湾区的艺术小组">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<header><div class="brand" id="brand">咩都有艺术小组</div><div class="lang"><button id="btn-zh" class="active" onclick="setLang('zh')">中</button><button id="btn-en" onclick="setLang('en')">EN</button></div></header>
-<main><div class="title" id="title">网站正在建设</div><div class="subtitle" id="subtitle">一些东西正在慢慢生长，敬请期待。</div><div class="rule"></div></main>
-<footer><span id="foot-left">© 咩都有艺术小组</span><span>omnihere.art</span></footer>
-<script>
-var I={zh:{b:'咩都有艺术小组',t:'网站正在建设',s:'一些东西正在慢慢生长，敬请期待。',f:'© 咩都有艺术小组'},en:{b:'Miedou Art Group',t:'Website Under Construction',s:'Something is slowly taking shape. Stay tuned.',f:'© Miedou Art Group'}};
-function setLang(l){var d=I[l];document.getElementById('brand').textContent=d.b;document.getElementById('title').textContent=d.t;document.getElementById('subtitle').textContent=d.s;document.getElementById('foot-left').textContent=d.f;document.getElementById('btn-zh').className=l==='zh'?'active':'';document.getElementById('btn-en').className=l==='en'?'active':'';document.documentElement.lang=l;document.title=d.b+' · '+d.t;try{localStorage.setItem('olang',l)}catch(e){}}
-setLang(localStorage.getItem('olang')||'zh');
-</script>
+
+<header>
+  <div class="brand">
+    <span id="brand-name">咩都有艺术小组</span>
+    <small id="brand-sub">一个流动于粤港澳大湾区的艺术小组</small>
+  </div>
+  <div class="nav-right">
+    <nav class="nav-links">
+      <a href="#/" id="nav-index">索引</a>
+      <a href="#/about" id="nav-about">关于</a>
+      <a href="#/contact" id="nav-contact">联系</a>
+    </nav>
+    <div class="lang">
+      <button id="btn-zh" class="active">中</button><span class="sep">/</span><button id="btn-en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<footer>
+  <span id="foot-left">© 咩都有艺术小组</span>
+  <span id="foot-right">omnihere.art</span>
+</footer>
+
+<script src="assets/content.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>
