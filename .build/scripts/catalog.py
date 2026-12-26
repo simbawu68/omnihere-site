@@ -114,20 +114,26 @@ def unified_sections(base_lines, cat):
 def unified_projects(base_projects, base_lines, cat, resolve_thumb=None):
     sec_titles = {L['id']: L['title'] for L in base_lines}
     sec_titles.update({int(es['id']): es['title_zh'] for es in cat.get('extra_sections', [])})
+    # Section membership overrides edited from the admin UI (pid -> section_id).
+    # Every consumer (home cards/filter, section pages, project crumbs) derives from section_id here.
+    ps_ov = cat.get('project_sections') or {}
     out = []
     for P in base_projects:
         d = dict(P)
+        sid = int(ps_ov.get(str(P['id']), P['line'][0]))
+        sec_t = sec_titles.get(sid, P['line'][1])
         d['desc'] = P['lead']
         d['page'] = P['id'] + '.html'
-        d['section_id'] = P['line'][0]
+        d['section_id'] = sid
+        d['line'] = (sid, sec_t)
         d['sort_date'] = PROJECT_SORT_DATES.get(P['id'], '2024-01-01')
         d['card_date'] = PROJECT_CARD_DATES.get(P['id'], '')
-        d['section_title'] = sec_titles.get(P['line'][0], P['line'][1])
+        d['section_title'] = sec_t
         d['thumb'] = resolve_thumb(P['hero'][0], P['hero'][1]) if resolve_thumb else ''
         d['is_extra'] = False
         out.append(d)
     for ep in cat.get('extra_projects', []):
-        sid = int(ep.get('section_id', 1))
+        sid = int(ps_ov.get(str(ep['id']), ep.get('section_id', 1)))
         thumb = ep.get('thumb', '')
         d = dict(
             id=ep['id'], section_id=sid, title=ep['title_zh'], title_en=ep.get('title_en') or ep['title_zh'],

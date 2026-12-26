@@ -513,7 +513,9 @@ def build():
     G['PROJECT_DATA'] = content_projects.PROJECTS
     sections = catmod.unified_sections(G['LINES'], cat)
     # compute per-section project counts and meta overrides
-    all_projs = catmod.unified_projects(G['PROJECT_DATA'], G['LINES'], cat, resolve_thumb=lambda a, i: IMG_MAP.get((a, i), ''))
+    all_projs = catmod.unified_projects(content_projects.PROJECTS, G['LINES'], cat, resolve_thumb=lambda a, i: IMG_MAP.get((a, i), ''))
+    line_ov = {P['id']: P['line'] for P in all_projs}
+    G['PROJECT_DATA'] = [dict(P, line=line_ov.get(P['id'], P['line'])) for P in content_projects.PROJECTS]
     for S in sections:
         sid = S['id']
         sec_ps = [p for p in all_projs if p['line'][0] == sid]
@@ -684,7 +686,28 @@ def refresh_zh_cards(out_dir, sections, all_projs, cat):
         doc = open(sp, encoding='utf-8').read()
         block = '<!--SECTION_PROJECTS-->' + project_cards_inner(S.get('projects_sorted', []), 'zh') + '<!--/SECTION_PROJECTS-->'
         doc = SEC_PROJS_RE.sub(lambda m: block, doc, count=1)
+        doc = re.sub(r'<section class="sec-projects"[^>]*>',
+                     '<section class="sec-projects" data-sec-id="%d">' % S['id'], doc, count=1)
+        doc = re.sub(r'(<span><b>项目</b>)\s*\d+\s*个(</span>)',
+                     lambda m: m.group(1) + str(len(S.get('projects_sorted', []))) + ' 个' + m.group(2), doc, count=1)
         write(S['page'], doc)
+    # Project page breadcrumb section links always follow current section assignment
+    sec_by_id = {S['id']: S for S in sections}
+    for P in all_projs:
+        sid = P.get('section_id') or P['line'][0]
+        S = sec_by_id.get(int(sid))
+        if not S:
+            continue
+        pp = os.path.join(out_dir, P.get('page') or (P['id'] + '.html'))
+        if not os.path.exists(pp):
+            continue
+        doc = open(pp, encoding='utf-8').read()
+        new_doc = re.sub(
+            r'(<div class="crumb">[\s\S]*?<a href=")line-\d+\.html(">)[^<]*(</a>)',
+            lambda m: m.group(1) + 'line-%d.html' % S['id'] + m.group(2) + html.escape(S['title']) + m.group(3),
+            doc, count=1)
+        if new_doc != doc:
+            write(os.path.basename(pp), new_doc)
 
 def apply_edits():
     edir = os.path.join(BUILD_DIR, 'data', 'edits')

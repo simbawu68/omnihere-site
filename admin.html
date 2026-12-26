@@ -138,6 +138,11 @@ iframe{width:100%;height:100%;border:0;display:block}
           <span style="font-size:12px;color:var(--muted);white-space:nowrap">正在编辑：<b id="cur-page-name"></b> · 页面标题：</span>
           <input id="doc-title" type="text">
         </div>
+        <div class="metabar" id="proj-sec-bar" hidden style="background:#fff8f3;border-color:#edd5c5">
+          <span style="font-size:13px;font-weight:700;white-space:nowrap;color:#c5452c">所属板块：</span>
+          <select id="proj-sec-select" style="min-width:240px;max-width:420px;padding:6px 10px;font-size:14px;border:1px solid var(--line);border-radius:6px;background:#fff"></select>
+          <span style="font-size:12px;color:var(--muted)">修改后点下方「保存并发布」，会自动调整该项目的板块归属、各板块页项目列表与首页筛选。</span>
+        </div>
         <div class="stage-wrap">
           <div class="framebox"><iframe id="frame" title="编辑预览"></iframe></div>
           <aside class="imgpanel">
@@ -382,6 +387,7 @@ iframe{width:100%;height:100%;border:0;display:block}
     catalog.extra_sections = catalog.extra_sections || [];
     catalog.extra_projects = catalog.extra_projects || [];
     catalog.i18n = catalog.i18n || {};
+    catalog.project_sections = catalog.project_sections || {};
     sectionsList = cardIndex.sections.slice();
     projectsList = cardIndex.projects.slice();
   }
@@ -479,6 +485,101 @@ iframe{width:100%;height:100%;border:0;display:block}
     if (i < 0 || j < 0 || j < i) throw new Error('页面缺少卡片标记 ' + openM);
     return html.slice(0, i) + openM + inner + closeM + html.slice(j + closeM.length);
   }
+  function replaceMarkedSafe(html, openM, closeM, inner) {
+    var i = html.indexOf(openM), j = html.indexOf(closeM);
+    if (i < 0 || j < 0 || j < i) return html;
+    return html.slice(0, i) + openM + inner + closeM + html.slice(j + closeM.length);
+  }
+  function fillSectionOptions(sel, selectedVal) {
+    var prev = selectedVal != null ? String(selectedVal) : sel.value;
+    sel.innerHTML = '';
+    sectionsList.slice().sort(function (a, b) { return isIndSec(a) ? 1 : (isIndSec(b) ? -1 : Number(a.id) - Number(b.id)); }).forEach(function (s) {
+      var o = document.createElement('option');
+      o.value = s.id;
+      o.textContent = '板块 ' + adminSecNo(s) + ' · ' + s.title_zh;
+      sel.appendChild(o);
+    });
+    if (prev !== '') sel.value = prev;
+  }
+  function findProjContext(file) {
+    if (!file) return null;
+    var m = file.match(/(?:^|\/)?(p\d+)\.html$/);
+    if (!m) return null;
+    var pid = m[1];
+    var P = projectsList.find(function (p) { return p.id === pid || p.page === pid + '.html'; });
+    if (!P) return null;
+    return { pid: P.id, P: P, isEn: file.indexOf('en/') === 0 };
+  }
+  function syncProjSecBar() {
+    var bar = $('proj-sec-bar');
+    if (!bar) return;
+    var ctx = findProjContext(currentFile);
+    if (!ctx) { bar.hidden = true; return; }
+    fillSectionOptions($('proj-sec-select'), ctx.P.section_id);
+    bar.hidden = false;
+  }
+  function updateCrumbSecDom(root, sec, lang) {
+    if (!root || !root.querySelector) return;
+    var crumb = root.querySelector('.crumb');
+    if (!crumb) return;
+    var links = crumb.querySelectorAll('a');
+    for (var i = 0; i < links.length; i++) {
+      var href = links[i].getAttribute('href') || '';
+      if (/line-\d+/.test(href)) {
+        var p = String(sec.page || ('line-' + sec.id + '.html'));
+        links[i].setAttribute('href', lang === 'zh' ? p : ('/en/' + p.replace(/\.html$/, '')));
+        links[i].textContent = lang === 'zh' ? sec.title_zh : (sec.title_en || sec.title_zh);
+        return;
+      }
+    }
+  }
+  function updateSectionCountDom(doc, secId, count, lang) {
+    var secEl = doc.querySelector('section.sec-projects');
+    if (secEl) secEl.setAttribute('data-sec-id', String(secId));
+    var meta = doc.querySelector('.meta');
+    if (!meta) return;
+    var targetB = null;
+    var bs = meta.querySelectorAll('b');
+    for (var i = 0; i < bs.length; i++) {
+      var tx = bs[i].textContent.trim();
+      if (tx === '项目' || tx === 'Projects') { targetB = bs[i]; break; }
+    }
+    var label = lang === 'zh' ? '项目' : 'Projects';
+    var val = lang === 'zh' ? (count + ' 个') : (count + (count === 1 ? ' project' : ' projects'));
+    var span = targetB ? targetB.parentNode : doc.createElement('span');
+    span.innerHTML = '<b>' + escH(label) + '</b> ' + escH(val);
+    if (!targetB) meta.appendChild(span);
+  }
+  // Rebuild home project cards and EVERY section page's project list purely from section_id.
+  async function collectAutoSectionFiles(projs, pageOverrides) {
+    pageOverrides = pageOverrides || {};
+    var specs = [
+      { path: 'index.html', kind: 'home', lang: 'zh' },
+      { path: 'en/index.html', kind: 'home', lang: 'en' }
+    ];
+    sectionsList.forEach(function (S) {
+      specs.push({ path: S.page, kind: 'sec', sec: S, lang: 'zh' });
+      specs.push({ path: 'en/' + S.page, kind: 'sec', sec: S, lang: 'en' });
+    });
+    var rawList = await Promise.all(specs.map(function (sp) {
+      if (pageOverrides[sp.path] != null) return Promise.resolve(pageOverrides[sp.path]);
+      return apiRaw('contents/' + sp.path);
+    }));
+    var out = {};
+    specs.forEach(function (sp, i) {
+      var htmlText = rawList[i];
+      if (sp.kind === 'home') {
+        out[sp.path] = replaceMarkedSafe(htmlText, '<!--PROJECT_CARDS-->', '<!--/PROJECT_CARDS-->', projCardsInner(projs, sp.lang));
+      } else {
+        var secProjs = projs.filter(function (p) { return Number(p.section_id) === Number(sp.sec.id); });
+        htmlText = replaceMarkedSafe(htmlText, '<!--SECTION_PROJECTS-->', '<!--/SECTION_PROJECTS-->', projCardsInner(secProjs, sp.lang));
+        var doc = new DOMParser().parseFromString(htmlText, 'text/html');
+        updateSectionCountDom(doc, sp.sec.id, secProjs.length, sp.lang);
+        out[sp.path] = '<!DOCTYPE html>' + doc.documentElement.outerHTML;
+      }
+    });
+    return out;
+  }
 
   function buildPageFromTemplate(tplHtml, mainHtml, title, swHref) {
     var doc = new DOMParser().parseFromString(tplHtml, 'text/html');
@@ -533,13 +634,7 @@ iframe{width:100%;height:100%;border:0;display:block}
       $('cs-title-zh').value = ''; $('cs-title-en').value = ''; $('cs-short-zh').value = ''; $('cs-short-en').value = ''; $('cs-lead-zh').value = ''; $('cs-lead-en').value = ''; $('cs-thumb').value = ''; $('cs-body').value = ''; $('cs-body-en').value = '';
     } else {
       var sel = $('cp-section');
-      sel.innerHTML = '';
-      sectionsList.slice().sort(function (a, b) { return isIndSec(a) ? 1 : (isIndSec(b) ? -1 : Number(a.id) - Number(b.id)); }).forEach(function (s) {
-        var o = document.createElement('option');
-        o.value = s.id;
-        o.textContent = '板块 ' + adminSecNo(s) + ' · ' + s.title_zh;
-        sel.appendChild(o);
-      });
+      fillSectionOptions(sel, null);
       $('cp-date').value = new Date().toISOString().slice(0, 10);
       $('cp-title-zh').value = ''; $('cp-title-en').value = ''; $('cp-desc-zh').value = ''; $('cp-desc-en').value = '';
       $('cp-thumb').value = ''; $('cp-body').value = ''; $('cp-body-en').value = '';
@@ -724,22 +819,18 @@ iframe{width:100%;height:100%;border:0;display:block}
     };
     var nextProjects = projectsList.concat([newProjObj]);
 
-    // Update homepage cards and section page project lists (zh & en)
-    var idxZh = replaceMarked(await apiRaw('contents/index.html'), '<!--PROJECT_CARDS-->', '<!--/PROJECT_CARDS-->', projCardsInner(nextProjects, 'zh'));
-    var idxEn = replaceMarked(await apiRaw('contents/en/index.html'), '<!--PROJECT_CARDS-->', '<!--/PROJECT_CARDS-->', projCardsInner(nextProjects, 'en'));
-    var secZhHtml = replaceMarked(await apiRaw('contents/' + sec.page), '<!--SECTION_PROJECTS-->', '<!--/SECTION_PROJECTS-->',
-      projCardsInner(nextProjects.filter(function (p) { return Number(p.section_id) === sid; }), 'zh'));
-    var secEnHtml = replaceMarked(await apiRaw('contents/en/' + sec.page), '<!--SECTION_PROJECTS-->', '<!--/SECTION_PROJECTS-->',
-      projCardsInner(nextProjects.filter(function (p) { return Number(p.section_id) === sid; }), 'en'));
-
+    // Auto-bind all section pages and homepage filter from section_id (not hardcoded per page)
+    catalog.project_sections = catalog.project_sections || {};
+    catalog.project_sections[pid] = sid;
+    var ov = {};
+    ov[page] = pZhHtml;
+    ov['en/' + page] = pEnHtml;
+    var autoFiles = await collectAutoSectionFiles(nextProjects, ov);
     var cardsJsonNext = { sections: sectionsList, projects: nextProjects };
     var files = {};
     files[page] = pZhHtml;
     files['en/' + page] = pEnHtml;
-    files['index.html'] = idxZh;
-    files['en/index.html'] = idxEn;
-    files[sec.page] = secZhHtml;
-    files['en/' + sec.page] = secEnHtml;
+    for (var ak in autoFiles) files[ak] = autoFiles[ak];
     files['catalog-cards.json'] = JSON.stringify(cardsJsonNext, null, 1);
     files['.build/data/catalog.json'] = JSON.stringify(catalog, null, 2);
 
@@ -810,9 +901,11 @@ iframe{width:100%;height:100%;border:0;display:block}
     try {
       currentFile = file;
       renderPageList();
+      syncProjSecBar();
       var htmlText = await apiRaw('contents/' + file);
       originalDocHtml = htmlText;
       prepareEditor(htmlText, label);
+      syncProjSecBar();
       $('open-live').href = file === 'index.html' ? '/' : (file === 'en/index.html' ? '/en/' : '/' + file.replace(/\.html$/, ''));
       dirty = false;
       pendingUploads = [];
@@ -1118,6 +1211,19 @@ iframe{width:100%;height:100%;border:0;display:block}
       var hd = cmain.querySelector('#proj-list-heading');
       if (hd && hd.getAttribute('data-default-label')) hd.textContent = hd.getAttribute('data-default-label');
       var t = $('doc-title').value.trim() || currentTitle;
+
+      // Existing project section assignment: sync breadcrumb + detect section change
+      var pctx = findProjContext(currentFile);
+      var movedToSec = null, newSid = 0;
+      if (pctx && $('proj-sec-select')) {
+        newSid = parseInt($('proj-sec-select').value, 10) || 0;
+        var curSecObj = sectionsList.find(function (s) { return Number(s.id) === newSid; });
+        if (curSecObj) {
+          updateCrumbSecDom(cmain, curSecObj, pctx.isEn ? 'en' : 'zh');
+          if (Number(pctx.P.section_id) !== newSid) movedToSec = curSecObj;
+        }
+      }
+
       clone.querySelector('title').textContent = t;
       var fullHtml = ('<!DOCTYPE html>' + clone.outerHTML).replace(/src="assets\//g, 'src="/assets/');
       var mainHtml = cmain.innerHTML.replace(/src="assets\//g, 'src="/assets/');
@@ -1126,22 +1232,71 @@ iframe{width:100%;height:100%;border:0;display:block}
       // Merge new uploads into image-library.json
       var nextLib = library.slice();
       var filesTree = [];
-      filesTree.push({ path: currentFile, content: utf8ToBase64(fullHtml), encoding: 'base64' });
-      var editJson = JSON.stringify({ title: t, main: mainHtml }, null, 2);
-      filesTree.push({ path: '.build/data/edits/' + baseName + '.json', content: utf8ToBase64(editJson), encoding: 'base64' });
       for (var u = 0; u < pendingUploads.length; u++) {
         filesTree.push({ path: pendingUploads[u].path, content: pendingUploads[u].b64, encoding: 'base64' });
       }
-      filesTree.push({ path: 'image-library.json', content: utf8ToBase64(JSON.stringify(nextLib)), encoding: 'base64' });
+      var editJson = JSON.stringify({ title: t, main: mainHtml }, null, 2);
+      var textMap = {};
+      textMap[currentFile] = fullHtml;
+      textMap['.build/data/edits/' + baseName + '.json'] = editJson;
+      textMap['image-library.json'] = JSON.stringify(nextLib);
+
+      var nextProjects = projectsList;
+      var moveNote = '';
+      if (movedToSec && pctx) {
+        setStatus('正在自动同步所有板块页与首页筛选…');
+        catalog.project_sections = catalog.project_sections || {};
+        catalog.project_sections[pctx.pid] = newSid;
+        (catalog.extra_projects || []).forEach(function (ep) { if (ep.id === pctx.pid) ep.section_id = newSid; });
+        if (movedToSec.title_zh) catalog.i18n[movedToSec.title_zh] = movedToSec.title_en || movedToSec.title_zh;
+        nextProjects = projectsList.map(function (x) {
+          if (x.id !== pctx.pid) return x;
+          var c = {}; for (var k in x) c[k] = x[k];
+          c.section_id = newSid;
+          c.section_title_zh = movedToSec.title_zh;
+          c.section_title_en = movedToSec.title_en || movedToSec.title_zh;
+          return c;
+        });
+        var ov = {}; ov[currentFile] = fullHtml;
+        var autoFiles = await collectAutoSectionFiles(nextProjects, ov);
+        for (var ak in autoFiles) textMap[ak] = autoFiles[ak];
+
+        // Also update the other-language project page's breadcrumb link
+        var otherPath = pctx.isEn ? (pctx.pid + '.html') : ('en/' + pctx.pid + '.html');
+        var otherLang = pctx.isEn ? 'zh' : 'en';
+        var oHtml = await apiRaw('contents/' + otherPath);
+        var oDoc = new DOMParser().parseFromString(oHtml, 'text/html');
+        var oMain = oDoc.querySelector('main');
+        if (oMain) updateCrumbSecDom(oMain, movedToSec, otherLang);
+        textMap[otherPath] = '<!DOCTYPE html>' + oDoc.documentElement.outerHTML;
+        var otherBase = otherPath.replace(/\.html$/, '');
+        var oTitle = oDoc.querySelector('title') ? oDoc.querySelector('title').textContent : t;
+        textMap['.build/data/edits/' + otherBase + '.json'] = JSON.stringify({ title: oTitle, main: oMain ? oMain.innerHTML : '' }, null, 2);
+
+        textMap['catalog-cards.json'] = JSON.stringify({ sections: sectionsList, projects: nextProjects }, null, 1);
+        textMap['.build/data/catalog.json'] = JSON.stringify(catalog, null, 2);
+        moveNote = '，已同步归入「' + movedToSec.title_zh + '」并重算各板块页与首页筛选';
+      }
+
+      Object.keys(textMap).forEach(function (p) {
+        filesTree.push({ path: p, content: utf8ToBase64(textMap[p]), encoding: 'base64' });
+      });
 
       await commitTree('Update ' + currentFile, filesTree);
+      if (nextProjects !== projectsList) {
+        projectsList = nextProjects;
+        cardIndex = { sections: sectionsList, projects: nextProjects };
+        buildPageGroups();
+        renderPageList();
+      }
       originalDocHtml = fullHtml;
       currentMainHtml = mainHtml;
       history = [mainHtml]; hi = 0;
       pendingUploads = [];
       dirty = false;
       prepareEditor(originalDocHtml, $('cur-page-name').textContent);
-      setStatus('已发布「' + t + '」，Cloudflare 约 1 分钟内更新线上。可点右侧「打开线上页面」查看。', 'ok');
+      syncProjSecBar();
+      setStatus('已发布「' + t + '」' + moveNote + '，Cloudflare 约 1 分钟内更新线上。可点右侧「打开线上页面」查看。', 'ok');
     } catch (e) {
       setStatus('保存失败：' + e.message, 'err');
     } finally {
