@@ -111,6 +111,22 @@
    "range_en": "2026.3—5",
    "start": "2026-03",
    "end": "2026-05"
+  },
+  {
+   "id": 8,
+   "page": "line-8.html",
+   "title_zh": "自动化测试板块",
+   "title_en": "Automated Test Section",
+   "short_zh": "自动化测试板块",
+   "short_en": "Automated Test Section",
+   "lead_zh": "",
+   "lead_en": "",
+   "thumb": "",
+   "cover": "",
+   "range_zh": "2026.12—至今",
+   "range_en": "2026.12—Present",
+   "start": "2026-12",
+   "end": "present"
   }
  ],
  "projects": [
