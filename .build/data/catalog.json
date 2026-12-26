@@ -1,1 +1,35 @@
-ewogICJzZWN0aW9uX2RhdGVzIjogewogICAgIjEiOiB7CiAgICAgICJzdGFydCI6ICIyMDI0LTAzIiwKICAgICAgImVuZCI6ICIyMDI1LTA4IgogICAgfSwKICAgICIyIjogewogICAgICAic3RhcnQiOiAiMjAyNC0wOSIsCiAgICAgICJlbmQiOiAiMjAyNS0wNyIKICAgIH0sCiAgICAiMyI6IHsKICAgICAgInN0YXJ0IjogIjIwMjUtMTAiLAogICAgICAiZW5kIjogIjIwMjUtMTIiCiAgICB9LAogICAgIjQiOiB7CiAgICAgICJzdGFydCI6ICIyMDI2LTAxIiwKICAgICAgImVuZCI6ICJwcmVzZW50IgogICAgfSwKICAgICI1IjogewogICAgICAic3RhcnQiOiAiMjAyNS0wOCIsCiAgICAgICJlbmQiOiAiMjAyNi0wMSIKICAgIH0sCiAgICAiNiI6IHsKICAgICAgInN0YXJ0IjogIjIwMjYtMDkiLAogICAgICAiZW5kIjogIjIwMjYtMDkiCiAgICB9LAogICAgIjciOiB7CiAgICAgICJzdGFydCI6ICIyMDI2LTAzIiwKICAgICAgImVuZCI6ICIyMDI2LTA1IgogICAgfQogIH0sCiAgImV4dHJhX3NlY3Rpb25zIjogW10sCiAgImV4dHJhX3Byb2plY3RzIjogW10sCiAgImkxOG4iOiB7CiAgICAi5paw576O5a6J77ya5Z6C55u05p2R6JC955qE6YK76YeM5Y2w55S7IjogIlNhbiBNZWkgT246IE5laWdoYm91cmhvb2QgUHJpbnRzIGluIGEgVmVydGljYWwgVmlsbGFnZSIKICB9LAogICJwcm9qZWN0X3NlY3Rpb25zIjogewogICAgInAwNSI6IDMKICB9Cn0=
+{
+  "section_dates": {
+    "1": {
+      "start": "2024-03",
+      "end": "2025-08"
+    },
+    "2": {
+      "start": "2024-09",
+      "end": "2025-07"
+    },
+    "3": {
+      "start": "2025-10",
+      "end": "2025-12"
+    },
+    "4": {
+      "start": "2026-01",
+      "end": "present"
+    },
+    "5": {
+      "start": "2025-08",
+      "end": "2026-01"
+    },
+    "6": {
+      "start": "2026-09",
+      "end": "2026-09"
+    },
+    "7": {
+      "start": "2026-03",
+      "end": "2026-05"
+    }
+  },
+  "extra_sections": [],
+  "extra_projects": [],
+  "i18n": {}
+}

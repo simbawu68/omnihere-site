@@ -325,9 +325,18 @@ iframe{width:100%;height:100%;border:0;display:block}
     return res.json();
   }
   async function apiRaw(path) {
-    var res = await fetch('/api/' + path + (path.indexOf('?') >= 0 ? '&' : '?') + 'raw=1', { headers: { 'x-admin-key': key } });
+    var res = await fetch('/api/' + path + (path.indexOf('?') >= 0 ? '&' : '?') + 'raw=1', { headers: { 'x-admin-key': key }, cache: 'no-store' });
     if (!res.ok) throw new Error('读取失败 ' + res.status);
-    return res.text();
+    var txt = await res.text();
+    var t = txt.trim();
+    if (t.length > 40 && t.length % 4 === 0 && /^[A-Za-z0-9+/=]+$/.test(t)) {
+      try {
+        var dec = b64ToText(t);
+        var dt = dec.trim();
+        if (/^<(!DOCTYPE|html)/i.test(dt) || /^[{\[]/.test(dt)) return dec;
+      } catch (e) {}
+    }
+    return txt;
   }
   function setStatus(msg, type) {
     var el = $('status');
@@ -925,6 +934,15 @@ iframe{width:100%;height:100%;border:0;display:block}
     $('placeholder-msg').hidden = true;
     $('editor-wrap').hidden = false;
     $('cur-page-name').textContent = label;
+    try {
+      var initDoc = new DOMParser().parseFromString(htmlText, 'text/html');
+      var initTitle = initDoc.querySelector('title');
+      currentTitle = initTitle ? initTitle.textContent : label;
+      $('doc-title').value = currentTitle;
+    } catch (e0) {
+      currentTitle = label;
+      $('doc-title').value = label;
+    }
     selectedFig = null;
     savedRange = null;
     frame.onload = function () {
@@ -1210,7 +1228,10 @@ iframe{width:100%;height:100%;border:0;display:block}
       if (rst) rst.setAttribute('hidden', '');
       var hd = cmain.querySelector('#proj-list-heading');
       if (hd && hd.getAttribute('data-default-label')) hd.textContent = hd.getAttribute('data-default-label');
-      var t = $('doc-title').value.trim() || currentTitle;
+      var origTitleEl = clone.querySelector('title');
+      var origTitle = origTitleEl ? (origTitleEl.textContent || '').trim() : '';
+      var t = ($('doc-title').value || '').trim() || (currentTitle || '').trim() || origTitle;
+      if (!t) throw new Error('页面标题不能为空，请填写后再保存');
 
       // Existing project section assignment: sync breadcrumb + detect section change
       var pctx = findProjContext(currentFile);

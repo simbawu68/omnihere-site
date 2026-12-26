@@ -30,9 +30,9 @@ export const onRequest = async (context: any): Promise<Response> => {
 
   const headers: Record<string, string> = {
     Authorization: `Bearer ${env.GH_TOKEN}`,
-    Accept: wantsRaw ? 'application/vnd.github.raw' : 'application/vnd.github+json',
+    Accept: 'application/vnd.github+json',
     'X-GitHub-Api-Version': '2022-11-28',
-    'User-Agent': 'slw-admin-proxy',
+    'User-Agent': 'omnihere-admin-proxy',
   }
 
   const init: RequestInit = { method: request.method, headers }
@@ -42,6 +42,40 @@ export const onRequest = async (context: any): Promise<Response> => {
   }
 
   const resp = await fetch(target, init)
+
+  // Raw text mode: GitHub's vnd.github.raw media type can still return base64 strings.
+  // Decode the standard JSON `content` field server-side so callers always get real UTF-8 bytes.
+  if (wantsRaw && request.method === 'GET') {
+    if (!resp.ok) {
+      const errBody = await resp.arrayBuffer()
+      return new Response(errBody, { status: resp.status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } })
+    }
+    const data = (await resp.json()) as { content?: string; encoding?: string; download_url?: string | null; message?: string }
+    let outBytes: Uint8Array | null = null
+    if (typeof data.content === 'string' && data.content.length > 0) {
+      const bin = atob(data.content.replace(/\s+/g, ''))
+      const arr = new Uint8Array(bin.length)
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i)
+      outBytes = arr
+    } else if (data.download_url) {
+      const rawResp = await fetch(data.download_url)
+      outBytes = new Uint8Array(await rawResp.arrayBuffer())
+    }
+    if (outBytes) {
+      let ct = 'application/octet-stream'
+      if (/\.html?$/i.test(path)) ct = 'text/html; charset=utf-8'
+      else if (/\.json$/i.test(path)) ct = 'application/json; charset=utf-8'
+      else if (/\.svg$/i.test(path)) ct = 'image/svg+xml'
+      else if (/\.(jpg|jpeg)$/i.test(path)) ct = 'image/jpeg'
+      else if (/\.png$/i.test(path)) ct = 'image/png'
+      return new Response(outBytes, { status: 200, headers: { 'Content-Type': ct, 'Cache-Control': 'no-store' } })
+    }
+    return new Response(JSON.stringify({ message: data.message || 'File content not available in Contents API response' }), {
+      status: 404,
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+    })
+  }
+
   const body = await resp.arrayBuffer()
   return new Response(body, {
     status: resp.status,
