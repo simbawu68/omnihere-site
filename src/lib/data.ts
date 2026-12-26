@@ -18,6 +18,9 @@ export function langPosts(lang: Lang) { return posts.filter((p) => p.lang === la
 export function findPostBySlug(slug: string, lang: Lang) {
   return posts.find((p) => p.lang === lang && (p.slug === slug || p.baseSlug === slug))
 }
+export function findPostByUrl(url: string) {
+  return posts.find((p) => p.url === url)
+}
 export function siblingPosts(post: typeof posts[number], lang: Lang) {
   const list = langPosts(lang)
   const i = list.findIndex((p) => p.slug === post.slug)

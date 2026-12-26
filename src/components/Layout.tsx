@@ -1,9 +1,17 @@
-import { Link, NavLink } from 'react-router'
-import { SITE } from '@/lib/data'
-import { T, useLang } from '@/lib/lang'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router'
+import { findPostBySlug, findPostByUrl, SITE } from '@/lib/data'
+import { T, useLang, type Lang } from '@/lib/lang'
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const { lang, setLang } = useLang()
+  const location = useLocation()
+  const navigate = useNavigate()
+  const switchLang = (next: Lang) => {
+    setLang(next)
+    const cur = findPostByUrl(location.pathname)
+    const pair = cur && findPostBySlug(cur.baseSlug, next)
+    if (pair && pair.url !== location.pathname) navigate(pair.url, { replace: true })
+  }
   const nav = [
     { to: '/', label: T(SITE.nav.index, lang), end: true },
     { to: '/about', label: T(SITE.nav.about, lang) },
@@ -29,9 +37,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
           <div className="flex items-center gap-1.5 text-xs font-semibold">
-            <button type="button" onClick={() => setLang('zh')} className={lang === 'zh' ? 'border-b-[1.5px] border-[#161513] text-[#161513]' : 'text-[#7b766d]'}>中</button>
+            <button type="button" onClick={() => switchLang('zh')} className={lang === 'zh' ? 'border-b-[1.5px] border-[#161513] text-[#161513]' : 'text-[#7b766d]'}>中</button>
             <span className="text-[#d9d4c8]">/</span>
-            <button type="button" onClick={() => setLang('en')} className={lang === 'en' ? 'border-b-[1.5px] border-[#161513] text-[#161513]' : 'text-[#7b766d]'}>EN</button>
+            <button type="button" onClick={() => switchLang('en')} className={lang === 'en' ? 'border-b-[1.5px] border-[#161513] text-[#161513]' : 'text-[#7b766d]'}>EN</button>
           </div>
         </div>
       </header>

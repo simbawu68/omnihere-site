@@ -1,12 +1,16 @@
+import { useEffect } from 'react'
 import { Link, useParams } from 'react-router'
 import HtmlContent from '@/components/HtmlContent'
-import { findPostBySlug, siblingPosts } from '@/lib/data'
+import { findPostBySlug, findPostByUrl, siblingPosts } from '@/lib/data'
 import { useLang } from '@/lib/lang'
 
 export default function PostPage() {
   const { slug = '' } = useParams()
-  const { lang } = useLang()
-  const post = findPostBySlug(slug, lang) || findPostBySlug(slug, lang === 'zh' ? 'en' : 'zh')
+  const { lang, setLang } = useLang()
+  const post = findPostByUrl('/blog/' + slug) || findPostBySlug(slug, lang)
+
+  // Opening a shared /blog/<slug>.en link switches the UI language to match the article.
+  useEffect(() => { if (post && post.lang !== lang) setLang(post.lang) }, [post, lang, setLang])
 
   if (!post) {
     return (
@@ -29,7 +33,7 @@ export default function PostPage() {
         <span className="text-[#c6472c]">{post.categories.map((c) => c.name).join(' / ')}</span>
         <span className="font-medium normal-case tracking-normal text-[#7b766d]">{post.date_display}</span>
         {other && (
-          <Link to={other.url} className="ml-auto border-b border-[#d9d4c8] text-[#7b766d] hover:text-[#c6472c]">
+          <Link to={other.url} onClick={() => setLang(other.lang)} className="ml-auto border-b border-[#d9d4c8] text-[#7b766d] hover:text-[#c6472c]">
             {other.lang === 'en' ? 'English version' : '中文版本'}
           </Link>
         )}

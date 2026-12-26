@@ -226,8 +226,10 @@ function JsonMdTab({ pwd, file, keys, labels }: {
   )
 }
 
+interface PostRow { name: string; sha: string; title: string; date: string; lang: string; base: string; order: number }
+
 function PostsTab({ pwd }: { pwd: string }) {
-  const [list, setList] = useState<{ name: string; sha: string; title: string; date: string; lang: string }[]>([])
+  const [list, setList] = useState<PostRow[]>([])
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
   const [editor, setEditor] = useState<EditorState | null>(null)
@@ -237,18 +239,19 @@ function PostsTab({ pwd }: { pwd: string }) {
     const files = data.filter((f) => f.name.endsWith('.md') && !f.name.startsWith('_'))
     const cached = await loadIndex(pwd)
     const idx = cached?.index.posts ?? {}
-    const rows: { name: string; sha: string; title: string; date: string; lang: string }[] = []
+    const rows: PostRow[] = []
     for (const f of files) {
       const slug = f.name.replace(/\.md$/, '')
+      const base = slug.replace(/\.en$/, '')
       if (idx[slug]) {
-        rows.push({ name: f.name, sha: f.sha, title: idx[slug].title || slug, date: idx[slug].date || '', lang: idx[slug].lang || (slug.endsWith('.en') ? 'en' : 'zh') })
+        rows.push({ name: f.name, sha: f.sha, title: idx[slug].title || slug, date: idx[slug].date || '', lang: idx[slug].lang || (slug.endsWith('.en') ? 'en' : 'zh'), base, order: idx[slug].order ?? 999 })
       } else {
         const d = await gh<{ content: string }>(pwd, 'contents/content/posts/' + f.name)
         const p = parsePost(b64ToText(d.content), f.name)
-        rows.push({ name: f.name, sha: f.sha, title: p.title, date: p.date, lang: p.lang })
+        rows.push({ name: f.name, sha: f.sha, title: p.title, date: p.date, lang: p.lang, base, order: p.order })
       }
     }
-    rows.sort((a, b) => a.lang.localeCompare(b.lang) || (b.date || '').localeCompare(a.date || ''))
+    rows.sort((a, b) => a.base.localeCompare(b.base) || a.lang.localeCompare(b.lang))
     setList(rows)
   }, [pwd])
 
@@ -274,12 +277,18 @@ function PostsTab({ pwd }: { pwd: string }) {
     finally { setBusy(false) }
   }
 
+  const createPair = (p: PostRow) => {
+    const other: Lang = p.lang === 'zh' ? 'en' : 'zh'
+    setEditor({ file: null, slug: p.base, title: '', excerpt: '', date: p.date, category: '', tags: '', thumb: '', lang: other, order: p.order, body: '' })
+  }
+
   if (editor) {
     return <PostEditor pwd={pwd} editor={editor} setEditor={setEditor}
       onDone={async (msg) => { setEditor(null); setStatus(msg); await loadPosts() }} />
   }
   return (
     <div>
+      <p className="mb-4 text-xs leading-relaxed text-neutral-500">中英文用同一个 slug 配对（如 <code>xxx.md</code> 与 <code>xxx.en.md</code>）：配对后，网站右上角「中 / EN」会在当前文章直接切到对应语言版本。</p>
       <div className="mb-5 flex gap-2">
         <Btn primary onClick={() => setEditor({ file: null, slug: '', title: '', excerpt: '', date: today(), category: '', tags: '', thumb: '', lang: 'zh', order: list.length / 2 + 1, body: '' })}>+ 新增中文推文</Btn>
         <Btn onClick={() => setEditor({ file: null, slug: '', title: '', excerpt: '', date: today(), category: '', tags: '', thumb: '', lang: 'en', order: list.length / 2 + 1, body: '' })}>+ New English post</Btn>
@@ -287,21 +296,28 @@ function PostsTab({ pwd }: { pwd: string }) {
       <Status text={status} />
       {busy && <p className="mb-4 text-sm text-neutral-400">处理中…</p>}
       <ul className="divide-y divide-neutral-200">
-        {list.map((p) => (
-          <li key={p.name} className="flex items-center justify-between py-3 gap-3">
-            <span className="text-sm truncate">
-              <span className={'mr-2 inline-block px-1.5 py-0.5 text-[10px] font-bold ' + (p.lang === 'en' ? 'bg-blue-100 text-blue-700' : 'bg-red-100 text-red-700')}>
-                {p.lang === 'en' ? 'EN' : '中'}
+        {list.map((p) => {
+          const paired = list.some((x) => x.base === p.base && x.lang !== p.lang)
+          return (
+            <li key={p.name} className="flex items-center justify-between py-3 gap-3">
+              <span className="text-sm truncate">
+                <span className={'mr-2 inline-block px-1.5 py-0.5 text-[10px] font-bold ' + (p.lang === 'en' ? 'bg-blue-100 text-blue-700' : 'bg-red-100 text-red-700')}>
+                  {p.lang === 'en' ? 'EN' : '中'}
+                </span>
+                <span className={'mr-2 inline-block px-1.5 py-0.5 text-[10px] ' + (paired ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-800')}>
+                  {paired ? '已配对' : (p.lang === 'zh' ? '缺英文版' : '缺中文版')}
+                </span>
+                {p.title}
+                <span className="ml-2 text-xs text-neutral-400">{p.date} · {p.name}</span>
               </span>
-              {p.title}
-              <span className="ml-2 text-xs text-neutral-400">{p.date} · {p.name}</span>
-            </span>
-            <span className="flex shrink-0 gap-4 text-sm">
-              <button onClick={() => openPost(p.name)} className="text-blue-600 hover:underline">编辑</button>
-              <button onClick={() => remove(p.name, p.sha)} className="text-red-600 hover:underline">删除</button>
-            </span>
-          </li>
-        ))}
+              <span className="flex shrink-0 gap-3 text-sm">
+                {!paired && <button onClick={() => createPair(p)} className="text-amber-700 hover:underline">+ {p.lang === 'zh' ? '英文版' : '中文版'}</button>}
+                <button onClick={() => openPost(p.name)} className="text-blue-600 hover:underline">编辑</button>
+                <button onClick={() => remove(p.name, p.sha)} className="text-red-600 hover:underline">删除</button>
+              </span>
+            </li>
+          )
+        })}
       </ul>
     </div>
   )
@@ -383,10 +399,11 @@ function PostEditor({ pwd, editor, setEditor, onDone }: {
       </div>
       <Status text={status} />
 
+      {editor.file && <p className="mb-2 text-xs text-amber-700">已发布文章的语言由文件名决定；要建对应的另一语言版本，请回列表点「+ 英文版 / + 中文版」。</p>}
       <div className="mb-4 flex gap-2">
         {(['zh', 'en'] as Lang[]).map((l) => (
-          <button key={l} onClick={() => setEditor({ ...editor, lang: l })}
-            className={'border px-3 py-1.5 text-sm ' + (editor.lang === l ? 'border-black bg-black text-white' : 'border-neutral-300')}>
+          <button key={l} disabled={!!editor.file} onClick={() => setEditor({ ...editor, lang: l })}
+            className={'border px-3 py-1.5 text-sm disabled:opacity-50 ' + (editor.lang === l ? 'border-black bg-black text-white' : 'border-neutral-300')}>
             {l === 'zh' ? '中文版' : 'English'}
           </button>
         ))}
