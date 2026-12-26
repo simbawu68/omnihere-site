@@ -46,6 +46,24 @@ iframe{width:100%;height:100%;border:0;display:block}
 .hint{font-size:12px;color:var(--muted);line-height:1.6;margin-top:10px}
 @media(max-width:980px){.layout{grid-template-columns:1fr}.pages{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:2px}.pages h4{width:100%;margin:6px}.pages button.page{width:auto}.stage-wrap{grid-template-columns:1fr}.imgpanel{height:300px;min-height:0}}
 
+
+#visitors-view{padding:24px 28px 60px;max-width:1200px}
+#visitors-view h2{margin:0 0 6px;font-size:20px}
+.vcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0 20px}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.vcard .vnum{font-size:26px;font-weight:750;color:var(--ink);line-height:1.2}
+.vcard .vlab{font-size:12.5px;color:var(--muted);margin-top:4px}
+.vbox{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:18px}
+.vbox h3{margin:0 0 10px;font-size:15px}
+.vtable{width:100%;border-collapse:collapse;font-size:12.5px;text-align:left}
+.vtable th{padding:7px 8px;border-bottom:2px solid var(--line);color:var(--muted);font-weight:600;white-space:nowrap}
+.vtable td{padding:7px 8px;border-bottom:1px solid #efeae1;vertical-align:top}
+.vtable td.wrapok{word-break:break-all}
+.vnote{font-size:13px;line-height:1.7;background:#fbf6ec;border:1px solid #ecd9b8;border-radius:8px;padding:12px 14px;margin:10px 0}
+.vnote.err{background:#fdf0ed;border-color:#f0c8bd;color:#8d2c18}
+.vcode{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#f2eee6;padding:2px 6px;border-radius:4px}
+@media(max-width:700px){.vcards{grid-template-columns:repeat(2,1fr)}#visitors-view{padding:16px 12px}.vtable{font-size:11.5px}}
+
 .modal-mask{position:fixed;inset:0;background:rgba(20,18,15,.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
 .modal-mask[hidden]{display:none}
 .modal-card{background:#fff;border-radius:14px;width:min(760px,96vw);max-height:92vh;overflow:auto;padding:22px 26px;box-shadow:0 20px 60px rgba(0,0,0,.22)}
@@ -78,6 +96,7 @@ iframe{width:100%;height:100%;border:0;display:block}
   <header class="bar">
     <span class="brand">咩都有小组 · 后台编辑</span>
     <span style="display:flex;gap:8px;align-items:center">
+      <button id="visitors-top-btn" type="button">访客统计</button>
       <a href="index.html" target="_blank" style="font-size:13px;color:var(--muted)">查看网站 ↗</a>
       <button id="logout-btn">退出</button>
     </span>
@@ -139,6 +158,38 @@ iframe{width:100%;height:100%;border:0;display:block}
       </div>
     </section>
   </div>
+<div id="visitors-view" hidden>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <div>
+      <h2 style="margin:0">访客与搜索统计</h2>
+      <div class="hint">访问时间、设备、IP 来自本站自建的匿名访问日志（存于 Cloudflare KV）；搜索关键词来自 Google Search Console（近 28 天）。</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <a href="https://search.google.com/search-console" target="_blank" rel="noreferrer" style="font-size:13px;padding:6px 10px;text-decoration:none">Search Console ↗</a>
+      <a href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noreferrer" style="font-size:13px;padding:6px 10px;text-decoration:none">Cloudflare 图表 ↗</a>
+      <button id="vis-refresh-btn" type="button" class="primary">刷新数据</button>
+      <button id="vis-back-btn" type="button">← 返回页面编辑</button>
+    </div>
+  </div>
+  <div id="vis-summary" class="vcards"></div>
+  <div id="vis-kv-note"></div>
+  <div class="vbox">
+    <h3>Google 搜索关键词（近 28 天）</h3>
+    <div id="vis-kw-body">加载中…</div>
+  </div>
+  <div class="vbox">
+    <h3 style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <span>访问明细（最新在前）</span>
+      <input id="vis-filter" type="text" placeholder="筛选：页面 / IP / 地区 / 来源 / 设备" style="font-weight:400;min-width:240px">
+    </h3>
+    <div style="overflow-x:auto">
+      <table class="vtable">
+        <thead><tr><th>时间（北京时间）</th><th>页面</th><th>来源</th><th>地区</th><th>设备 · 浏览器 · 系统</th><th>IP</th></tr></thead>
+        <tbody id="vis-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
 </div>
 
 <div class="modal-mask" id="create-modal" hidden>
@@ -149,6 +200,8 @@ iframe{width:100%;height:100%;border:0;display:block}
       <div class="fgrid">
         <div class="frow"><label>板块中文名称 *</label><input type="text" id="cs-title-zh" placeholder="例如：社区共学"></div>
         <div class="frow"><label>板块英文名称</label><input type="text" id="cs-title-en" placeholder="Section title (EN)"></div>
+        <div class="frow"><label>首页图标下方短标签（中文，可选，默认用名称）</label><input type="text" id="cs-short-zh" placeholder="例如：社区"></div>
+        <div class="frow"><label>首页短标签（英文，可选）</label><input type="text" id="cs-short-en" placeholder="e.g. Community"></div>
         <div class="frow"><label>开始时间（年月）*</label><input type="month" id="cs-start"></div>
         <div class="frow">
           <label>结束时间（年月）*</label>
@@ -283,6 +336,8 @@ iframe{width:100%;height:100%;border:0;display:block}
       .replace(/"/g, '&quot;').replace(/'/g, '&#x27;');
   }
   function pad2(n) { n = Number(n); return n < 10 ? '0' + n : '' + n; }
+  function isIndSec(S) { return Number(S.id) === 7 || S.title_zh === '独立收录' || S.title === '独立收录'; }
+  function adminSecNo(S) { return isIndSec(S) ? '0' : pad2(S.id); }
   function fmtMonth(m) {
     var s = String(m || '').trim().replace(/-/g, '.').split('.');
     if (s.length >= 2 && /^\d+$/.test(s[1])) return parseInt(s[0], 10) + '.' + parseInt(s[1], 10);
@@ -333,9 +388,9 @@ iframe{width:100%;height:100%;border:0;display:block}
   function buildPageGroups() {
     var secSorted = sectionsList.slice().sort(function (a, b) { return a.id - b.id; });
     var pSorted = projectsList.slice().sort(function (a, b) { return a.id.localeCompare(b.id); });
-    var gZhSec = secSorted.map(function (s) { return [s.page, '板块 ' + pad2(s.id) + ' · ' + s.title_zh]; });
+    var gZhSec = secSorted.map(function (s) { return [s.page, '板块 ' + adminSecNo(s) + ' · ' + s.title_zh]; });
     var gZhP = pSorted.map(function (p) { return [p.page || p.id + '.html', p.title_zh + '（' + p.id + '）']; });
-    var gEnSec = secSorted.map(function (s) { return ['en/' + s.page, 'EN · Section ' + pad2(s.id) + ' · ' + (s.title_en || s.title_zh)]; });
+    var gEnSec = secSorted.map(function (s) { return ['en/' + s.page, 'EN · 板块 ' + adminSecNo(s) + ' · ' + (s.title_en || s.title_zh)]; });
     var gEnP = pSorted.map(function (p) { return ['en/' + (p.page || p.id + '.html'), 'EN · ' + (p.title_en || p.title_zh) + '（' + p.id + '）']; });
     PAGES = [
       { group: '总览', items: [['index.html', '首页 / 项目总览'], ['about.html', '成员与简历']] },
@@ -361,29 +416,36 @@ iframe{width:100%;height:100%;border:0;display:block}
     ind.sort(function (a, b) { return Number(a.id) - Number(b.id); });
     return normal.concat(ind);
   }
+  var SEC_SHORT_ZH = { 1: '沙头村', 2: '左滩', 3: '新美安', 4: '发酵', 5: '玩乐', 6: '蝴蝶', 7: '其他' };
+  var SEC_SHORT_EN = { 1: 'Shatou Village', 2: 'Zuotan', 3: 'San Mei On', 4: 'Fermentation', 5: 'Play', 6: 'Butterfly', 7: 'Others' };
+  function secShortLabel(S, lang) {
+    if (lang === 'zh') return S.short_zh || SEC_SHORT_ZH[Number(S.id)] || S.title_zh || '';
+    return S.short_en || SEC_SHORT_EN[Number(S.id)] || S.title_en || S.title_zh || '';
+  }
   function secChipsInner(sections, lang) {
     var items = [], panels = [];
     secOrderJs(sections).forEach(function (S) {
       var sid = Number(S.id);
       var title = lang === 'zh' ? S.title_zh : (S.title_en || S.title_zh);
       var lead = lang === 'zh' ? (S.lead_zh || '') : (S.lead_en || S.lead_zh || '');
+      var shortT = secShortLabel(S, lang);
       var cov = S.cover || S.thumb || '';
       var covSrc = cov;
       if (lang === 'en' && covSrc && covSrc.indexOf('/') !== 0) covSrc = '/' + covSrc;
-      var numLabel = (lang === 'zh' ? '板块 ' : 'Section ') + pad2(sid);
       var rlabel = lang === 'zh' ? (S.range_zh || '') : (S.range_en || S.range_zh || '');
       var href = lang === 'zh' ? S.page : '/en/' + S.page;
       var goTxt = lang === 'zh' ? '进入板块详情 →' : 'Enter section →';
       var resetTxt = lang === 'zh' ? '显示全部项目' : 'Show all projects';
-      items.push('<button type="button" class="sec-item" data-sec="' + sid + '" aria-expanded="false">' +
+      items.push('<button type="button" class="sec-item" data-sec="' + sid + '" aria-expanded="false" aria-label="' + escH(title) + '">' +
         '<span class="sec-sq"><img src="' + escH(covSrc) + '" alt="' + escH(title) + '"></span>' +
-        '<span class="sec-cap">' + pad2(sid) + '</span>' +
-        '<span class="sec-tip" role="tooltip"><span class="tip-num">' + escH(numLabel) + '</span>' +
+        '<span class="sec-cap">' + escH(shortT) + '</span>' +
+        '<span class="sec-tip" role="tooltip">' +
         '<span class="tip-title">' + escH(title) + '</span>' +
         (rlabel ? '<span class="tip-time">' + escH(rlabel) + '</span>' : '') + '</span></button>');
+      var kick = rlabel ? '<div class="sec-panel-kicker">' + escH(rlabel) + '</div>' : '';
       panels.push('<div class="sec-panel" data-sec="' + sid + '" hidden>' +
         '<span class="sec-panel-fig"><img src="' + escH(covSrc) + '" alt="' + escH(title) + '"></span>' +
-        '<div class="sec-panel-txt"><div class="sec-panel-kicker">' + escH(numLabel) + ' · ' + escH(rlabel) + '</div>' +
+        '<div class="sec-panel-txt">' + kick +
         '<h3 class="sec-panel-title">' + escH(title) + '</h3>' +
         (lead ? '<p class="sec-panel-lead">' + escH(lead) + '</p>' : '') +
         '<div class="sec-panel-actions"><a class="sec-go" href="' + escH(href) + '">' + goTxt + '</a>' +
@@ -467,14 +529,14 @@ iframe{width:100%;height:100%;border:0;display:block}
       var now = new Date();
       var ym = now.getFullYear() + '-' + pad2(now.getMonth() + 1);
       $('cs-start').value = ym; $('cs-end').value = ym; $('cs-present').checked = false; $('cs-end').disabled = false;
-      $('cs-title-zh').value = ''; $('cs-title-en').value = ''; $('cs-lead-zh').value = ''; $('cs-lead-en').value = ''; $('cs-thumb').value = ''; $('cs-body').value = ''; $('cs-body-en').value = '';
+      $('cs-title-zh').value = ''; $('cs-title-en').value = ''; $('cs-short-zh').value = ''; $('cs-short-en').value = ''; $('cs-lead-zh').value = ''; $('cs-lead-en').value = ''; $('cs-thumb').value = ''; $('cs-body').value = ''; $('cs-body-en').value = '';
     } else {
       var sel = $('cp-section');
       sel.innerHTML = '';
-      sectionsList.slice().sort(function (a, b) { return a.id - b.id; }).forEach(function (s) {
+      sectionsList.slice().sort(function (a, b) { return isIndSec(a) ? 1 : (isIndSec(b) ? -1 : Number(a.id) - Number(b.id)); }).forEach(function (s) {
         var o = document.createElement('option');
         o.value = s.id;
-        o.textContent = '板块 ' + pad2(s.id) + ' · ' + s.title_zh;
+        o.textContent = '板块 ' + adminSecNo(s) + ' · ' + s.title_zh;
         sel.appendChild(o);
       });
       $('cp-date').value = new Date().toISOString().slice(0, 10);
@@ -520,6 +582,7 @@ iframe{width:100%;height:100%;border:0;display:block}
     if (!start) throw new Error('请选择开始时间');
     if (!end) throw new Error('请选择结束时间或勾选「至今」');
     var te = $('cs-title-en').value.trim() || tz;
+    var shZh = $('cs-short-zh').value.trim(), shEn = $('cs-short-en').value.trim();
     var lz = $('cs-lead-zh').value.trim(), le = $('cs-lead-en').value.trim() || lz;
     var thumb = $('cs-thumb').value.trim().replace(/^\//, '');
     var bodyRaw = $('cs-body').value.trim();
@@ -533,7 +596,7 @@ iframe{width:100%;height:100%;border:0;display:block}
     var bodyHtmlZh = textToParas(bodyRaw);
     var bodyHtmlEn = bodyEnRaw ? textToParas(bodyEnRaw) : '';
     catalog.extra_sections.push({
-      id: nextId, title_zh: tz, title_en: te, lead_zh: lz, lead_en: le,
+      id: nextId, title_zh: tz, title_en: te, short_zh: shZh, short_en: shEn, lead_zh: lz, lead_en: le,
       thumb: thumb, start: start, end: end, body_zh: bodyRaw, body_en: bodyEnRaw
     });
     catalog.i18n[tz] = te;
@@ -550,14 +613,14 @@ iframe{width:100%;height:100%;border:0;display:block}
     metaItemsEn.push(['Projects', countEn]);
     catalog.i18n[countZh] = countEn;
 
-    var mainZh = '<div class="crumb"><a href="index.html">项目</a> / ' + escH(tz) + '</div><div class="kicker">板块 ' + pad2(nextId) + '</div>';
+    var mainZh = '<div class="crumb"><a href="index.html">板块</a> / ' + escH(tz) + '</div>';
     if (lz) mainZh += '<p>' + escH(lz) + '</p>';
     mainZh += '<div class="meta">' + metaItemsZh.map(function (x) { return '<span><b>' + escH(x[0]) + '</b> ' + escH(x[1]) + '</span>'; }).join('') + '</div>';
     if (thumb) mainZh += '<div class="hero">' + thumbFig(thumb, 'zh') + '</div>';
     if (bodyHtmlZh) mainZh += bodyHtmlZh;
     mainZh += '<section class="sec-projects"><h2>收录项目</h2><!--SECTION_PROJECTS-->' + projCardsInner([], 'zh') + '<!--/SECTION_PROJECTS--></section>';
 
-    var mainEn = '<div class="crumb"><a href="/en/">Projects</a> / ' + escH(te) + '</div><div class="kicker">Section ' + pad2(nextId) + '</div>';
+    var mainEn = '<div class="crumb"><a href="/en/">Sections</a> / ' + escH(te) + '</div>';
     if (le) mainEn += '<p>' + escH(le) + '</p>';
     mainEn += '<div class="meta">' + metaItemsEn.map(function (x) { return '<span><b>' + escH(x[0]) + '</b> ' + escH(x[1]) + '</span>'; }).join('') + '</div>';
     if (thumb) mainEn += '<div class="hero">' + thumbFig(thumb, 'en') + '</div>';
@@ -569,7 +632,7 @@ iframe{width:100%;height:100%;border:0;display:block}
     var pageEnHtml = buildPageFromTemplate(tplEn, mainEn, te + ' · Omni-here Art Group', '/' + page);
 
     // Update homepage cards (zh & en)
-    var newSecObj = { id: nextId, page: page, title_zh: tz, title_en: te, lead_zh: lz, lead_en: le, thumb: thumb, cover: thumb, range_zh: rangeZh, range_en: rangeEn, start: start, end: end };
+    var newSecObj = { id: nextId, page: page, title_zh: tz, title_en: te, short_zh: shZh || tz, short_en: shEn || te, lead_zh: lz, lead_en: le, thumb: thumb, cover: thumb, range_zh: rangeZh, range_en: rangeEn, start: start, end: end };
     var nextSections = sectionsList.concat([newSecObj]);
     var idxZh = await apiRaw('contents/index.html');
     var idxEn = await apiRaw('contents/en/index.html');
@@ -591,7 +654,7 @@ iframe{width:100%;height:100%;border:0;display:block}
     cardIndex = cardsJsonNext;
     buildPageGroups();
     $('create-modal').hidden = true;
-    await openPage(page, '板块 ' + pad2(nextId) + ' · ' + tz);
+    await openPage(page, '板块 ' + adminSecNo({ id: nextId, title_zh: tz }) + ' · ' + tz);
     setStatus('已创建板块「' + tz + '」，约 1 分钟后线上生效；可直接在下方编辑后点「保存并发布」。', 'ok');
   }
 
@@ -1084,6 +1147,136 @@ iframe{width:100%;height:100%;border:0;display:block}
       $('save-btn').disabled = false;
     }
   };
+
+
+  // ---------- Visitors & Search Console dashboard ----------
+  var lastVisits = [];
+  function showVisitorsView() {
+    document.querySelector('#app-view > .layout').style.display = 'none';
+    $('visitors-view').hidden = false;
+    loadVisitorsData();
+  }
+  function hideVisitorsView() {
+    $('visitors-view').hidden = true;
+    document.querySelector('#app-view > .layout').style.display = '';
+  }
+  $('visitors-top-btn').onclick = function () {
+    if (dirty && !confirm('当前页面有未保存的修改，查看统计后再回来不会自动保存。确定切换吗？')) return;
+    showVisitorsView();
+  };
+  $('vis-back-btn').onclick = hideVisitorsView;
+  $('vis-refresh-btn').onclick = function () { loadVisitorsData(); };
+
+  function escV(s) { return escH(s == null ? '' : s); }
+  function fmtBjTime(iso) {
+    try {
+      return new Date(iso).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false });
+    } catch (e) { return iso; }
+  }
+
+  function renderVisitsTable() {
+    var q = ($('vis-filter').value || '').trim().toLowerCase();
+    var tb = $('vis-tbody');
+    var rows = lastVisits.filter(function (v) {
+      if (!q) return true;
+      return [v.p, v.r, v.ip, v.city, v.country, v.device, v.browser, v.os].join(' ').toLowerCase().indexOf(q) >= 0;
+    });
+    if (!rows.length) {
+      tb.innerHTML = '<tr><td colspan="6" style="color:var(--muted);padding:22px;text-align:center">' +
+        (lastVisits.length ? '没有符合筛选条件的记录。' : '还没有记录到访问。绑定 KV 并重新部署后，有人浏览网页就会出现在这里（你自己的访问也会被记录）。') + '</td></tr>';
+      return;
+    }
+    tb.innerHTML = rows.slice(0, 500).map(function (v) {
+      var place = [v.city, v.country].filter(Boolean).join(', ');
+      var pageUrl = v.p && v.p.charAt(0) === '/' ? v.p : '';
+      return '<tr>' +
+        '<td style="white-space:nowrap;color:#6b655c">' + escV(fmtBjTime(v.t)) + '</td>' +
+        '<td>' + (pageUrl ? '<a href="' + escV(pageUrl) + '" target="_blank" style="color:#c5452c;text-decoration:none">' + escV(v.p) + '</a>' : escV(v.p)) + '</td>' +
+        '<td class="wrapok" style="max-width:190px;color:#6b655c">' + (v.r ? escV(v.r) : '直接访问') + '</td>' +
+        '<td style="white-space:nowrap">' + (place ? escV(place) : '—') + '</td>' +
+        '<td style="white-space:nowrap;color:#6b655c">' + escV([v.device, v.browser, v.os].filter(Boolean).join(' · ')) + '</td>' +
+        '<td style="white-space:nowrap;color:#6b655c">' + escV(v.ip || '—') + '</td></tr>';
+    }).join('');
+  }
+  $('vis-filter').addEventListener('input', renderVisitsTable);
+
+  async function loadVisitorsData() {
+    var sum = $('vis-summary'), kwBody = $('vis-kw-body'), kvNote = $('vis-kv-note');
+    $('vis-refresh-btn').disabled = true;
+    $('vis-refresh-btn').textContent = '刷新中…';
+    sum.innerHTML = '<div class="vcard"><div class="vlab">正在读取统计数据…</div></div>';
+    kwBody.textContent = '正在读取 Google Search Console 数据…';
+    kvNote.innerHTML = '';
+
+    var statsP = fetch('/api/stats', { headers: { 'x-admin-key': key }, cache: 'no-store' }).then(function (r) {
+      return r.json().then(function (j) { if (!r.ok) throw new Error(j.message || ('HTTP ' + r.status)); return j; });
+    });
+    var kwP = fetch('/api/keywords', { headers: { 'x-admin-key': key }, cache: 'no-store' }).then(function (r) {
+      return r.json().then(function (j) { if (!r.ok) throw new Error(j.message || ('HTTP ' + r.status)); return j; });
+    });
+
+    // stats
+    try {
+      var st = await statsP;
+      lastVisits = st.visits || [];
+      var todayBj = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+      var todayCount = lastVisits.filter(function (v) { return new Date(new Date(v.t).getTime() + 8 * 3600 * 1000).toISOString().slice(0, 10) === todayBj; }).length;
+      var fromSearch = lastVisits.filter(function (v) { return /google|bing|baidu|duckduckgo|yahoo|sogou/i.test(v.r || ''); }).length;
+      var ips = {};
+      lastVisits.forEach(function (v) { if (v.ip) ips[v.ip] = 1; });
+      sum.innerHTML =
+        '<div class="vcard"><div class="vnum">' + todayCount + '</div><div class="vlab">今日访问（北京时间）</div></div>' +
+        '<div class="vcard"><div class="vnum">' + (st.totalStored != null ? st.totalStored : lastVisits.length) + '</div><div class="vlab">累计已存访问（最多保留 2000 条）</div></div>' +
+        '<div class="vcard"><div class="vnum">' + fromSearch + '</div><div class="vlab">来自搜索引擎（最近 ' + lastVisits.length + ' 条内）</div></div>' +
+        '<div class="vcard"><div class="vnum">' + Object.keys(ips).length + '</div><div class="vlab">独立 IP 数（最近 ' + lastVisits.length + ' 条内）</div></div>';
+      if (!st.kvBound) {
+        kvNote.innerHTML = '<div class="vnote"><b>访问记录存储（Cloudflare KV）还未绑定到本网站。</b>绑定后需要重新部署一次才会生效（Cloudflare 的绑定和密钥一样，要新部署才注入）。绑定步骤：<br>' +
+          '1. 打开 Cloudflare Dashboard → <b>Workers &amp; Pages</b> → <b>omnihere-site</b> → <b>Settings</b> → <b>Bindings</b> → <b>Add</b> → <b>KV namespace</b>。<br>' +
+          '2. Variable name（变量名称）必须填 <span class="vcode">VISITS</span>；下面 KV namespace 可以直接选你 slw-simba 已经在用的那个空间（两个站存不同 key，数据不会混），也可以新建一个 <span class="vcode">omnihere-visits</span>。<br>' +
+          '3. 保存后去 <b>Deployments</b> 对最新一条部署点 <b>Retry deployment</b>（或告诉我，我推个空提交帮你触发重新部署），本提示就会消失、开始记数。</div>';
+      }
+    } catch (e) {
+      lastVisits = [];
+      sum.innerHTML = '<div class="vnote err">读取访问记录失败：' + escV(e.message) + '</div>';
+    }
+    renderVisitsTable();
+
+    // keywords
+    try {
+      var kw = await kwP;
+      if (!kw.configured) {
+        kwBody.innerHTML = '<div class="vnote">Google 搜索关键词尚未连接（还差 Cloudflare 密钥 <span class="vcode">GSC_KEY</span>）。<br>' +
+          '需要先在 Google Search Console 添加并验证 <b>omnihere.art</b>，再创建一个 Google 服务账号、下载 JSON 密钥，把 JSON 全文粘贴到 Cloudflare Pages 的 <b>Settings → Variables and Secrets</b> 里的 <span class="vcode">GSC_KEY</span>，并把服务账号邮箱加到 Search Console 的用户权限中。配好后重新部署一次即可在这里看到搜索词。</div>';
+      } else if (kw.error) {
+        var emailBox = kw.clientEmail
+          ? '<div style="margin-top:8px">服务账号邮箱：<span class="vcode" id="gsc-sa-email">' + escV(kw.clientEmail) + '</span> <button type="button" id="copy-sa-btn" style="margin-left:6px;padding:3px 9px;font-size:12px">复制邮箱</button></div>'
+          : '';
+        kwBody.innerHTML = '<div class="vnote err">' + escV(kw.error) + emailBox + '</div>';
+        var cpBtn = $('copy-sa-btn');
+        if (cpBtn) cpBtn.onclick = function () {
+          var em = kw.clientEmail;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(em).then(function () { cpBtn.textContent = '已复制'; });
+          } else { prompt('请手动复制这个邮箱：', em); }
+        };
+      } else if (kw.keywords && kw.keywords.length) {
+        var html = '<div class="hint" style="margin-bottom:10px">资源：' + escV(kw.site) + ' · 统计区间：' + escV(kw.startDate) + ' 至 ' + escV(kw.endDate) + '（Search Console 数据有约 2–3 天延迟，这是正常的）</div>';
+        html += '<div style="overflow-x:auto"><table class="vtable"><thead><tr><th>搜索关键词</th><th>点击</th><th>展示次数</th><th>点击率</th><th>平均排名</th></tr></thead><tbody>';
+        html += kw.keywords.map(function (k) {
+          return '<tr><td>' + escV(k.keys && k.keys[0]) + '</td><td><b>' + escV(k.clicks) + '</b></td><td>' + escV(k.impressions) +
+            '</td><td>' + (k.ctr != null ? (k.ctr * 100).toFixed(1) + '%' : '—') + '</td><td>' + (k.position != null ? Number(k.position).toFixed(1) : '—') + '</td></tr>';
+        }).join('');
+        html += '</tbody></table></div>';
+        kwBody.innerHTML = html;
+      } else {
+        kwBody.innerHTML = '<div class="vnote">已连上 Google Search Console（资源：<b>' + escV(kw.site || 'omnihere.art') + '</b>），但近 28 天暂时还没有关键词数据。新域名收录初期或访问量较少时很常见，有人从 Google 搜到并展示/点击后会自动出现。</div>';
+      }
+    } catch (e) {
+      kwBody.innerHTML = '<div class="vnote err">读取关键词失败：' + escV(e.message) + '</div>';
+    }
+    $('vis-refresh-btn').disabled = false;
+    $('vis-refresh-btn').textContent = '刷新数据';
+  }
 
   async function commitTree(message, filesTree) {
     var ref = await gh('git/ref/heads/main');

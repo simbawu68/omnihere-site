@@ -870,3 +870,15 @@ TRANS.update({
     '进入板块详情 →': 'Enter section →',
     '显示全部项目': 'Show all projects',
 })
+
+
+TRANS.update({
+    '板块': 'Sections',
+    '沙头村': 'Shatou Village',
+    '左滩': 'Zuotan',
+    '新美安': 'San Mei On',
+    '发酵': 'Fermentation',
+    '玩乐': 'Play',
+    '蝴蝶': 'Butterfly',
+    '其他': 'Others',
+})

@@ -160,7 +160,7 @@ def build(g):
                     parts.append(g['p'](t))
         cards = g['project_cards_inner'](L.get('projects_sorted') or [], 'zh') if 'project_cards_inner' in g else ''
         parts.append('<section class="sec-projects"><h2>收录项目</h2><!--SECTION_PROJECTS-->' + cards + '<!--/SECTION_PROJECTS--></section>')
-        crumb = '<a href="index.html">项目</a> / ' + g['html'].escape(L['title'])
+        crumb = '<a href="index.html">板块</a> / ' + g['html'].escape(L['title'])
         body = ''.join(parts)
         g['write']('line-%d.html' % L['id'],
-                   g['shell'](L['title'], '板块 %02d' % L['id'], crumb, body, active='home'))
+                   g['shell'](L['title'], '', crumb, body, active='home'))

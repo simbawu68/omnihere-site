@@ -190,7 +190,7 @@ box-shadow:0 12px 26px rgba(45,35,20,.18);border-color:#d8b5a8}
 .sec-item:focus-visible{outline:none}
 .sec-item.active .sec-sq{transform:scale(1.04);border-color:var(--red);
 box-shadow:0 0 0 3px var(--red),0 10px 24px rgba(197,69,44,.18)}
-.sec-cap{display:block;margin-top:7px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.06em}
+.sec-cap{display:block;margin-top:8px;font-size:13.5px;font-weight:650;color:var(--ink);letter-spacing:.02em;text-align:center}
 .sec-item.active .sec-cap{color:var(--red)}
 .sec-tip{display:block;position:absolute;bottom:calc(100% + 10px);left:50%;z-index:80;
 width:214px;max-width:214px;padding:10px 13px;text-align:left;line-height:1.45;
@@ -202,7 +202,7 @@ transform:translateX(-50%) translateY(4px);transition:opacity .18s ease,transfor
 .sec-item:first-child:hover .sec-tip,.sec-item:first-child:focus-visible .sec-tip{transform:translateX(0) translateY(0)}
 .sec-item:last-child .sec-tip{left:auto;right:0;transform:translateX(0) translateY(4px)}
 .sec-item:last-child:hover .sec-tip,.sec-item:last-child:focus-visible .sec-tip{transform:translateX(0) translateY(0)}
-.tip-num{display:block;font-size:11px;color:var(--red);font-weight:700;letter-spacing:.05em;margin-bottom:2px}
+.tip-num{display:none}
 .tip-title{display:block;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.42}
 .tip-time{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
 .sec-panels{margin:0}
@@ -366,6 +366,19 @@ NAV = ('<header><div class="nav"><a class="brand" href="index.html">咩都有 <s
 FOOT = ('<footer><span>咩都有小组 · Omni-here Art Group</span>'
         '<span><a href="admin.html" style="color:inherit;text-decoration:underline">后台编辑</a></span></footer>')
 
+
+TRACK_JS = """
+(function(){
+ try{
+  if(/^\\/(admin|api)(\\/|$|\\.)/.test(location.pathname))return;
+  if(/bot|crawler|spider|HeadlessChrome/i.test(navigator.userAgent))return;
+  var payload=JSON.stringify({p:location.pathname,r:document.referrer||''});
+  if(navigator.sendBeacon){navigator.sendBeacon('/api/track',new Blob([payload],{type:'text/plain'}));}
+  else{fetch('/api/track',{method:'POST',headers:{'Content-Type':'text/plain'},body:payload,keepalive:true}).catch(function(){});}
+ }catch(e){}
+})();
+"""
+
 def shell(title, kicker, crumb, body, active='home', src=''):
     nav = NAV.replace('id="nav-%s"' % active, 'id="nav-%s" class="on"' % active) if active else NAV
     src_html = ('<div class="src">原文出处：%s</div>' % src) if src else ''
@@ -375,7 +388,7 @@ def shell(title, kicker, crumb, body, active='home', src=''):
             '<title>' + html.escape(title) + ' · 咩都有小组</title><style>' + CSS + '</style></head><body>'
             + nav + '<main><div class="crumb">' + crumb + '</div>'
             + kicker_html + body + src_html + '</main>' + FOOT
-            + '<script>' + JS + '</script></body></html>')
+            + '<script>' + JS + TRACK_JS + '</script></body></html>')
 
 def write(name, content):
     os.makedirs(OUT, exist_ok=True)
@@ -400,6 +413,25 @@ def _thumb_fig(thumb, pair=None, lang='zh'):
     return ''
 
 
+SECTION_SHORT = {
+    1: ('沙头村', 'Shatou Village'),
+    2: ('左滩', 'Zuotan'),
+    3: ('新美安', 'San Mei On'),
+    4: ('发酵', 'Fermentation'),
+    5: ('玩乐', 'Play'),
+    6: ('蝴蝶', 'Butterfly'),
+    7: ('其他', 'Others'),
+}
+
+
+def sec_short_label(S, lang='zh'):
+    sid = int(S.get('id', 0))
+    if lang == 'zh':
+        return S.get('short_zh') or SECTION_SHORT.get(sid, (None, None))[0] or S.get('title', '')
+    return (S.get('short_en') or SECTION_SHORT.get(sid, (None, None))[1]
+            or S.get('title_en') or S.get('title', ''))
+
+
 def home_section_order(sections):
     normal = [S for S in sections if not (int(S.get('id', 0)) == 7 or S.get('title') == '独立收录')]
     ind = [S for S in sections if int(S.get('id', 0)) == 7 or S.get('title') == '独立收录']
@@ -415,34 +447,35 @@ def section_chips_html(sections, lang='zh', i18n=None):
         sid = int(S['id'])
         title = S['title'] if lang == 'zh' else (S.get('title_en') or i18n.get(S['title'], S['title']))
         lead = S.get('lead', '') if lang == 'zh' else (S.get('lead_en') or i18n.get(S.get('lead', ''), S.get('lead', '')))
+        short_t = sec_short_label(S, lang)
         cov = S.get('cover') or S.get('thumb', '')
         cov_src = cov
         if cov and lang == 'en' and not cov.startswith('/'):
             cov_src = '/' + cov
-        num_label = ('板块 %02d' % sid) if lang == 'zh' else ('Section %02d' % sid)
         rz = S.get('range_zh', '')
         rlabel = rz if lang == 'zh' else (S.get('range_en') or i18n.get(rz, rz) or rz)
         href = S['page'] if lang == 'zh' else '/en/' + S['page']
         go_txt = '进入板块详情 →' if lang == 'zh' else 'Enter section →'
         reset_txt = '显示全部项目' if lang == 'zh' else 'Show all projects'
         items.append(
-            '<button type="button" class="sec-item" data-sec="%d" aria-expanded="false">'
+            '<button type="button" class="sec-item" data-sec="%d" aria-expanded="false" aria-label="%s">'
             '<span class="sec-sq"><img src="%s" alt="%s"></span>'
-            '<span class="sec-cap">%02d</span>'
-            '<span class="sec-tip" role="tooltip"><span class="tip-num">%s</span>'
+            '<span class="sec-cap">%s</span>'
+            '<span class="sec-tip" role="tooltip">'
             '<span class="tip-title">%s</span>%s</span></button>' % (
-                sid, html.escape(cov_src, quote=True), html.escape(title, quote=True), sid,
-                html.escape(num_label), html.escape(title),
+                sid, html.escape(title, quote=True), html.escape(cov_src, quote=True), html.escape(title, quote=True),
+                html.escape(short_t), html.escape(title),
                 ('<span class="tip-time">%s</span>' % html.escape(rlabel)) if rlabel else ''))
+        kicker_html = ('<div class="sec-panel-kicker">%s</div>' % html.escape(rlabel)) if rlabel else ''
         panels.append(
             '<div class="sec-panel" data-sec="%d" hidden>'
             '<span class="sec-panel-fig"><img src="%s" alt="%s"></span>'
-            '<div class="sec-panel-txt"><div class="sec-panel-kicker">%s · %s</div>'
+            '<div class="sec-panel-txt">%s'
             '<h3 class="sec-panel-title">%s</h3>%s'
             '<div class="sec-panel-actions"><a class="sec-go" href="%s">%s</a>'
             '<button type="button" class="sec-reset-btn" data-sec-reset>%s</button></div></div></div>' % (
                 sid, html.escape(cov_src, quote=True), html.escape(title, quote=True),
-                html.escape(num_label), html.escape(rlabel), html.escape(title),
+                kicker_html, html.escape(title),
                 ('<p class="sec-panel-lead">%s</p>' % html.escape(lead)) if lead else '',
                 html.escape(href, quote=True), go_txt, reset_txt))
     return '<div class="sec-strip-wrap"><div class="sec-strip" id="sec-strip">%s</div><div class="sec-panels">%s</div></div>' % (
@@ -506,6 +539,8 @@ def build():
         if sd.get('end'):
             S['end'] = sd['end']
         default_zh_time = next((v for k, v in S['meta'] if k == '时间'), '')
+        S['short_zh'] = S.get('short_zh') or (cat.get('extra_short') or {}).get(str(sid), {}).get('zh', '')
+        S['short_en'] = S.get('short_en') or (cat.get('extra_short') or {}).get(str(sid), {}).get('en', '')
         S['range_zh'] = catmod.section_date_label(sid, cat, default_zh_time) or default_zh_time
         if S.get('start'):
             S['range_en'] = catmod.fmt_range(S['start'], S.get('end') or 'present', 'Present')
@@ -548,6 +583,7 @@ def build():
         'sections': [{
             'id': S['id'], 'page': S['page'],
             'title_zh': S['title'], 'title_en': (S.get('title_en') or merged_i18n.get(S['title'], S['title'])),
+            'short_zh': sec_short_label(S, 'zh'), 'short_en': sec_short_label(S, 'en'),
             'lead_zh': S.get('lead', ''), 'lead_en': (S.get('lead_en') or merged_i18n.get(S.get('lead', ''), S.get('lead', ''))),
             'thumb': S.get('thumb', ''),
             'cover': S.get('cover', '') or S.get('thumb', ''),
@@ -608,8 +644,8 @@ def build_extra_pages(g, all_projs, sections):
         parts.append('<section class="sec-projects"><h2>收录项目</h2><!--SECTION_PROJECTS-->'
                      + project_cards_inner(S.get('projects_sorted', []))
                      + '<!--/SECTION_PROJECTS--></section>')
-        crumb = '<a href="index.html">项目</a> / ' + html.escape(S['title'])
-        write(S['page'], g['shell'](S['title'], '板块 %02d' % S['id'], crumb, ''.join(parts), active='home'))
+        crumb = '<a href="index.html">板块</a> / ' + html.escape(S['title'])
+        write(S['page'], g['shell'](S['title'], '', crumb, ''.join(parts), active='home'))
     for P in [x for x in all_projs if x.get('is_extra')]:
         sid = P['line'][0]
         sec_page = 'line-%d.html' % sid
