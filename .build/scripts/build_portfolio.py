@@ -385,6 +385,7 @@ def shell(title, kicker, crumb, body, active='home', src=''):
     kicker_html = ('<div class="kicker">' + html.escape(kicker) + '</div>') if kicker else ''
     return ('<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">'
             '<meta name="google-site-verification" content="UQguJjVxWf3ZyXlSeh6_WrV0P_0QK9Rfj7qErKhIZS8">'
+            '<link rel="icon" type="image/svg+xml" href="/mie.svg"><link rel="icon" href="/favicon.ico" sizes="any">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>' + html.escape(title) + ' · 咩都有小组</title><style>' + CSS + '</style></head><body>'
             + nav + '<main><div class="crumb">' + crumb + '</div>'
