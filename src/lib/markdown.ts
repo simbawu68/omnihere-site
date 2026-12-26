@@ -51,7 +51,7 @@ function formatDate(date: string, lang: 'zh' | 'en'): string {
 }
 
 /** ![caption](/assets/img/x.png "50% center") → 带宽度/对齐的 figure */
-function renderWithFigures(body: string): string {
+export function renderWithFigures(body: string): string {
   const html = marked.parse(body, { async: false }) as string
   return html.replace(/<p>(<img[^>]*\/?>)<\/p>/g, (_full, imgTag: string) => {
     const alt = (imgTag.match(/\salt="([^"]*)"/) || [])[1] || ''

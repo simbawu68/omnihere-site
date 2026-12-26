@@ -476,3 +476,8 @@
 .omni-body figure[data-align="center"]{margin-left:auto;margin-right:auto}
 .omni-body figure img{width:100%;height:auto;margin:0 auto}
 .omni-body figcaption{font-family:var("PingFang SC","Noto Sans SC","Microsoft YaHei",Arial,sans-serif);font-size:12px;color:#7b766d;text-align:center;margin-top:10px}
+.omni-md-editor .w-md-editor{border:1px solid #d4d4d4;border-radius:0;background:#fff}
+.omni-md-editor .w-md-editor-toolbar{background:#f6f6f6;border-bottom:1px solid #e5e5e5}
+.omni-md-editor .w-md-editor-preview{padding:0 22px;background:#fff}
+.omni-md-editor .w-md-editor-preview .omni-body{padding:18px 0 30px}
+.omni-md-editor .w-md-editor-text-pre,.omni-md-editor .w-md-editor-text-input{font-size:14px;line-height:1.75}

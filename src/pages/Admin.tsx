@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type Vditor from 'vditor'
-import MdEditor from '@/components/MdEditor'
+import MdEditor, { type MdEditorHandle } from '@/components/MdEditor'
 import { buildFrontMatter, parseFrontMatter } from '@/lib/markdown'
 
 const TOKEN_KEY = 'omni_admin_token'
@@ -192,7 +191,7 @@ function JsonMdTab({ pwd, file, keys, labels }: {
   const [active, setActive] = useState(0)
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState('')
-  const vdRef = useRef<Vditor | null>(null)
+  const editorRef = useRef<MdEditorHandle | null>(null)
 
   useEffect(() => {
     getJson<Record<string, string>>(pwd, file)
@@ -221,7 +220,7 @@ function JsonMdTab({ pwd, file, keys, labels }: {
         ))}
       </div>
       <Status text={msg} />
-      <MdEditor key={k} initial={data[k] ?? ''} onChange={(v) => setData({ ...data, [k]: v })} onReady={(v) => { vdRef.current = v }} height={360} />
+      <MdEditor key={k} value={data[k] ?? ''} onChange={(v) => setData({ ...data, [k]: v })} onReady={(h) => { editorRef.current = h }} height={400} />
       <div className="mt-5"><Btn primary onClick={save} disabled={busy}>{busy ? '保存中…' : '保存并发布'}</Btn></div>
     </div>
   )
@@ -319,7 +318,7 @@ function PostEditor({ pwd, editor, setEditor, onDone }: {
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
-  const vdRef = useRef<Vditor | null>(null)
+  const editorRef = useRef<MdEditorHandle | null>(null)
 
   useEffect(() => {
     gh<{ name: string; type: string }[]>(pwd, 'contents/assets/img')
@@ -352,8 +351,7 @@ function PostEditor({ pwd, editor, setEditor, onDone }: {
     const url = '/assets/img/' + dir + '/' + name
     const title = [imgWidth !== '100%' ? imgWidth : '', imgAlign !== 'center' ? imgAlign : ''].filter(Boolean).join(' ')
     const snippet = '\n\n![](' + url + (title ? ' "' + title + '"' : '') + ')\n'
-    const v = vdRef.current
-    if (v) { v.insertValue(snippet); v.focus() }
+    if (editorRef.current) editorRef.current.insert(snippet)
     else setEditor((p) => (p ? { ...p, body: p.body + snippet } : p))
   }
 
@@ -407,6 +405,9 @@ function PostEditor({ pwd, editor, setEditor, onDone }: {
         <div><label className={labelCls}>slug</label><input value={editor.slug} onChange={(e) => setEditor({ ...editor, slug: e.target.value.toLowerCase().replace(/[^a-z0-9.-]/g, '-') })} className={inputCls} /></div>
       </div>
 
+      <label className={labelCls}>标签 / Tags（逗号分隔，发布时归类）</label>
+      <input value={editor.tags} onChange={(e) => setEditor({ ...editor, tags: e.target.value })} className={inputCls + ' mb-4'} placeholder="例如：工作室, 回顾" />
+
       <label className={labelCls}>封面图路径（留空自动取正文首图）</label>
       <input value={editor.thumb} onChange={(e) => setEditor({ ...editor, thumb: e.target.value })} className={inputCls + ' mb-4'} placeholder="/assets/img/p1/01.png" />
 
@@ -434,9 +435,13 @@ function PostEditor({ pwd, editor, setEditor, onDone }: {
         ))}
       </div>
 
-      <label className={labelCls}>正文（Typora 式即时渲染，支持标题/字号/粗体/图片/撤销重做）</label>
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <label className={labelCls + ' mb-0'}>正文 · 左栏 Markdown（可直接混写 HTML5 标签） / 右栏实时 HTML5 成品</label>
+        <button type="button" onClick={() => editorRef.current?.insert('\n\n<div>\n  \n</div>\n')}
+          className="border border-neutral-300 px-2.5 py-1 text-xs hover:border-black">+ 插入 HTML5 块</button>
+      </div>
       <div className="mb-6">
-        <MdEditor initial={editor.body} onChange={(v) => setEditor((p) => (p ? { ...p, body: v } : p))} onReady={(v) => { vdRef.current = v }} height={520} />
+        <MdEditor value={editor.body} onChange={(v) => setEditor((p) => (p ? { ...p, body: v } : p))} onReady={(h) => { editorRef.current = h }} height={560} />
       </div>
 
       <div className="flex gap-3">
