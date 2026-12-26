@@ -27,54 +27,9 @@
     "7": {
       "start": "2026-03",
       "end": "2026-05"
-    },
-    "8": {
-      "start": "2026-12",
-      "end": "present"
     }
   },
-  "extra_sections": [
-    {
-      "id": 8,
-      "title_zh": "自动化测试板块",
-      "title_en": "Automated Test Section",
-      "short_zh": "",
-      "short_en": "",
-      "lead_zh": "",
-      "lead_en": "",
-      "thumb": "",
-      "start": "2026-12",
-      "end": "present",
-      "body_zh": "",
-      "body_en": ""
-    }
-  ],
-  "extra_projects": [
-    {
-      "id": "p25",
-      "section_id": 2,
-      "date": "2026-12-27",
-      "title_zh": "自动化测试项目",
-      "title_en": "Automated Test Project",
-      "desc_zh": "",
-      "desc_en": "",
-      "thumb": "",
-      "body_zh": "",
-      "body_en": ""
-    }
-  ],
-  "i18n": {
-    "新美安：垂直村落的邻里印画": "San Mei On: Neighbourhood Prints in a Vertical Village",
-    "自动化测试板块": "Automated Test Section",
-    "2026.12—至今": "2026.12—Present",
-    "/ 自动化测试板块": "/ Automated Test Section",
-    "0 个": "0 projects",
-    "自动化测试项目": "Automated Test Project",
-    "/ 自动化测试项目": "/ Automated Test Project",
-    "左滩：水面之下": "Zuotan: Beneath the Surface"
-  },
-  "project_sections": {
-    "p05": 3,
-    "p25": 2
-  }
+  "extra_sections": [],
+  "extra_projects": [],
+  "i18n": {}
 }
