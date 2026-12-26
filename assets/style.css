@@ -81,22 +81,6 @@ main{flex:1;width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad) 
 .hero-side{max-width:340px;font-size:13px;color:var(--muted);line-height:1.8;padding-bottom:6px}
 .hero-side .hero-count{font-size:11px;letter-spacing:.16em;font-weight:700;color:var(--accent);display:block;margin-bottom:8px;text-transform:uppercase}
 
-.filmstrip{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:var(--gap);
-  margin-top:clamp(26px,4vw,48px);
-}
-.filmstrip a{position:relative;display:block;aspect-ratio:16/7;overflow:hidden;background:var(--line)}
-.filmstrip img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
-.filmstrip a:hover img{transform:scale(1.05)}
-.filmstrip .strip-tag{
-  position:absolute;left:10px;bottom:10px;
-  background:rgba(22,21,19,.78);color:#fff;
-  font-size:10px;letter-spacing:.1em;padding:4px 8px;
-  backdrop-filter:blur(4px);
-}
-
 /* 索引标题行 */
 .index-bar{
   display:flex;align-items:baseline;justify-content:space-between;gap:16px;
@@ -237,28 +221,26 @@ body.editing .site-header{top:var(--editor-bar-h,0px)}
 .editor-bar button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .editor-bar button.primary{background:#e5dfd2;color:#191816;border-color:#e5dfd2;font-weight:700}
 .editor-bar button.primary:hover{background:#fff}
+.editor-bar button:disabled{opacity:.38;cursor:not-allowed}
+.editor-bar button:disabled:hover{background:#2c2a26}
 .editor-bar .eb-status{color:#a9a49a;font-size:11px;margin-left:auto;white-space:nowrap}
 .editor-bar .eb-status.dirty{color:#f0a888}
 
-/* 可直接编辑的元素 */
-body.editing [data-edit]{
-  cursor:text;
+/* 短文本字段：TinyMCE 接管所有 data-edit，短字段额外给淡虚线提示 */
+body.editing [data-edit]:not([data-edit-rich]){
   outline:1px dashed transparent;
   outline-offset:3px;
-  transition:outline-color .15s,background .15s;
   border-radius:2px;
 }
-body.editing [data-edit]:hover{outline-color:rgba(198,71,44,.55)}
-body.editing [data-edit]:focus{outline:2px solid var(--accent);background:rgba(198,71,44,.06)}
-body.editing [data-edit]:empty::before{content:"点击输入…";color:#b5afa3}
+body.editing [data-edit]:not([data-edit-rich]):hover{outline-color:rgba(198,71,44,.55)}
 body.editing .tile-media[data-cover]{cursor:pointer}
 body.editing .tile-media[data-cover]:hover::after{
   content:"指定封面";position:absolute;inset:auto 0 0 0;z-index:5;
   background:var(--accent);color:#fff;text-align:center;
   font-size:11px;font-weight:700;padding:7px;letter-spacing:.08em;
 }
-body.editing .body figure img{cursor:pointer}
-body.editing .body figure img:hover{outline:3px solid var(--accent);outline-offset:-3px}
+/* TinyMCE 内联编辑态提示 */
+body.editing .tox-tbtn--enabled{background:var(--accent)!important}
 
 /* 侧栏：结构化列表/字段编辑 */
 #editor-panel:empty{display:none}

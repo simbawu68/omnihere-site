@@ -51,12 +51,14 @@
 
   function viewHash() {
     var h = location.hash || '#/';
-    return isEdit() ? (h.slice(6) || '#/') : h;
+    return isEdit() ? ('#' + (h.slice(6) || '/')) : h;
   }
 
-  // 可编辑属性：编辑模式挂载数据绑定路径
-  function ea(path) {
-    return isEdit() ? ' contenteditable="true" data-edit="' + esc(path) + '" spellcheck="false"' : '';
+  // 可编辑属性：编辑模式挂载数据绑定路径（rich=正文富文本）
+  function ea(path, rich) {
+    return isEdit()
+      ? ' data-edit="' + esc(path) + '"' + (rich ? ' data-edit-rich="1"' : '')
+      : '';
   }
 
   // 取文章封面：优先使用显式指定的 cover，否则自动取正文第一张图
@@ -117,19 +119,11 @@
     document.body.classList.toggle('editing', isEdit());
   }
 
-  // ---------- 首页：胶片条 + 自适应宫格 ----------
+  // ---------- 首页：自适应图片宫格 ----------
   function renderIndex() {
     var l = getLang();
     var enName = D.site.name.en;
     var zhName = D.site.name.zh;
-    var showcase = D.posts.filter(function (p) { return coverOf(p); }).slice(0, 4);
-    var strip = showcase.map(function (p) {
-      var i = D.posts.indexOf(p);
-      return '<a href="' + esc(route('#/post/' + p.slug)) + '">'
-        + '<img src="' + esc(coverOf(p)) + '" alt="">'
-        + '<span class="strip-tag">' + esc(t(p.category)) + ' · ' + String(i + 1).padStart(2, '0') + '</span>'
-        + '</a>';
-    }).join('');
 
     var tiles = D.posts.map(function (p, i) {
       var cover = coverOf(p);
@@ -163,10 +157,14 @@
       + '<div class="hero-side"><span class="hero-count">' + label + ' / ' + D.posts.length + '</span>'
       + '<span' + ea('site.tagline.' + l) + '>' + esc(t(D.site.tagline)) + '</span></div>'
       + '</div>'
-      + (strip ? '<div class="filmstrip">' + strip + '</div>' : '')
       + '</section>'
       + '<div class="index-bar"><span>' + label + ' &nbsp;·&nbsp; ' + String(D.posts.length).padStart(2, '0') + '</span><span class="hint">' + hint + '</span></div>'
       + '<div class="grid">' + tiles + '</div>';
+  }
+
+  // 正文富文本编辑区（由 TinyMCE 接管）
+  function editableBody(p, idx, l) {
+    return '<div class="body"' + ea('post.' + idx + '.body.' + l, true) + '>' + t(p.body) + '</div>';
   }
 
   // ---------- 文章页 ----------
@@ -188,7 +186,7 @@
       + '<h1 class="post-title"' + ea('post.' + idx + '.title.' + l) + '>' + esc(t(p.title)) + '</h1>'
       + (t(p.excerpt) ? '<div class="post-sub"' + ea('post.' + idx + '.excerpt.' + l) + '>' + esc(t(p.excerpt)) + '</div>' : '')
       + (cover ? '<div class="post-hero"><img src="' + esc(cover) + '" alt="' + esc(t(p.title)) + '"' + (isEdit() ? ' data-cover="' + idx + '"' : '') + '></div>' : '')
-      + '<div class="post-body-wrap"><div class="body"' + ea('post.' + idx + '.body.' + l) + '>' + t(p.body) + '</div></div>'
+      + '<div class="post-body-wrap">' + editableBody(p, idx, l) + '</div>'
       + '<nav class="post-nav">'
       + (prev ? '<a href="' + esc(route('#/post/' + prev.slug)) + '"><div class="nav-label">← ' + (l === 'en' ? 'Previous' : '上一篇') + '</div><div class="nav-title">' + esc(t(prev.title)) + '</div></a>' : '<span></span>')
       + (next ? '<a href="' + esc(route('#/post/' + next.slug)) + '"><div class="nav-label">' + (l === 'en' ? 'Next' : '下一篇') + ' →</div><div class="nav-title">' + esc(t(next.title)) + '</div></a>' : '<span></span>')
@@ -203,7 +201,7 @@
     return '<section class="page-page">'
       + '<h1 class="page-title"' + ea(key + '.title.' + l) + '>' + esc(t(data.title)) + '</h1>'
       + (imgs.length ? '<div class="page-strip">' + imgs.map(function (src) { return '<img src="' + esc(src) + '" alt="">'; }).join('') + '</div>' : '')
-      + '<div class="body"' + ea(key + '.body.' + l) + '>' + t(data.body) + '</div>'
+      + '<div class="body"' + ea(key + '.body.' + l, true) + '>' + t(data.body) + '</div>'
       + '</section>';
   }
 
