@@ -864,3 +864,9 @@ ALT_TRANS = {
     '「春日星茶」茶包装': '"Spring Star Tea" tea packaging',
     '咩都有工作室微信公众号二维码': 'QR code for the WeChat Official Account of Omni-here Studio',
 }
+
+
+TRANS.update({
+    '进入板块详情 →': 'Enter section →',
+    '显示全部项目': 'Show all projects',
+})

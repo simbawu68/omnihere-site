@@ -48,16 +48,23 @@ blockquote cite{display:block;text-align:right;font-size:13px;color:var(--muted)
 display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);background:#f2eee6}
 .ph-icon{font-size:26px;color:var(--red)}
 .video.placeholder small{font-size:12px}
-.proj-list{display:grid;gap:16px;margin:26px 0}
-.proj-card{display:grid;grid-template-columns:210px 1fr;background:var(--card);
-border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}
-.proj-card:hover{transform:translateY(-2px);border-color:#d8b5a8;box-shadow:0 10px 26px rgba(45,35,20,.07)}
-.proj-card figure{margin:0;height:100%}
-.proj-card img{width:100%;height:100%;object-fit:cover;border-radius:0}
-.proj-card-body{padding:16px 20px}
-.proj-meta{font-size:12px;color:var(--muted);letter-spacing:.04em;margin-bottom:4px}
-.proj-card p{font-size:14px;color:var(--muted);margin:6px 0 10px;line-height:1.7}
-.more{font-size:13px;color:var(--red);font-weight:600}
+.proj-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px;margin:20px 0}
+.proj-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;
+overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.proj-card:hover{transform:translateY(-3px);border-color:#d8b5a8;box-shadow:0 10px 26px rgba(45,35,20,.08)}
+.proj-card figure{margin:0;width:100%;aspect-ratio:1/1;overflow:hidden;background:#eee9df}
+.proj-card figure img{width:100%;height:100%;object-fit:cover;object-position:center 28%;border-radius:0}
+.proj-card-body{padding:12px 14px 14px}
+.proj-meta{font-size:11.5px;color:var(--muted);letter-spacing:.02em;margin-bottom:4px;line-height:1.45}
+.proj-card h3{font-size:15px;margin:0;line-height:1.45;font-weight:700}
+.proj-card p{display:none}
+.more{display:none}
+.proj-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:36px 0 6px}
+.proj-toolbar h2{margin:0}
+.proj-reset{font:inherit;font-size:13px;color:var(--red);background:var(--red-soft);border:0;
+border-radius:99px;padding:6px 14px;cursor:pointer}
+.proj-reset:hover{background:#f6dcd4}
+td strong{font-weight:700;color:var(--ink)}
 .line-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:26px 0}
 .line-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}
 .line-card:hover{transform:translateY(-2px);border-color:#d8b5a8;box-shadow:0 10px 26px rgba(45,35,20,.07)}
@@ -97,15 +104,53 @@ display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .lang-sw a:hover{color:var(--red)}
 .note{font-size:13px;color:var(--muted)}
 
-.sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:8px 0 16px}
-.sec-chip{position:relative;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow:hidden;transition:.2s}
-.sec-chip:hover{border-color:#d8b5a8;box-shadow:0 6px 18px rgba(45,35,20,.07)}
-.sec-chip figure{margin:0;width:56px;height:56px;flex:none;border-radius:6px;overflow:hidden}
-.sec-chip figure img{width:100%;height:100%;object-fit:cover;border-radius:0}
-.sec-chip .num{font-size:11px;color:var(--red);font-weight:700;letter-spacing:.06em}
-.sec-chip .t{font-size:14.5px;font-weight:650;line-height:1.35;margin-top:2px}
-.sec-chip .tip{position:absolute;inset:0;background:rgba(255,253,249,.97);padding:10px 12px;font-size:12px;line-height:1.55;color:#3d3831;opacity:0;visibility:hidden;transition:.18s;overflow:hidden;display:block}
-.sec-chip:hover .tip,.sec-chip:focus-visible .tip{opacity:1;visibility:visible}
+.home-page main{max-width:1080px}
+.sec-strip-wrap{position:relative;margin:6px 0 4px}
+.sec-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:14px;align-items:start;margin:8px 0 0;padding-top:6px}
+.sec-item{position:relative;display:block;width:100%;background:none;border:0;padding:0;margin:0;
+font:inherit;color:inherit;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
+.sec-sq{display:block;width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#eee9df;
+border:1px solid var(--line);box-shadow:0 3px 12px rgba(45,35,20,.06);
+transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.sec-sq img{width:100%;height:100%;object-fit:cover;border-radius:0;display:block}
+.sec-item:hover .sec-sq,.sec-item:focus-visible .sec-sq{transform:scale(1.09);
+box-shadow:0 12px 26px rgba(45,35,20,.18);border-color:#d8b5a8}
+.sec-item:focus-visible{outline:none}
+.sec-item.active .sec-sq{transform:scale(1.04);border-color:var(--red);
+box-shadow:0 0 0 3px var(--red),0 10px 24px rgba(197,69,44,.18)}
+.sec-cap{display:block;margin-top:7px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.06em}
+.sec-item.active .sec-cap{color:var(--red)}
+.sec-tip{display:block;position:absolute;bottom:calc(100% + 10px);left:50%;z-index:80;
+width:214px;max-width:214px;padding:10px 13px;text-align:left;line-height:1.45;
+background:#fffdf9;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(30,25,15,.16);
+opacity:0;visibility:hidden;pointer-events:none;
+transform:translateX(-50%) translateY(4px);transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.sec-item:hover .sec-tip,.sec-item:focus-visible .sec-tip{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.sec-item:first-child .sec-tip{left:0;transform:translateX(0) translateY(4px)}
+.sec-item:first-child:hover .sec-tip,.sec-item:first-child:focus-visible .sec-tip{transform:translateX(0) translateY(0)}
+.sec-item:last-child .sec-tip{left:auto;right:0;transform:translateX(0) translateY(4px)}
+.sec-item:last-child:hover .sec-tip,.sec-item:last-child:focus-visible .sec-tip{transform:translateX(0) translateY(0)}
+.tip-num{display:block;font-size:11px;color:var(--red);font-weight:700;letter-spacing:.05em;margin-bottom:2px}
+.tip-title{display:block;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.42}
+.tip-time{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
+.sec-panels{margin:0}
+.sec-panel[hidden]{display:none}
+.sec-panel{display:flex;gap:22px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+border-left:4px solid var(--red);border-radius:14px;padding:20px 22px;margin:18px 0 6px;
+box-shadow:0 8px 24px rgba(45,35,20,.05)}
+.sec-panel-fig{display:block;width:196px;height:196px;flex:none;border-radius:10px;overflow:hidden;background:#eee9df}
+.sec-panel-fig img{width:100%;height:100%;object-fit:cover;border-radius:0;display:block}
+.sec-panel-txt{flex:1;min-width:0}
+.sec-panel-kicker{font-size:12.5px;color:var(--red);font-weight:700;letter-spacing:.04em}
+.sec-panel-title{font-size:23px;line-height:1.4;margin:4px 0 8px}
+.sec-panel-lead{font-size:15px;line-height:1.8;color:#3d3831;margin:0 0 14px}
+.sec-panel-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:6px}
+.sec-go{display:inline-block;font-size:14px;font-weight:600;color:#fff;background:var(--red);
+padding:7px 16px;border-radius:99px}
+.sec-go:hover{background:#ab3620}
+.sec-reset-btn{font:inherit;font-size:13px;color:var(--muted);background:#f3efe6;border:0;
+border-radius:99px;padding:7px 14px;cursor:pointer}
+.sec-reset-btn:hover{color:var(--red);background:var(--red-soft)}
 .contact-wrap{position:relative}
 .contact-btn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
 .contact-btn:hover,.contact-btn[aria-expanded="true"]{color:var(--red)}
@@ -121,12 +166,25 @@ display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 .src{font-size:12.5px;color:var(--muted);margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
 .src a{color:var(--teal)}
+@media(max-width:960px){
+ .sec-strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .proj-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media(max-width:720px){
  h1{font-size:29px}.nav-links{gap:14px}.line-list,.members,.gallery.pair,.gallery.trio{grid-template-columns:1fr}
- .proj-card{grid-template-columns:1fr}.proj-card figure{height:190px}
+ .proj-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .proj-card-body{padding:9px 10px 11px}
+ .proj-card h3{font-size:13.5px}
+ .sec-strip{gap:12px}
+ .sec-tip{display:none}
+ .sec-panel{flex-direction:column;padding:16px}
+ .sec-panel-fig{width:160px;height:160px}
+ .sec-panel-title{font-size:20px}
  .brand small{display:none}
- .sec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .nav-links{gap:12px;font-size:13px}
+}
+@media(max-width:540px){
+ .sec-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 </style></head><body><header><div class="nav"><a class="brand" href="/en/">Omni-here <small>OMNI-HERE ART GROUP</small></a><nav class="nav-links"><a href="/en/" id="nav-home" class="on">Projects</a><a href="about.html" id="nav-about">People &amp; CV</a><span class="contact-wrap"><button type="button" class="contact-btn" id="contact-btn" aria-expanded="false">Contact Us</button><div class="contact-panel" id="contact-panel"><a class="c-item" href="https://www.xiaohongshu.com/user/profile/6003b45a0000000001003d13" target="_blank" rel="noopener"><span class="c-ico"><svg width="24" height="24" viewbox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#ff2442"/><text x="12" y="16.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="sans-serif">红</text></svg></span><span>Xiaohongshu</span></a><a class="c-item" href="https://www.instagram.com/omnihere_artgroup/" target="_blank" rel="noopener"><span class="c-ico"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="#d64578" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#d64578" stroke="none"/></svg></span><span>Instagram</span></a><div class="wx-box"><div><span class="c-ico"><svg width="24" height="24" viewbox="0 0 24 24" fill="#07c160"><path d="M9.5 4C5.4 4 2 6.7 2 10c0 1.9 1 3.5 2.6 4.6L4 16.8l2.5-1.2c.9.3 1.9.4 3 .4h.4c-.2-.5-.4-1.1-.4-1.7 0-3.3 3.1-6 7-6h.4C16.4 5.9 13.2 4 9.5 4zm-2.6 4.6c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1-.5 1.1-1.1 1.1zm5.2 0c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1-.5 1.1-1.1 1.1zM16.5 11c-3.6 0-6.5 2.3-6.5 5.1s2.9 5.1 6.5 5.1c.8 0 1.6-.1 2.3-.3l2.2 1-.5-1.8c1.2-.9 2-2.1 2-3.6 0-2.9-2.9-5.5-6-5.5zm-2.2 4c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9zm4.4 0c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z"/></svg></span><div class="wx-t">WeChat Official Account</div><small>咩都有工作室</small></div><img src="/assets/wechat-qr.jpg" alt="QR code for the WeChat Official Account of Omni-here Studio"></div></div></span><span class="lang-sw"><a href="/p08">中</a><span>/</span><span>EN</span></span></nav></div></header><main><div class="crumb"><a href="/en/">Projects</a> / <a href="/en/line-2">Zuotan: Beneath the Surface</a> / Workshop Vol.02 "Building a Scenic Area for Mosquitoes"</div><div class="kicker">Projects</div><p>"On May 24, 2025, Omni-here Art Group launched its second public workshop of the Zuotan residency at Ergao Dance · Nanfang Dance Hall: 'A Scenic Area for Mosquitoes — Custom Mosquito Nets for Zuotan.'"</p><div class="meta"><span><b>Time</b> 2025.5.24 14:00—17:00</span><span><b>Location</b> Ergao Dance · Nanfang Dance Hall (3500 Bookhouse, Zuotan Village) and outdoors</span><span><b>Concept &amp; Extensions</b> Zuotan Project Creative LAB 2024</span></div><div class="hero"><figure><img src="/assets/articles/a15/img_03.jpg" loading="lazy" alt="Poster of &quot;A Scenic Area for Mosquitoes — Custom Mosquito Nets for Zuotan&quot; workshop"><figcaption>Poster of "A Scenic Area for Mosquitoes — Custom Mosquito Nets for Zuotan" workshop</figcaption></figure></div><h2>01 / Starting from Construction Sites and Mosquito Buzz</h2><p>"Our residency in Zuotan was also a process of waging a daily hard battle against mosquitoes. Shunde in May and June had already turned humid and hot, and the mosquitoes grew ever bolder… Yet the actual effect of swatting at them was always minimal — mosquitoes can always dodge our movements fast in the dark. What are mosquitoes thinking? How do they perceive space?"</p><p>"One of our strongest impressions of Zuotan Village came from construction sites — construction is an inescapable everyday sight in Zuotan: sites are scattered all over the village, with one project following another. Here we watched road materials get replaced, building facades change, boardwalks go up, and riverside parking lots get built." "The roar of construction mingled with the buzz of mosquitoes in our ears, together shaping our sonic impression of Zuotan."</p><div class="gallery pair"><figure><img src="/assets/articles/a15/img_02.jpg" loading="lazy" alt="Omni-here Art Group project image"></figure><figure><img src="/assets/articles/a15/img_06.jpg" loading="lazy" alt="Omni-here Art Group project image"></figure></div><p class="fig-note">Boardwalk construction site along the West River; small posters pasted on the wall next to Nanfang Dance Hall</p><h2>02 / Preparation: Mosquito Nets, Silk-Reeling Mill, and Chats with Residents</h2><p>"There was a very direct trigger for our choice of mosquito nets: Zuotan had recently gained a small private factory customizing mosquito nets, and its A4 white-paper, black-font flyers were posted everywhere — we were immediately hooked." The group visited a mosquito-net customization workshop to ask Sister Hua about her craft. "Her eyes lit up the moment she talked about making mosquito nets, telling us plainly that it is her greatest hobby."</p><p>"We read the legend of the mosquito net's earliest origin: splitting hair into fine strands and weaving them into a mesh net. Hair, as an extension of the body and a non-living part atop a living organism, is shaped into a barrier protecting the human body, keeping other organisms out." Following this material thread, the group also found the ruins of Shunde's first mechanized silk-reeling mill from the late Qing dynasty — right beside a basketball court we had passed many times: "the original space of the mill had been bulldozed flat, the ground fully cemented over into a public fitness and children's play space."</p><div class="gallery pair"><figure><img src="/assets/articles/a15/img_08.jpg" loading="lazy" alt="Omni-here Art Group project image"></figure><figure><img src="/assets/articles/a15/img_10.jpg" loading="lazy" alt="Omni-here Art Group project image"></figure></div><p class="fig-note">At Sister Hua's small shop and the silk mill ruins: children playing on hanging fitness equipment</p><p>The group also talked with Zuotan residents about changes in riverside life. Captain A Hui said: "Zuotan's development has little industry — very few factories — so agriculture and tourism are bound to grow," and "this part of Zuotan used to be Longjiang's Siberia, a place nobody bothered to open up." Ceramic artist A De said: "some originally open spaces have turned into parking lots or had large art installations installed, and (the pace of life) has sped up," "it breaks a kind of quietness… things have become much more regulated now, with lots more rules." Teacher Hu of the Chinese painting studio said: "there's no especially grand scenery, but there are small views," and "there are also historical stories here — if someone could tell them when you arrive, that would be even better."</p><div class="gallery trio"><figure><img src="/assets/articles/a15/img_12.jpg" loading="lazy" alt="Omni-here Art Group project image"></figure><figure><img src="/assets/articles/a15/img_13.jpg" loading="lazy" alt="Omni-here Art Group project image"></figure><figure><img src="/assets/articles/a15/img_14.jpg" loading="lazy" alt="Omni-here Art Group project image"></figure></div><p class="fig-note">Captain A Hui, ceramic artist A De, and Teacher Hu of the Chinese painting studio</p><h2>03 / The Workshop Process</h2><p><strong>a. Talking About Scenery (Scenic Areas)</strong> — Watching video of residents discussing changes after tourism development in their hometown, "talking through how everyday living spaces transform into emphasized spaces for looking."<br><strong>b. Wandering and Site Selection</strong> — "Walking together inside and outside a scenic area under construction, noticing what is changing and what is about to change," and discussing "what kind of construction differs from violent, uniform top-down planning?"<br><strong>c. Looking Like a Mosquito</strong> — "Starting from a mosquito's perspective, attending to their ecological essentials when considering environmental questions, as well as the many things not strictly needed for survival," through movement games and sound exercises switching between "human perspective and mosquito perspective."<br><strong>d. Making a Mosquito Net</strong> — "Having completed the shift in identity and received mosquito passports issued by Omni-here, everyone began customizing a 'scenic area for mosquitoes' for an individual mosquito," using mosquito-net mesh, wire, and mixed materials to simulate the process of designating and building a scenic area.</p><div class="gallery trio"><figure><img src="/assets/articles/a15/img_16.jpg" loading="lazy" alt="Omni-here Art Group project image"></figure><figure><img src="/assets/articles/a15/img_18.jpg" loading="lazy" alt="Omni-here Art Group project image"></figure><figure><img src="/assets/articles/a15/img_22.jpg" loading="lazy" alt="Omni-here Art Group project image"></figure><figure><img src="/assets/articles/a15/img_24.jpg" loading="lazy" alt="Omni-here Art Group project image"></figure><figure><img src="/assets/articles/a15/img_32.jpg" loading="lazy" alt="Omni-here Art Group project image"></figure></div><p class="fig-note">Seated discussion, outdoor wandering, human–mosquito perspective movement games, mosquito passports, and net-making in progress</p><figure class="video"><video controls preload="metadata" playsinline src="/assets/videos/a15_v01.mp4"></video><figcaption>Bonus: click to hear a swarm of mosquitoes flying around your ears</figcaption></figure><h2>04 / Returning to the Mosquito Net Itself</h2><p>"From hair, to silk, and finally to nylon. Starting from myth, we glimpse through the changing materials of the mosquito net itself the ambiguous boundaries between body and material, and between life and production."</p><p>"When everyone becomes a mosquito, all the questions suddenly seem able to stop being quite so heavy and complicated." "In this workshop we continued the problem consciousness and collaborative method confirmed in our earlier 'Touch a Fish' workshop — setting aside categorical value judgments for a while, and first trying narrative fiction as a way to simulate concrete local problems… This time, we introduced a 'non-human perspective' to try to more thoroughly remove the positional bias carried by narrative personhood."</p><p><span class="note">The concept and extensions of this workshop come from "Zuotan Project Creative LAB 2024"; thanks to "Ergao Dance · Nanfang Dance Hall · Heding Zai Chuang" for supporting the group's residency.</span></p><div class="related"><h3>Related Projects</h3><ul><li><a href="/en/p07">Workshop Vol.01 "Touch a Fish"</a></li><li><a href="/en/p09">Residency Exhibition "Beneath the Surface"</a></li></ul></div></main><footer><span>Omni-here Art Group</span><span><a href="/admin" style="color:inherit;text-decoration:underline">Admin</a></span></footer><script>
 document.addEventListener('click',function(e){
@@ -154,4 +212,56 @@ document.addEventListener('click',function(e){
 document.addEventListener('keydown',function(e){
  if(e.key==='Escape'){var p=document.getElementById('contact-panel');if(p)p.classList.remove('open');}
 });
+(function(){
+ function initHomeSec(){
+  var strip=document.getElementById('sec-strip');
+  if(!strip)return;
+  var heading=document.getElementById('proj-list-heading');
+  if(heading)heading.setAttribute('data-default-label',heading.textContent);
+  var defaultLabel=heading?heading.textContent:'';
+  var resetBtn=document.getElementById('proj-reset');
+  var items=Array.prototype.slice.call(strip.querySelectorAll('.sec-item'));
+  var panels=Array.prototype.slice.call(document.querySelectorAll('.sec-panel'));
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.proj-list .proj-card[data-section]'));
+  function clearAll(){
+   items.forEach(function(b){b.classList.remove('active');b.setAttribute('aria-expanded','false');});
+   panels.forEach(function(p){p.hidden=true;});
+   cards.forEach(function(c){c.style.display='';});
+   if(heading)heading.textContent=defaultLabel;
+   if(resetBtn)resetBtn.hidden=true;
+  }
+  function selectSec(sid){
+   items.forEach(function(b){
+    var on=b.getAttribute('data-sec')===String(sid);
+    b.classList.toggle('active',on);
+    b.setAttribute('aria-expanded',on?'true':'false');
+   });
+   var foundTitle='';
+   panels.forEach(function(p){
+    var on=p.getAttribute('data-sec')===String(sid);
+    p.hidden=!on;
+    if(on){var t=p.querySelector('.sec-panel-title');if(t)foundTitle=t.textContent;}
+   });
+   cards.forEach(function(c){
+    c.style.display=(c.getAttribute('data-section')===String(sid))?'':'none';
+   });
+   if(heading)heading.textContent=foundTitle||defaultLabel;
+   if(resetBtn)resetBtn.hidden=false;
+  }
+  items.forEach(function(b){
+   b.addEventListener('click',function(e){
+    e.preventDefault();
+    var sid=b.getAttribute('data-sec');
+    if(b.classList.contains('active'))clearAll();
+    else selectSec(sid);
+   });
+  });
+  document.querySelectorAll('[data-sec-reset], #proj-reset').forEach(function(r){
+   r.addEventListener('click',function(e){e.preventDefault();clearAll();});
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')clearAll();});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initHomeSec);
+ else initHomeSec();
+})();
 </script></body></html>

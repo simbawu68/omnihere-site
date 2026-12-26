@@ -65,6 +65,8 @@ def fmt_range(start, end, present_label='至今'):
     if str(end).lower() == 'present' or end == '':
         return a + '—' + present_label
     b = fmt_month(end)
+    if a == b:
+        return a
     ya, yb = a.split('.')[0], b.split('.')[0]
     if ya == yb and '.' in b:
         b = b.split('.')[1]
@@ -117,6 +119,7 @@ def unified_projects(base_projects, base_lines, cat, resolve_thumb=None):
         d = dict(P)
         d['desc'] = P['lead']
         d['page'] = P['id'] + '.html'
+        d['section_id'] = P['line'][0]
         d['sort_date'] = PROJECT_SORT_DATES.get(P['id'], '2024-01-01')
         d['card_date'] = PROJECT_CARD_DATES.get(P['id'], '')
         d['section_title'] = sec_titles.get(P['line'][0], P['line'][1])
@@ -127,7 +130,7 @@ def unified_projects(base_projects, base_lines, cat, resolve_thumb=None):
         sid = int(ep.get('section_id', 1))
         thumb = ep.get('thumb', '')
         d = dict(
-            id=ep['id'], title=ep['title_zh'], title_en=ep.get('title_en') or ep['title_zh'],
+            id=ep['id'], section_id=sid, title=ep['title_zh'], title_en=ep.get('title_en') or ep['title_zh'],
             desc=ep.get('desc_zh', ''), desc_en=ep.get('desc_en') or ep.get('desc_zh', ''),
             lead=ep.get('desc_zh', ''), meta=[('时间', fmt_date(ep.get('date', '')))],
             line=(sid, sec_titles.get(sid, '')), page=ep['id'] + '.html',

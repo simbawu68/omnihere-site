@@ -199,6 +199,7 @@ def build(out_dir, sections=None, all_projs=None, cat=None):
     all_missing_t, all_missing_a = [], []
 
     import build_portfolio as bp
+    import content_about as ca
     merged_map = dict(TRANS)
     for k, v in extra_i18n.items():
         if v:
@@ -253,10 +254,18 @@ def build(out_dir, sections=None, all_projs=None, cat=None):
                 body_html_en = extra_body_en if '<' in extra_body_en else ''.join('<p>%s</p>' % html.escape(p.strip()).replace('\n', '<br>') for p in re.split(r'\n\s*\n', extra_body_en) if p.strip())
                 b_html = '<!--EXTRA_BODY--><div class="extra-body">' + body_html_en + '</div><!--/EXTRA_BODY-->'
                 en_doc = re.sub(r'<!--EXTRA_BODY-->[\s\S]*?<!--/EXTRA_BODY-->', lambda m: b_html, en_doc, count=1)
+        # replace CV table with English version that mirrors <strong> name emphasis
+        if base == 'about.html':
+            edir_about = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'edits', 'en', 'about.json')
+            if not os.path.exists(edir_about):
+                en_doc = re.sub(r'<table>[\s\S]*?</table>',
+                                lambda m: ca.cv_table_html(merged_map, 'en'), en_doc, count=1)
         # refresh catalog-driven card blocks in English
         if sections:
             if base == 'index.html':
-                en_doc = sec_cards_re.sub(lambda m: bp.section_chips_html(sections, 'en', merged_map), en_doc, count=1)
+                en_doc = sec_cards_re.sub(
+                    lambda m: '<!--SECTION_CARDS-->' + bp.section_chips_html(sections, 'en', merged_map) + '<!--/SECTION_CARDS-->',
+                    en_doc, count=1)
                 en_doc = proj_cards_re.sub(lambda m: '<!--PROJECT_CARDS-->' + bp.project_cards_inner(all_projs or [], 'en', merged_map) + '<!--/PROJECT_CARDS-->', en_doc, count=1)
             elif base.startswith('line-'):
                 S = next((x for x in sections if x['page'] == base), None)

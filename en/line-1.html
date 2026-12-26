@@ -48,16 +48,23 @@ blockquote cite{display:block;text-align:right;font-size:13px;color:var(--muted)
 display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);background:#f2eee6}
 .ph-icon{font-size:26px;color:var(--red)}
 .video.placeholder small{font-size:12px}
-.proj-list{display:grid;gap:16px;margin:26px 0}
-.proj-card{display:grid;grid-template-columns:210px 1fr;background:var(--card);
-border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}
-.proj-card:hover{transform:translateY(-2px);border-color:#d8b5a8;box-shadow:0 10px 26px rgba(45,35,20,.07)}
-.proj-card figure{margin:0;height:100%}
-.proj-card img{width:100%;height:100%;object-fit:cover;border-radius:0}
-.proj-card-body{padding:16px 20px}
-.proj-meta{font-size:12px;color:var(--muted);letter-spacing:.04em;margin-bottom:4px}
-.proj-card p{font-size:14px;color:var(--muted);margin:6px 0 10px;line-height:1.7}
-.more{font-size:13px;color:var(--red);font-weight:600}
+.proj-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px;margin:20px 0}
+.proj-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;
+overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.proj-card:hover{transform:translateY(-3px);border-color:#d8b5a8;box-shadow:0 10px 26px rgba(45,35,20,.08)}
+.proj-card figure{margin:0;width:100%;aspect-ratio:1/1;overflow:hidden;background:#eee9df}
+.proj-card figure img{width:100%;height:100%;object-fit:cover;object-position:center 28%;border-radius:0}
+.proj-card-body{padding:12px 14px 14px}
+.proj-meta{font-size:11.5px;color:var(--muted);letter-spacing:.02em;margin-bottom:4px;line-height:1.45}
+.proj-card h3{font-size:15px;margin:0;line-height:1.45;font-weight:700}
+.proj-card p{display:none}
+.more{display:none}
+.proj-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:36px 0 6px}
+.proj-toolbar h2{margin:0}
+.proj-reset{font:inherit;font-size:13px;color:var(--red);background:var(--red-soft);border:0;
+border-radius:99px;padding:6px 14px;cursor:pointer}
+.proj-reset:hover{background:#f6dcd4}
+td strong{font-weight:700;color:var(--ink)}
 .line-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:26px 0}
 .line-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}
 .line-card:hover{transform:translateY(-2px);border-color:#d8b5a8;box-shadow:0 10px 26px rgba(45,35,20,.07)}
@@ -97,15 +104,53 @@ display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .lang-sw a:hover{color:var(--red)}
 .note{font-size:13px;color:var(--muted)}
 
-.sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:8px 0 16px}
-.sec-chip{position:relative;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow:hidden;transition:.2s}
-.sec-chip:hover{border-color:#d8b5a8;box-shadow:0 6px 18px rgba(45,35,20,.07)}
-.sec-chip figure{margin:0;width:56px;height:56px;flex:none;border-radius:6px;overflow:hidden}
-.sec-chip figure img{width:100%;height:100%;object-fit:cover;border-radius:0}
-.sec-chip .num{font-size:11px;color:var(--red);font-weight:700;letter-spacing:.06em}
-.sec-chip .t{font-size:14.5px;font-weight:650;line-height:1.35;margin-top:2px}
-.sec-chip .tip{position:absolute;inset:0;background:rgba(255,253,249,.97);padding:10px 12px;font-size:12px;line-height:1.55;color:#3d3831;opacity:0;visibility:hidden;transition:.18s;overflow:hidden;display:block}
-.sec-chip:hover .tip,.sec-chip:focus-visible .tip{opacity:1;visibility:visible}
+.home-page main{max-width:1080px}
+.sec-strip-wrap{position:relative;margin:6px 0 4px}
+.sec-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:14px;align-items:start;margin:8px 0 0;padding-top:6px}
+.sec-item{position:relative;display:block;width:100%;background:none;border:0;padding:0;margin:0;
+font:inherit;color:inherit;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
+.sec-sq{display:block;width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#eee9df;
+border:1px solid var(--line);box-shadow:0 3px 12px rgba(45,35,20,.06);
+transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.sec-sq img{width:100%;height:100%;object-fit:cover;border-radius:0;display:block}
+.sec-item:hover .sec-sq,.sec-item:focus-visible .sec-sq{transform:scale(1.09);
+box-shadow:0 12px 26px rgba(45,35,20,.18);border-color:#d8b5a8}
+.sec-item:focus-visible{outline:none}
+.sec-item.active .sec-sq{transform:scale(1.04);border-color:var(--red);
+box-shadow:0 0 0 3px var(--red),0 10px 24px rgba(197,69,44,.18)}
+.sec-cap{display:block;margin-top:7px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.06em}
+.sec-item.active .sec-cap{color:var(--red)}
+.sec-tip{display:block;position:absolute;bottom:calc(100% + 10px);left:50%;z-index:80;
+width:214px;max-width:214px;padding:10px 13px;text-align:left;line-height:1.45;
+background:#fffdf9;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(30,25,15,.16);
+opacity:0;visibility:hidden;pointer-events:none;
+transform:translateX(-50%) translateY(4px);transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.sec-item:hover .sec-tip,.sec-item:focus-visible .sec-tip{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.sec-item:first-child .sec-tip{left:0;transform:translateX(0) translateY(4px)}
+.sec-item:first-child:hover .sec-tip,.sec-item:first-child:focus-visible .sec-tip{transform:translateX(0) translateY(0)}
+.sec-item:last-child .sec-tip{left:auto;right:0;transform:translateX(0) translateY(4px)}
+.sec-item:last-child:hover .sec-tip,.sec-item:last-child:focus-visible .sec-tip{transform:translateX(0) translateY(0)}
+.tip-num{display:block;font-size:11px;color:var(--red);font-weight:700;letter-spacing:.05em;margin-bottom:2px}
+.tip-title{display:block;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.42}
+.tip-time{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
+.sec-panels{margin:0}
+.sec-panel[hidden]{display:none}
+.sec-panel{display:flex;gap:22px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+border-left:4px solid var(--red);border-radius:14px;padding:20px 22px;margin:18px 0 6px;
+box-shadow:0 8px 24px rgba(45,35,20,.05)}
+.sec-panel-fig{display:block;width:196px;height:196px;flex:none;border-radius:10px;overflow:hidden;background:#eee9df}
+.sec-panel-fig img{width:100%;height:100%;object-fit:cover;border-radius:0;display:block}
+.sec-panel-txt{flex:1;min-width:0}
+.sec-panel-kicker{font-size:12.5px;color:var(--red);font-weight:700;letter-spacing:.04em}
+.sec-panel-title{font-size:23px;line-height:1.4;margin:4px 0 8px}
+.sec-panel-lead{font-size:15px;line-height:1.8;color:#3d3831;margin:0 0 14px}
+.sec-panel-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:6px}
+.sec-go{display:inline-block;font-size:14px;font-weight:600;color:#fff;background:var(--red);
+padding:7px 16px;border-radius:99px}
+.sec-go:hover{background:#ab3620}
+.sec-reset-btn{font:inherit;font-size:13px;color:var(--muted);background:#f3efe6;border:0;
+border-radius:99px;padding:7px 14px;cursor:pointer}
+.sec-reset-btn:hover{color:var(--red);background:var(--red-soft)}
 .contact-wrap{position:relative}
 .contact-btn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
 .contact-btn:hover,.contact-btn[aria-expanded="true"]{color:var(--red)}
@@ -121,14 +166,27 @@ display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 .src{font-size:12.5px;color:var(--muted);margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
 .src a{color:var(--teal)}
+@media(max-width:960px){
+ .sec-strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .proj-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media(max-width:720px){
  h1{font-size:29px}.nav-links{gap:14px}.line-list,.members,.gallery.pair,.gallery.trio{grid-template-columns:1fr}
- .proj-card{grid-template-columns:1fr}.proj-card figure{height:190px}
+ .proj-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .proj-card-body{padding:9px 10px 11px}
+ .proj-card h3{font-size:13.5px}
+ .sec-strip{gap:12px}
+ .sec-tip{display:none}
+ .sec-panel{flex-direction:column;padding:16px}
+ .sec-panel-fig{width:160px;height:160px}
+ .sec-panel-title{font-size:20px}
  .brand small{display:none}
- .sec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .nav-links{gap:12px;font-size:13px}
 }
-</style></head><body><header><div class="nav"><a class="brand" href="/en/">Omni-here <small>OMNI-HERE ART GROUP</small></a><nav class="nav-links"><a href="/en/" id="nav-home" class="on">Projects</a><a href="about.html" id="nav-about">People &amp; CV</a><span class="contact-wrap"><button type="button" class="contact-btn" id="contact-btn" aria-expanded="false">Contact Us</button><div class="contact-panel" id="contact-panel"><a class="c-item" href="https://www.xiaohongshu.com/user/profile/6003b45a0000000001003d13" target="_blank" rel="noopener"><span class="c-ico"><svg width="24" height="24" viewbox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#ff2442"/><text x="12" y="16.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="sans-serif">红</text></svg></span><span>Xiaohongshu</span></a><a class="c-item" href="https://www.instagram.com/omnihere_artgroup/" target="_blank" rel="noopener"><span class="c-ico"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="#d64578" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#d64578" stroke="none"/></svg></span><span>Instagram</span></a><div class="wx-box"><div><span class="c-ico"><svg width="24" height="24" viewbox="0 0 24 24" fill="#07c160"><path d="M9.5 4C5.4 4 2 6.7 2 10c0 1.9 1 3.5 2.6 4.6L4 16.8l2.5-1.2c.9.3 1.9.4 3 .4h.4c-.2-.5-.4-1.1-.4-1.7 0-3.3 3.1-6 7-6h.4C16.4 5.9 13.2 4 9.5 4zm-2.6 4.6c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1-.5 1.1-1.1 1.1zm5.2 0c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1-.5 1.1-1.1 1.1zM16.5 11c-3.6 0-6.5 2.3-6.5 5.1s2.9 5.1 6.5 5.1c.8 0 1.6-.1 2.3-.3l2.2 1-.5-1.8c1.2-.9 2-2.1 2-3.6 0-2.9-2.9-5.5-6-5.5zm-2.2 4c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9zm4.4 0c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z"/></svg></span><div class="wx-t">WeChat Official Account</div><small>咩都有工作室</small></div><img src="/assets/wechat-qr.jpg" alt="QR code for the WeChat Official Account of Omni-here Studio"></div></div></span><span class="lang-sw"><a href="/line-1">中</a><span>/</span><span>EN</span></span></nav></div></header><main><div class="crumb"><a href="/en/">Projects</a> / 79 Days as a Shatou Villager</div><div class="kicker">Section 01</div><p>A group of fourth-year students from the Guangzhou Academy of Fine Arts opened a "Free-to-Play Studio" in Shatou Community, Jun'an, Shunde, Foshan, using printmaking, Cantonese opera and balladry, calendars, and mosaics to tell Shatou's stories together with its residents.</p><div class="meta"><span><b>Time</b> 2024.3—2025.8</span><span><b>Location</b> Shatou Community, Jun'an Town, Shunde, Foshan</span><span><b>Keywords</b> Cantonese opera &amp; balladry · Acquaintance society · Oral history · 79-day residency</span><span><b>Projects</b> 5</span></div><div class="hero"><figure><img src="/assets/articles/a01/img_02.jpg" loading="lazy" alt="Omni-here Studio, opposite Shatou Community Health Service Station (in front of Wong&#x27;s Ancestral Hall)"><figcaption>Omni-here Studio, opposite Shatou Community Health Service Station (in front of Wong's Ancestral Hall)</figcaption></figure></div><h2>01 / Entering the Village Through "Free Play"</h2><p>"Omni-here Studio is a temporary studio founded by a group of fourth-year students from the Guangzhou Academy of Fine Arts, currently stationed opposite the health service station in Shatou Community, Jun'an Town, Shunde District, Foshan." The studio offers free tea to all visitors, open printmaking sessions, and occasional outdoor film screenings. Our special member Haidan is a stray tabby cat we found on the square in front of the ancestral hall — and the "only local member of Omni-here Studio."</p><p>"Omni-here Studio focuses on Shatou's culture of Cantonese opera and balladry and on community life, interacting with the neighbourhood and its residents in playful ways, and telling Shatou's stories together through art!" It officially opened on April 2, 2024, launching a three-month residency experiment.</p><h2>02 / Between "Observer" and "Participant"</h2><p>"In the process, we kept switching between the dual roles of 'observer' and 'participant,' accumulating firsthand experience of the community through continuous self-directed exploration and adjustment of our working methods." Taking the historical changes in Shatou's performative forms of entertainment as a thread, the group collected oral histories and conducted case studies around networks of relationships, observing "communities of interest" as a form of non-fiction community.</p><p>In June 2024, this experience concluded with the exhibition 79 Days as a Shatou Villager at the GAFA Art Museum; in 2025 the group returned to Shatou — from paper calendars and courtyard signs to mosaic doorplates — continuing to ground "playing together" in concrete neighbourly relations. "It is precisely this everyday residency life that made us truly feel a sense of belonging — we were no longer those unfamiliar outsiders who had suddenly appeared in the village."</p><section class="sec-projects"><h2>Projects</h2><!--SECTION_PROJECTS--><div class="proj-list"><a class="proj-card" href="/en/p05.html"><figure><img src="/assets/articles/a17/img_02.jpg" loading="lazy" alt=""></figure><div class="proj-card-body"><div class="proj-meta">2025.8 · 79 Days as a Shatou Villager</div><h3>&quot;Pin-li-pa-la&quot; Mosaic Sign Workshop</h3><p>On August 9, 2025, &quot;Omni-here launched the &#x27;Pin-li-pa-la&#x27; mosaic sign workshop in Shatou Community&quot; — turning Shatou motifs and memory fragments as seen through everyone&#x27;s eyes into unique signs and doorplates that stay in Shatou.</p><span class="more">Enter project →</span></div></a><a class="proj-card" href="/en/p04.html"><figure><img src="/assets/articles/a06/img_06.gif" loading="lazy" alt=""></figure><div class="proj-card-body"><div class="proj-meta">2025.1 · 79 Days as a Shatou Villager</div><h3>&quot;Welcoming Spring in Shatou&quot; Calendar Print Workshop</h3><p>&quot;As group members spent time in Shatou Community, we noticed that wall calendars are a staple in residents&#x27; homes… These different styles of calendars carry everyone&#x27;s memories and offer a vision of the year ahead.&quot;</p><span class="more">Enter project →</span></div></a><a class="proj-card" href="/en/p03.html"><figure><img src="/assets/articles/a04/img_01.jpg" loading="lazy" alt=""></figure><div class="proj-card-body"><div class="proj-meta">2024.6 · 79 Days as a Shatou Villager</div><h3>Exhibition: 79 Days as a Shatou Villager</h3><p>Four classmates formed an art group and carried out 79 days of residency creation in Shatou Community, Jun&#x27;an Town, Shunde, Foshan. In June 2024, this experience culminated at the GAFA Art Museum.</p><span class="more">Enter project →</span></div></a><a class="proj-card" href="/en/p01.html"><figure><img src="/assets/articles/a01/img_02.jpg" loading="lazy" alt=""></figure><div class="proj-card-body"><div class="proj-meta">2024.4 · 79 Days as a Shatou Villager</div><h3>Free-to-Play Studio · Opening</h3><p>&quot;Did you hear? There&#x27;s a studio where you can play for free in Shatou Community, Jun&#x27;an, Shunde, Foshan — the &#x27;Omni-here Studio&#x27;!&quot; On April 2, 2024, we officially opened.</p><span class="more">Enter project →</span></div></a><a class="proj-card" href="/en/p02.html"><figure><img src="/assets/articles/a03/img_02.png" loading="lazy" alt=""></figure><div class="proj-card-body"><div class="proj-meta">2024.3 · 79 Days as a Shatou Villager</div><h3>Parent-Child Opera Paper-Print Workshop</h3><p>&quot;Striving for the Hundred, Thousand and Ten Thousand Project, Passing On Opera Culture&quot; — on March 23, 2024, the first official event after Omni-here Studio moved into Shatou.</p><span class="more">Enter project →</span></div></a></div><!--/SECTION_PROJECTS--></section></main><footer><span>Omni-here Art Group</span><span><a href="/admin" style="color:inherit;text-decoration:underline">Admin</a></span></footer><script>
+@media(max-width:540px){
+ .sec-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style></head><body><header><div class="nav"><a class="brand" href="/en/">Omni-here <small>OMNI-HERE ART GROUP</small></a><nav class="nav-links"><a href="/en/" id="nav-home" class="on">Projects</a><a href="about.html" id="nav-about">People &amp; CV</a><span class="contact-wrap"><button type="button" class="contact-btn" id="contact-btn" aria-expanded="false">Contact Us</button><div class="contact-panel" id="contact-panel"><a class="c-item" href="https://www.xiaohongshu.com/user/profile/6003b45a0000000001003d13" target="_blank" rel="noopener"><span class="c-ico"><svg width="24" height="24" viewbox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#ff2442"/><text x="12" y="16.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="sans-serif">红</text></svg></span><span>Xiaohongshu</span></a><a class="c-item" href="https://www.instagram.com/omnihere_artgroup/" target="_blank" rel="noopener"><span class="c-ico"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="#d64578" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#d64578" stroke="none"/></svg></span><span>Instagram</span></a><div class="wx-box"><div><span class="c-ico"><svg width="24" height="24" viewbox="0 0 24 24" fill="#07c160"><path d="M9.5 4C5.4 4 2 6.7 2 10c0 1.9 1 3.5 2.6 4.6L4 16.8l2.5-1.2c.9.3 1.9.4 3 .4h.4c-.2-.5-.4-1.1-.4-1.7 0-3.3 3.1-6 7-6h.4C16.4 5.9 13.2 4 9.5 4zm-2.6 4.6c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1-.5 1.1-1.1 1.1zm5.2 0c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1-.5 1.1-1.1 1.1zM16.5 11c-3.6 0-6.5 2.3-6.5 5.1s2.9 5.1 6.5 5.1c.8 0 1.6-.1 2.3-.3l2.2 1-.5-1.8c1.2-.9 2-2.1 2-3.6 0-2.9-2.9-5.5-6-5.5zm-2.2 4c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9zm4.4 0c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z"/></svg></span><div class="wx-t">WeChat Official Account</div><small>咩都有工作室</small></div><img src="/assets/wechat-qr.jpg" alt="QR code for the WeChat Official Account of Omni-here Studio"></div></div></span><span class="lang-sw"><a href="/line-1">中</a><span>/</span><span>EN</span></span></nav></div></header><main><div class="crumb"><a href="/en/">Projects</a> / 79 Days as a Shatou Villager</div><div class="kicker">Section 01</div><p>A group of fourth-year students from the Guangzhou Academy of Fine Arts opened a "Free-to-Play Studio" in Shatou Community, Jun'an, Shunde, Foshan, using printmaking, Cantonese opera and balladry, calendars, and mosaics to tell Shatou's stories together with its residents.</p><div class="meta"><span><b>Time</b> 2024.3—2025.8</span><span><b>Location</b> Shatou Community, Jun'an Town, Shunde, Foshan</span><span><b>Keywords</b> Cantonese opera &amp; balladry · Acquaintance society · Oral history · 79-day residency</span><span><b>Projects</b> 5</span></div><div class="hero"><figure><img src="/assets/articles/a01/img_02.jpg" loading="lazy" alt="Omni-here Studio, opposite Shatou Community Health Service Station (in front of Wong&#x27;s Ancestral Hall)"><figcaption>Omni-here Studio, opposite Shatou Community Health Service Station (in front of Wong's Ancestral Hall)</figcaption></figure></div><h2>01 / Entering the Village Through "Free Play"</h2><p>"Omni-here Studio is a temporary studio founded by a group of fourth-year students from the Guangzhou Academy of Fine Arts, currently stationed opposite the health service station in Shatou Community, Jun'an Town, Shunde District, Foshan." The studio offers free tea to all visitors, open printmaking sessions, and occasional outdoor film screenings. Our special member Haidan is a stray tabby cat we found on the square in front of the ancestral hall — and the "only local member of Omni-here Studio."</p><p>"Omni-here Studio focuses on Shatou's culture of Cantonese opera and balladry and on community life, interacting with the neighbourhood and its residents in playful ways, and telling Shatou's stories together through art!" It officially opened on April 2, 2024, launching a three-month residency experiment.</p><h2>02 / Between "Observer" and "Participant"</h2><p>"In the process, we kept switching between the dual roles of 'observer' and 'participant,' accumulating firsthand experience of the community through continuous self-directed exploration and adjustment of our working methods." Taking the historical changes in Shatou's performative forms of entertainment as a thread, the group collected oral histories and conducted case studies around networks of relationships, observing "communities of interest" as a form of non-fiction community.</p><p>In June 2024, this experience concluded with the exhibition 79 Days as a Shatou Villager at the GAFA Art Museum; in 2025 the group returned to Shatou — from paper calendars and courtyard signs to mosaic doorplates — continuing to ground "playing together" in concrete neighbourly relations. "It is precisely this everyday residency life that made us truly feel a sense of belonging — we were no longer those unfamiliar outsiders who had suddenly appeared in the village."</p><section class="sec-projects"><h2>Projects</h2><!--SECTION_PROJECTS--><div class="proj-list"><a class="proj-card" href="/en/p05.html" data-section="1"><figure><img src="/assets/articles/a17/img_02.jpg" loading="lazy" alt=""></figure><div class="proj-card-body"><div class="proj-meta">2025.8 · 79 Days as a Shatou Villager</div><h3>&quot;Pin-li-pa-la&quot; Mosaic Sign Workshop</h3></div></a><a class="proj-card" href="/en/p04.html" data-section="1"><figure><img src="/assets/articles/a06/img_06.gif" loading="lazy" alt=""></figure><div class="proj-card-body"><div class="proj-meta">2025.1 · 79 Days as a Shatou Villager</div><h3>&quot;Welcoming Spring in Shatou&quot; Calendar Print Workshop</h3></div></a><a class="proj-card" href="/en/p03.html" data-section="1"><figure><img src="/assets/articles/a04/img_01.jpg" loading="lazy" alt=""></figure><div class="proj-card-body"><div class="proj-meta">2024.6 · 79 Days as a Shatou Villager</div><h3>Exhibition: 79 Days as a Shatou Villager</h3></div></a><a class="proj-card" href="/en/p01.html" data-section="1"><figure><img src="/assets/articles/a01/img_02.jpg" loading="lazy" alt=""></figure><div class="proj-card-body"><div class="proj-meta">2024.4 · 79 Days as a Shatou Villager</div><h3>Free-to-Play Studio · Opening</h3></div></a><a class="proj-card" href="/en/p02.html" data-section="1"><figure><img src="/assets/articles/a03/img_02.png" loading="lazy" alt=""></figure><div class="proj-card-body"><div class="proj-meta">2024.3 · 79 Days as a Shatou Villager</div><h3>Parent-Child Opera Paper-Print Workshop</h3></div></a></div><!--/SECTION_PROJECTS--></section></main><footer><span>Omni-here Art Group</span><span><a href="/admin" style="color:inherit;text-decoration:underline">Admin</a></span></footer><script>
 document.addEventListener('click',function(e){
  var btn=e.target.closest('#contact-btn');
  var panel=document.getElementById('contact-panel');
@@ -154,4 +212,56 @@ document.addEventListener('click',function(e){
 document.addEventListener('keydown',function(e){
  if(e.key==='Escape'){var p=document.getElementById('contact-panel');if(p)p.classList.remove('open');}
 });
+(function(){
+ function initHomeSec(){
+  var strip=document.getElementById('sec-strip');
+  if(!strip)return;
+  var heading=document.getElementById('proj-list-heading');
+  if(heading)heading.setAttribute('data-default-label',heading.textContent);
+  var defaultLabel=heading?heading.textContent:'';
+  var resetBtn=document.getElementById('proj-reset');
+  var items=Array.prototype.slice.call(strip.querySelectorAll('.sec-item'));
+  var panels=Array.prototype.slice.call(document.querySelectorAll('.sec-panel'));
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.proj-list .proj-card[data-section]'));
+  function clearAll(){
+   items.forEach(function(b){b.classList.remove('active');b.setAttribute('aria-expanded','false');});
+   panels.forEach(function(p){p.hidden=true;});
+   cards.forEach(function(c){c.style.display='';});
+   if(heading)heading.textContent=defaultLabel;
+   if(resetBtn)resetBtn.hidden=true;
+  }
+  function selectSec(sid){
+   items.forEach(function(b){
+    var on=b.getAttribute('data-sec')===String(sid);
+    b.classList.toggle('active',on);
+    b.setAttribute('aria-expanded',on?'true':'false');
+   });
+   var foundTitle='';
+   panels.forEach(function(p){
+    var on=p.getAttribute('data-sec')===String(sid);
+    p.hidden=!on;
+    if(on){var t=p.querySelector('.sec-panel-title');if(t)foundTitle=t.textContent;}
+   });
+   cards.forEach(function(c){
+    c.style.display=(c.getAttribute('data-section')===String(sid))?'':'none';
+   });
+   if(heading)heading.textContent=foundTitle||defaultLabel;
+   if(resetBtn)resetBtn.hidden=false;
+  }
+  items.forEach(function(b){
+   b.addEventListener('click',function(e){
+    e.preventDefault();
+    var sid=b.getAttribute('data-sec');
+    if(b.classList.contains('active'))clearAll();
+    else selectSec(sid);
+   });
+  });
+  document.querySelectorAll('[data-sec-reset], #proj-reset').forEach(function(r){
+   r.addEventListener('click',function(e){e.preventDefault();clearAll();});
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')clearAll();});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initHomeSec);
+ else initHomeSec();
+})();
 </script></body></html>

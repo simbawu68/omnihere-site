@@ -120,16 +120,23 @@ blockquote cite{display:block;text-align:right;font-size:13px;color:var(--muted)
 display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);background:#f2eee6}
 .ph-icon{font-size:26px;color:var(--red)}
 .video.placeholder small{font-size:12px}
-.proj-list{display:grid;gap:16px;margin:26px 0}
-.proj-card{display:grid;grid-template-columns:210px 1fr;background:var(--card);
-border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}
-.proj-card:hover{transform:translateY(-2px);border-color:#d8b5a8;box-shadow:0 10px 26px rgba(45,35,20,.07)}
-.proj-card figure{margin:0;height:100%}
-.proj-card img{width:100%;height:100%;object-fit:cover;border-radius:0}
-.proj-card-body{padding:16px 20px}
-.proj-meta{font-size:12px;color:var(--muted);letter-spacing:.04em;margin-bottom:4px}
-.proj-card p{font-size:14px;color:var(--muted);margin:6px 0 10px;line-height:1.7}
-.more{font-size:13px;color:var(--red);font-weight:600}
+.proj-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px;margin:20px 0}
+.proj-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;
+overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.proj-card:hover{transform:translateY(-3px);border-color:#d8b5a8;box-shadow:0 10px 26px rgba(45,35,20,.08)}
+.proj-card figure{margin:0;width:100%;aspect-ratio:1/1;overflow:hidden;background:#eee9df}
+.proj-card figure img{width:100%;height:100%;object-fit:cover;object-position:center 28%;border-radius:0}
+.proj-card-body{padding:12px 14px 14px}
+.proj-meta{font-size:11.5px;color:var(--muted);letter-spacing:.02em;margin-bottom:4px;line-height:1.45}
+.proj-card h3{font-size:15px;margin:0;line-height:1.45;font-weight:700}
+.proj-card p{display:none}
+.more{display:none}
+.proj-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:36px 0 6px}
+.proj-toolbar h2{margin:0}
+.proj-reset{font:inherit;font-size:13px;color:var(--red);background:var(--red-soft);border:0;
+border-radius:99px;padding:6px 14px;cursor:pointer}
+.proj-reset:hover{background:#f6dcd4}
+td strong{font-weight:700;color:var(--ink)}
 .line-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:26px 0}
 .line-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}
 .line-card:hover{transform:translateY(-2px);border-color:#d8b5a8;box-shadow:0 10px 26px rgba(45,35,20,.07)}
@@ -169,15 +176,53 @@ display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .lang-sw a:hover{color:var(--red)}
 .note{font-size:13px;color:var(--muted)}
 
-.sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:8px 0 16px}
-.sec-chip{position:relative;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow:hidden;transition:.2s}
-.sec-chip:hover{border-color:#d8b5a8;box-shadow:0 6px 18px rgba(45,35,20,.07)}
-.sec-chip figure{margin:0;width:56px;height:56px;flex:none;border-radius:6px;overflow:hidden}
-.sec-chip figure img{width:100%;height:100%;object-fit:cover;border-radius:0}
-.sec-chip .num{font-size:11px;color:var(--red);font-weight:700;letter-spacing:.06em}
-.sec-chip .t{font-size:14.5px;font-weight:650;line-height:1.35;margin-top:2px}
-.sec-chip .tip{position:absolute;inset:0;background:rgba(255,253,249,.97);padding:10px 12px;font-size:12px;line-height:1.55;color:#3d3831;opacity:0;visibility:hidden;transition:.18s;overflow:hidden;display:block}
-.sec-chip:hover .tip,.sec-chip:focus-visible .tip{opacity:1;visibility:visible}
+.home-page main{max-width:1080px}
+.sec-strip-wrap{position:relative;margin:6px 0 4px}
+.sec-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:14px;align-items:start;margin:8px 0 0;padding-top:6px}
+.sec-item{position:relative;display:block;width:100%;background:none;border:0;padding:0;margin:0;
+font:inherit;color:inherit;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
+.sec-sq{display:block;width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#eee9df;
+border:1px solid var(--line);box-shadow:0 3px 12px rgba(45,35,20,.06);
+transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.sec-sq img{width:100%;height:100%;object-fit:cover;border-radius:0;display:block}
+.sec-item:hover .sec-sq,.sec-item:focus-visible .sec-sq{transform:scale(1.09);
+box-shadow:0 12px 26px rgba(45,35,20,.18);border-color:#d8b5a8}
+.sec-item:focus-visible{outline:none}
+.sec-item.active .sec-sq{transform:scale(1.04);border-color:var(--red);
+box-shadow:0 0 0 3px var(--red),0 10px 24px rgba(197,69,44,.18)}
+.sec-cap{display:block;margin-top:7px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.06em}
+.sec-item.active .sec-cap{color:var(--red)}
+.sec-tip{display:block;position:absolute;bottom:calc(100% + 10px);left:50%;z-index:80;
+width:214px;max-width:214px;padding:10px 13px;text-align:left;line-height:1.45;
+background:#fffdf9;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(30,25,15,.16);
+opacity:0;visibility:hidden;pointer-events:none;
+transform:translateX(-50%) translateY(4px);transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.sec-item:hover .sec-tip,.sec-item:focus-visible .sec-tip{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.sec-item:first-child .sec-tip{left:0;transform:translateX(0) translateY(4px)}
+.sec-item:first-child:hover .sec-tip,.sec-item:first-child:focus-visible .sec-tip{transform:translateX(0) translateY(0)}
+.sec-item:last-child .sec-tip{left:auto;right:0;transform:translateX(0) translateY(4px)}
+.sec-item:last-child:hover .sec-tip,.sec-item:last-child:focus-visible .sec-tip{transform:translateX(0) translateY(0)}
+.tip-num{display:block;font-size:11px;color:var(--red);font-weight:700;letter-spacing:.05em;margin-bottom:2px}
+.tip-title{display:block;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.42}
+.tip-time{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
+.sec-panels{margin:0}
+.sec-panel[hidden]{display:none}
+.sec-panel{display:flex;gap:22px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+border-left:4px solid var(--red);border-radius:14px;padding:20px 22px;margin:18px 0 6px;
+box-shadow:0 8px 24px rgba(45,35,20,.05)}
+.sec-panel-fig{display:block;width:196px;height:196px;flex:none;border-radius:10px;overflow:hidden;background:#eee9df}
+.sec-panel-fig img{width:100%;height:100%;object-fit:cover;border-radius:0;display:block}
+.sec-panel-txt{flex:1;min-width:0}
+.sec-panel-kicker{font-size:12.5px;color:var(--red);font-weight:700;letter-spacing:.04em}
+.sec-panel-title{font-size:23px;line-height:1.4;margin:4px 0 8px}
+.sec-panel-lead{font-size:15px;line-height:1.8;color:#3d3831;margin:0 0 14px}
+.sec-panel-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:6px}
+.sec-go{display:inline-block;font-size:14px;font-weight:600;color:#fff;background:var(--red);
+padding:7px 16px;border-radius:99px}
+.sec-go:hover{background:#ab3620}
+.sec-reset-btn{font:inherit;font-size:13px;color:var(--muted);background:#f3efe6;border:0;
+border-radius:99px;padding:7px 14px;cursor:pointer}
+.sec-reset-btn:hover{color:var(--red);background:var(--red-soft)}
 .contact-wrap{position:relative}
 .contact-btn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
 .contact-btn:hover,.contact-btn[aria-expanded="true"]{color:var(--red)}
@@ -193,12 +238,25 @@ display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 .src{font-size:12.5px;color:var(--muted);margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
 .src a{color:var(--teal)}
+@media(max-width:960px){
+ .sec-strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .proj-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media(max-width:720px){
  h1{font-size:29px}.nav-links{gap:14px}.line-list,.members,.gallery.pair,.gallery.trio{grid-template-columns:1fr}
- .proj-card{grid-template-columns:1fr}.proj-card figure{height:190px}
+ .proj-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .proj-card-body{padding:9px 10px 11px}
+ .proj-card h3{font-size:13.5px}
+ .sec-strip{gap:12px}
+ .sec-tip{display:none}
+ .sec-panel{flex-direction:column;padding:16px}
+ .sec-panel-fig{width:160px;height:160px}
+ .sec-panel-title{font-size:20px}
  .brand small{display:none}
- .sec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .nav-links{gap:12px;font-size:13px}
+}
+@media(max-width:540px){
+ .sec-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 '''
 
@@ -228,6 +286,58 @@ document.addEventListener('click',function(e){
 document.addEventListener('keydown',function(e){
  if(e.key==='Escape'){var p=document.getElementById('contact-panel');if(p)p.classList.remove('open');}
 });
+(function(){
+ function initHomeSec(){
+  var strip=document.getElementById('sec-strip');
+  if(!strip)return;
+  var heading=document.getElementById('proj-list-heading');
+  if(heading)heading.setAttribute('data-default-label',heading.textContent);
+  var defaultLabel=heading?heading.textContent:'';
+  var resetBtn=document.getElementById('proj-reset');
+  var items=Array.prototype.slice.call(strip.querySelectorAll('.sec-item'));
+  var panels=Array.prototype.slice.call(document.querySelectorAll('.sec-panel'));
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.proj-list .proj-card[data-section]'));
+  function clearAll(){
+   items.forEach(function(b){b.classList.remove('active');b.setAttribute('aria-expanded','false');});
+   panels.forEach(function(p){p.hidden=true;});
+   cards.forEach(function(c){c.style.display='';});
+   if(heading)heading.textContent=defaultLabel;
+   if(resetBtn)resetBtn.hidden=true;
+  }
+  function selectSec(sid){
+   items.forEach(function(b){
+    var on=b.getAttribute('data-sec')===String(sid);
+    b.classList.toggle('active',on);
+    b.setAttribute('aria-expanded',on?'true':'false');
+   });
+   var foundTitle='';
+   panels.forEach(function(p){
+    var on=p.getAttribute('data-sec')===String(sid);
+    p.hidden=!on;
+    if(on){var t=p.querySelector('.sec-panel-title');if(t)foundTitle=t.textContent;}
+   });
+   cards.forEach(function(c){
+    c.style.display=(c.getAttribute('data-section')===String(sid))?'':'none';
+   });
+   if(heading)heading.textContent=foundTitle||defaultLabel;
+   if(resetBtn)resetBtn.hidden=false;
+  }
+  items.forEach(function(b){
+   b.addEventListener('click',function(e){
+    e.preventDefault();
+    var sid=b.getAttribute('data-sec');
+    if(b.classList.contains('active'))clearAll();
+    else selectSec(sid);
+   });
+  });
+  document.querySelectorAll('[data-sec-reset], #proj-reset').forEach(function(r){
+   r.addEventListener('click',function(e){e.preventDefault();clearAll();});
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')clearAll();});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initHomeSec);
+ else initHomeSec();
+})();
 '''
 
 XHS_ICON = ('<span class="c-ico"><svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#ff2442"/>'
@@ -290,21 +400,53 @@ def _thumb_fig(thumb, pair=None, lang='zh'):
     return ''
 
 
+def home_section_order(sections):
+    normal = [S for S in sections if not (int(S.get('id', 0)) == 7 or S.get('title') == '独立收录')]
+    ind = [S for S in sections if int(S.get('id', 0)) == 7 or S.get('title') == '独立收录']
+    normal.sort(key=lambda S: str(S.get('start') or ''), reverse=True)
+    ind.sort(key=lambda S: int(S.get('id', 0)))
+    return normal + ind
+
+
 def section_chips_html(sections, lang='zh', i18n=None):
     i18n = i18n or {}
-    chips = []
-    for S in sections:
-        sid = S['id']
+    items, panels = [], []
+    for S in home_section_order(sections):
+        sid = int(S['id'])
         title = S['title'] if lang == 'zh' else (S.get('title_en') or i18n.get(S['title'], S['title']))
         lead = S.get('lead', '') if lang == 'zh' else (S.get('lead_en') or i18n.get(S.get('lead', ''), S.get('lead', '')))
-        th = _thumb_fig(S.get('thumb', ''), None, lang)
+        cov = S.get('cover') or S.get('thumb', '')
+        cov_src = cov
+        if cov and lang == 'en' and not cov.startswith('/'):
+            cov_src = '/' + cov
         num_label = ('板块 %02d' % sid) if lang == 'zh' else ('Section %02d' % sid)
-        tip = ('<span class="tip">%s</span>' % html.escape(lead)) if lead else ''
+        rz = S.get('range_zh', '')
+        rlabel = rz if lang == 'zh' else (S.get('range_en') or i18n.get(rz, rz) or rz)
         href = S['page'] if lang == 'zh' else '/en/' + S['page']
-        chips.append('<a class="sec-chip" href="%s">%s<div><div class="num">%s</div><div class="t">%s</div></div>%s</a>' % (
-            html.escape(href, quote=True), th, num_label, html.escape(title), tip))
-    inner = '<div class="sec-grid">%s</div>' % ''.join(chips)
-    return '<!--SECTION_CARDS-->' + inner + '<!--/SECTION_CARDS-->'
+        go_txt = '进入板块详情 →' if lang == 'zh' else 'Enter section →'
+        reset_txt = '显示全部项目' if lang == 'zh' else 'Show all projects'
+        items.append(
+            '<button type="button" class="sec-item" data-sec="%d" aria-expanded="false">'
+            '<span class="sec-sq"><img src="%s" alt="%s"></span>'
+            '<span class="sec-cap">%02d</span>'
+            '<span class="sec-tip" role="tooltip"><span class="tip-num">%s</span>'
+            '<span class="tip-title">%s</span>%s</span></button>' % (
+                sid, html.escape(cov_src, quote=True), html.escape(title, quote=True), sid,
+                html.escape(num_label), html.escape(title),
+                ('<span class="tip-time">%s</span>' % html.escape(rlabel)) if rlabel else ''))
+        panels.append(
+            '<div class="sec-panel" data-sec="%d" hidden>'
+            '<span class="sec-panel-fig"><img src="%s" alt="%s"></span>'
+            '<div class="sec-panel-txt"><div class="sec-panel-kicker">%s · %s</div>'
+            '<h3 class="sec-panel-title">%s</h3>%s'
+            '<div class="sec-panel-actions"><a class="sec-go" href="%s">%s</a>'
+            '<button type="button" class="sec-reset-btn" data-sec-reset>%s</button></div></div></div>' % (
+                sid, html.escape(cov_src, quote=True), html.escape(title, quote=True),
+                html.escape(num_label), html.escape(rlabel), html.escape(title),
+                ('<p class="sec-panel-lead">%s</p>' % html.escape(lead)) if lead else '',
+                html.escape(href, quote=True), go_txt, reset_txt))
+    return '<div class="sec-strip-wrap"><div class="sec-strip" id="sec-strip">%s</div><div class="sec-panels">%s</div></div>' % (
+        ''.join(items), ''.join(panels))
 
 
 def project_cards_inner(projs, lang='zh', i18n=None):
@@ -312,19 +454,17 @@ def project_cards_inner(projs, lang='zh', i18n=None):
     out = []
     for P in projs:
         title = P['title'] if lang == 'zh' else i18n.get(P['title'], P.get('title_en') or P['title'])
-        desc = (P.get('desc') or '') if lang == 'zh' else i18n.get(P.get('desc', ''), P.get('desc_en') or P.get('desc', ''))
         sec_t = P.get('section_title', '') if lang == 'zh' else (P.get('section_title_en') or i18n.get(P.get('section_title', ''), P.get('section_title', '')))
         cd = P.get('card_date', '')
         meta = (cd + ' · ' + sec_t) if cd and sec_t else (cd or sec_t)
-        more = '进入项目 →' if lang == 'zh' else 'Enter project →'
         th = _thumb_fig(P.get('thumb', ''), None, lang)
         href = P.get('page', P['id'] + '.html')
         if lang == 'en':
             href = '/en/' + href
-        out.append('<a class="proj-card" href="%s">%s<div class="proj-card-body">'
-                   '<div class="proj-meta">%s</div><h3>%s</h3><p>%s</p>'
-                   '<span class="more">%s</span></div></a>' % (
-            html.escape(href, quote=True), th, html.escape(meta), html.escape(title), html.escape(desc), more))
+        sid = P.get('section_id') or (P['line'][0] if P.get('line') else '')
+        out.append('<a class="proj-card" href="%s" data-section="%s">%s<div class="proj-card-body">'
+                   '<div class="proj-meta">%s</div><h3>%s</h3></div></a>' % (
+            html.escape(href, quote=True), html.escape(str(sid), quote=True), th, html.escape(meta), html.escape(title)))
     return '<div class="proj-list">%s</div>' % ''.join(out)
 
 
@@ -360,6 +500,22 @@ def build():
         S['meta_out'] = meta
         if not S.get('thumb') and S.get('hero'):
             S['thumb'] = IMG_MAP.get((S['hero'][0], S['hero'][1]), '')
+        sd = cat.get('section_dates', {}).get(str(sid)) or {}
+        if sd.get('start'):
+            S['start'] = sd['start']
+        if sd.get('end'):
+            S['end'] = sd['end']
+        default_zh_time = next((v for k, v in S['meta'] if k == '时间'), '')
+        S['range_zh'] = catmod.section_date_label(sid, cat, default_zh_time) or default_zh_time
+        if S.get('start'):
+            S['range_en'] = catmod.fmt_range(S['start'], S.get('end') or 'present', 'Present')
+        else:
+            S['range_en'] = ''
+        cov_rel = 'assets/sec-covers/sec-%02d.jpg' % sid if not S.get('is_extra') else ''
+        if cov_rel and os.path.exists(os.path.join(OUT, cov_rel.replace('/', os.sep))):
+            S['cover'] = cov_rel
+        else:
+            S['cover'] = S.get('thumb', '')
     G['SECTIONS'] = sections
     G['SEC_BY_ID'] = {S['id']: S for S in sections}
     G['PROJECTS_ALL'] = all_projs
@@ -394,8 +550,11 @@ def build():
             'title_zh': S['title'], 'title_en': (S.get('title_en') or merged_i18n.get(S['title'], S['title'])),
             'lead_zh': S.get('lead', ''), 'lead_en': (S.get('lead_en') or merged_i18n.get(S.get('lead', ''), S.get('lead', ''))),
             'thumb': S.get('thumb', ''),
-            'start': (cat.get('section_dates', {}).get(str(S['id']), {}) or {}).get('start', S.get('start', '')),
-            'end': (cat.get('section_dates', {}).get(str(S['id']), {}) or {}).get('end', S.get('end', '')),
+            'cover': S.get('cover', '') or S.get('thumb', ''),
+            'range_zh': S.get('range_zh', ''),
+            'range_en': S.get('range_en', ''),
+            'start': S.get('start', ''),
+            'end': S.get('end', ''),
         } for S in sections],
         'projects': [{
             'id': P['id'], 'page': P['id'] + '.html', 'section_id': P['line'][0],
@@ -477,7 +636,7 @@ def refresh_zh_cards(out_dir, sections, all_projs, cat):
     hp = os.path.join(out_dir, 'index.html')
     if os.path.exists(hp):
         doc = open(hp, encoding='utf-8').read()
-        doc = SEC_CARDS_RE.sub(lambda m: section_chips_html(sections, 'zh'), doc, count=1)
+        doc = SEC_CARDS_RE.sub(lambda m: '<!--SECTION_CARDS-->' + section_chips_html(sections, 'zh') + '<!--/SECTION_CARDS-->', doc, count=1)
         doc = PROJ_CARDS_RE.sub(lambda m: '<!--PROJECT_CARDS-->' + project_cards_inner(all_projs, 'zh') + '<!--/PROJECT_CARDS-->', doc, count=1)
         write('index.html', doc)
     for S in sections:

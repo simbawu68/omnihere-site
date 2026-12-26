@@ -48,16 +48,23 @@ blockquote cite{display:block;text-align:right;font-size:13px;color:var(--muted)
 display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);background:#f2eee6}
 .ph-icon{font-size:26px;color:var(--red)}
 .video.placeholder small{font-size:12px}
-.proj-list{display:grid;gap:16px;margin:26px 0}
-.proj-card{display:grid;grid-template-columns:210px 1fr;background:var(--card);
-border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}
-.proj-card:hover{transform:translateY(-2px);border-color:#d8b5a8;box-shadow:0 10px 26px rgba(45,35,20,.07)}
-.proj-card figure{margin:0;height:100%}
-.proj-card img{width:100%;height:100%;object-fit:cover;border-radius:0}
-.proj-card-body{padding:16px 20px}
-.proj-meta{font-size:12px;color:var(--muted);letter-spacing:.04em;margin-bottom:4px}
-.proj-card p{font-size:14px;color:var(--muted);margin:6px 0 10px;line-height:1.7}
-.more{font-size:13px;color:var(--red);font-weight:600}
+.proj-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px;margin:20px 0}
+.proj-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;
+overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.proj-card:hover{transform:translateY(-3px);border-color:#d8b5a8;box-shadow:0 10px 26px rgba(45,35,20,.08)}
+.proj-card figure{margin:0;width:100%;aspect-ratio:1/1;overflow:hidden;background:#eee9df}
+.proj-card figure img{width:100%;height:100%;object-fit:cover;object-position:center 28%;border-radius:0}
+.proj-card-body{padding:12px 14px 14px}
+.proj-meta{font-size:11.5px;color:var(--muted);letter-spacing:.02em;margin-bottom:4px;line-height:1.45}
+.proj-card h3{font-size:15px;margin:0;line-height:1.45;font-weight:700}
+.proj-card p{display:none}
+.more{display:none}
+.proj-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:36px 0 6px}
+.proj-toolbar h2{margin:0}
+.proj-reset{font:inherit;font-size:13px;color:var(--red);background:var(--red-soft);border:0;
+border-radius:99px;padding:6px 14px;cursor:pointer}
+.proj-reset:hover{background:#f6dcd4}
+td strong{font-weight:700;color:var(--ink)}
 .line-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:26px 0}
 .line-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}
 .line-card:hover{transform:translateY(-2px);border-color:#d8b5a8;box-shadow:0 10px 26px rgba(45,35,20,.07)}
@@ -97,15 +104,53 @@ display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .lang-sw a:hover{color:var(--red)}
 .note{font-size:13px;color:var(--muted)}
 
-.sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:8px 0 16px}
-.sec-chip{position:relative;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow:hidden;transition:.2s}
-.sec-chip:hover{border-color:#d8b5a8;box-shadow:0 6px 18px rgba(45,35,20,.07)}
-.sec-chip figure{margin:0;width:56px;height:56px;flex:none;border-radius:6px;overflow:hidden}
-.sec-chip figure img{width:100%;height:100%;object-fit:cover;border-radius:0}
-.sec-chip .num{font-size:11px;color:var(--red);font-weight:700;letter-spacing:.06em}
-.sec-chip .t{font-size:14.5px;font-weight:650;line-height:1.35;margin-top:2px}
-.sec-chip .tip{position:absolute;inset:0;background:rgba(255,253,249,.97);padding:10px 12px;font-size:12px;line-height:1.55;color:#3d3831;opacity:0;visibility:hidden;transition:.18s;overflow:hidden;display:block}
-.sec-chip:hover .tip,.sec-chip:focus-visible .tip{opacity:1;visibility:visible}
+.home-page main{max-width:1080px}
+.sec-strip-wrap{position:relative;margin:6px 0 4px}
+.sec-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:14px;align-items:start;margin:8px 0 0;padding-top:6px}
+.sec-item{position:relative;display:block;width:100%;background:none;border:0;padding:0;margin:0;
+font:inherit;color:inherit;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
+.sec-sq{display:block;width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#eee9df;
+border:1px solid var(--line);box-shadow:0 3px 12px rgba(45,35,20,.06);
+transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.sec-sq img{width:100%;height:100%;object-fit:cover;border-radius:0;display:block}
+.sec-item:hover .sec-sq,.sec-item:focus-visible .sec-sq{transform:scale(1.09);
+box-shadow:0 12px 26px rgba(45,35,20,.18);border-color:#d8b5a8}
+.sec-item:focus-visible{outline:none}
+.sec-item.active .sec-sq{transform:scale(1.04);border-color:var(--red);
+box-shadow:0 0 0 3px var(--red),0 10px 24px rgba(197,69,44,.18)}
+.sec-cap{display:block;margin-top:7px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.06em}
+.sec-item.active .sec-cap{color:var(--red)}
+.sec-tip{display:block;position:absolute;bottom:calc(100% + 10px);left:50%;z-index:80;
+width:214px;max-width:214px;padding:10px 13px;text-align:left;line-height:1.45;
+background:#fffdf9;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(30,25,15,.16);
+opacity:0;visibility:hidden;pointer-events:none;
+transform:translateX(-50%) translateY(4px);transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.sec-item:hover .sec-tip,.sec-item:focus-visible .sec-tip{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.sec-item:first-child .sec-tip{left:0;transform:translateX(0) translateY(4px)}
+.sec-item:first-child:hover .sec-tip,.sec-item:first-child:focus-visible .sec-tip{transform:translateX(0) translateY(0)}
+.sec-item:last-child .sec-tip{left:auto;right:0;transform:translateX(0) translateY(4px)}
+.sec-item:last-child:hover .sec-tip,.sec-item:last-child:focus-visible .sec-tip{transform:translateX(0) translateY(0)}
+.tip-num{display:block;font-size:11px;color:var(--red);font-weight:700;letter-spacing:.05em;margin-bottom:2px}
+.tip-title{display:block;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.42}
+.tip-time{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
+.sec-panels{margin:0}
+.sec-panel[hidden]{display:none}
+.sec-panel{display:flex;gap:22px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+border-left:4px solid var(--red);border-radius:14px;padding:20px 22px;margin:18px 0 6px;
+box-shadow:0 8px 24px rgba(45,35,20,.05)}
+.sec-panel-fig{display:block;width:196px;height:196px;flex:none;border-radius:10px;overflow:hidden;background:#eee9df}
+.sec-panel-fig img{width:100%;height:100%;object-fit:cover;border-radius:0;display:block}
+.sec-panel-txt{flex:1;min-width:0}
+.sec-panel-kicker{font-size:12.5px;color:var(--red);font-weight:700;letter-spacing:.04em}
+.sec-panel-title{font-size:23px;line-height:1.4;margin:4px 0 8px}
+.sec-panel-lead{font-size:15px;line-height:1.8;color:#3d3831;margin:0 0 14px}
+.sec-panel-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:6px}
+.sec-go{display:inline-block;font-size:14px;font-weight:600;color:#fff;background:var(--red);
+padding:7px 16px;border-radius:99px}
+.sec-go:hover{background:#ab3620}
+.sec-reset-btn{font:inherit;font-size:13px;color:var(--muted);background:#f3efe6;border:0;
+border-radius:99px;padding:7px 14px;cursor:pointer}
+.sec-reset-btn:hover{color:var(--red);background:var(--red-soft)}
 .contact-wrap{position:relative}
 .contact-btn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
 .contact-btn:hover,.contact-btn[aria-expanded="true"]{color:var(--red)}
@@ -121,12 +166,25 @@ display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 .src{font-size:12.5px;color:var(--muted);margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
 .src a{color:var(--teal)}
+@media(max-width:960px){
+ .sec-strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .proj-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media(max-width:720px){
  h1{font-size:29px}.nav-links{gap:14px}.line-list,.members,.gallery.pair,.gallery.trio{grid-template-columns:1fr}
- .proj-card{grid-template-columns:1fr}.proj-card figure{height:190px}
+ .proj-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .proj-card-body{padding:9px 10px 11px}
+ .proj-card h3{font-size:13.5px}
+ .sec-strip{gap:12px}
+ .sec-tip{display:none}
+ .sec-panel{flex-direction:column;padding:16px}
+ .sec-panel-fig{width:160px;height:160px}
+ .sec-panel-title{font-size:20px}
  .brand small{display:none}
- .sec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .nav-links{gap:12px;font-size:13px}
+}
+@media(max-width:540px){
+ .sec-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 </style></head><body><header><div class="nav"><a class="brand" href="index.html">咩都有 <small>OMNI-HERE ART GROUP</small></a><nav class="nav-links"><a href="index.html" id="nav-home" class="on">项目</a><a href="about.html" id="nav-about">成员与简历</a><span class="contact-wrap"><button type="button" class="contact-btn" id="contact-btn" aria-expanded="false">联系我们</button><div class="contact-panel" id="contact-panel"><a class="c-item" href="https://www.xiaohongshu.com/user/profile/6003b45a0000000001003d13" target="_blank" rel="noopener"><span class="c-ico"><svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#ff2442"/><text x="12" y="16.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="sans-serif">红</text></svg></span><span>小红书</span></a><a class="c-item" href="https://www.instagram.com/omnihere_artgroup/" target="_blank" rel="noopener"><span class="c-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d64578" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#d64578" stroke="none"/></svg></span><span>Instagram</span></a><div class="wx-box"><div><span class="c-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="#07c160"><path d="M9.5 4C5.4 4 2 6.7 2 10c0 1.9 1 3.5 2.6 4.6L4 16.8l2.5-1.2c.9.3 1.9.4 3 .4h.4c-.2-.5-.4-1.1-.4-1.7 0-3.3 3.1-6 7-6h.4C16.4 5.9 13.2 4 9.5 4zm-2.6 4.6c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1-.5 1.1-1.1 1.1zm5.2 0c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1-.5 1.1-1.1 1.1zM16.5 11c-3.6 0-6.5 2.3-6.5 5.1s2.9 5.1 6.5 5.1c.8 0 1.6-.1 2.3-.3l2.2 1-.5-1.8c1.2-.9 2-2.1 2-3.6 0-2.9-2.9-5.5-6-5.5zm-2.2 4c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9zm4.4 0c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z"/></svg></span><div class="wx-t">微信公众号</div><small>咩都有工作室</small></div><img src="assets/wechat-qr.jpg" alt="咩都有工作室微信公众号二维码"></div></div></span><span class="lang-sw"><span>中</span><span>/</span><a href="/en/p10">EN</a></span></nav></div></header><main><div class="crumb"><a href="index.html">项目</a> / <a href="line-2.html">左滩：水面之下</a> / 方法分享与美术馆对谈</div><div class="kicker">项目</div><p>「回到广美开一个分享会，很开心能够和各位老师同学们交流参与式艺术实践中的问题与方法，我们借此机会也进行了一次对近期工作的系统梳理。」</p><div class="meta"><span><b>时间</b> 2025.5.22 8:45—11:45 / 2025.8.3 15:00</span><span><b>地点</b> 广州美术学院大学城校区教学区 D 栋三楼报告厅以及户外 / 广州美术学院美术馆（昌岗）</span><span><b>主持</b> 王朝虹</span></div><div class="hero"><figure><img src="assets/articles/a10/img_01.jpg" loading="lazy" alt="「身体参与与日常玩乐」分享会海报"><figcaption>「身体参与与日常玩乐」分享会海报</figcaption></figure></div><h2>01 / 广美分享：身体参与与日常玩乐</h2><p>分享内容 Lecture Content：<br>1、艺术小组驻地工作的问题意识与工作内容；社会参与式艺术实践中的具体问题与可能的解法；<br>2、视觉艺术—综合材料与舞蹈编导—身体媒介交叉学科合作创作的方法分享；<br>3、「将身体作为方法」工作坊实践。</p><p>「明天早上8:45-11:45，我们会在广美大学城校区D栋3楼报告厅做一个分享会，现场还会有身体实践的工作坊，欢迎大家穿着舒适的衣服来找我们玩🥳」合作课程：方法与实践；主持：王朝虹（广州美术学院美术教育学院副院长、教授、硕士生导师）。</p><p>分享者咩都有小组（Omni-here Art Group）：「咩都有小组是 2023 年 12 月于广州组建起的驻地工作小组，目前成员有毕业于广州美术学院、视觉艺术背景的何毅婷、刘婷欣、魏蓝，以及毕业于上海戏剧学院、舞蹈编导背景的李润坚。目前小组在顺德均安沙头村以及龙江左滩村两地进行艺术驻留……」</p><div class="gallery pair"><figure><img src="assets/articles/a12/img_02.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a12/img_06.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a12/img_11.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a12/img_16.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">分享会与身体实践工作坊现场</p><h2>02 / 美术馆对谈沙龙</h2><p>「8月3日下午3点 我们会在广州美术学院美术馆（昌岗）参与一次展览现场的对谈沙龙，和来自各地的朋友们一起以当下的艺术小组实践回应一八艺社的集体经验。」</p><p>对谈阵容：一八艺社 ✖ 搭台DAPTOI ✖ 咩都有小组（Omni-here Art Group）✖ 园丁公寓 ✖「艺起跃升」城乡融合美育研究小组 ✖「景观之下」实验艺术小组。</p><div class="gallery trio"><figure><img src="assets/articles/a14/img_01.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a14/img_04.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a14/img_07.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">对谈沙龙海报与现场</p><div class="related"><h3>相关项目</h3><ul><li><a href="p09.html">驻地展览「水面之下」</a></li><li><a href="p21.html">「玩乐是最好的入场券」线上共学</a></li></ul></div></main><footer><span>咩都有小组 · Omni-here Art Group</span><span><a href="admin.html" style="color:inherit;text-decoration:underline">后台编辑</a></span></footer><script>
 document.addEventListener('click',function(e){
@@ -154,4 +212,56 @@ document.addEventListener('click',function(e){
 document.addEventListener('keydown',function(e){
  if(e.key==='Escape'){var p=document.getElementById('contact-panel');if(p)p.classList.remove('open');}
 });
+(function(){
+ function initHomeSec(){
+  var strip=document.getElementById('sec-strip');
+  if(!strip)return;
+  var heading=document.getElementById('proj-list-heading');
+  if(heading)heading.setAttribute('data-default-label',heading.textContent);
+  var defaultLabel=heading?heading.textContent:'';
+  var resetBtn=document.getElementById('proj-reset');
+  var items=Array.prototype.slice.call(strip.querySelectorAll('.sec-item'));
+  var panels=Array.prototype.slice.call(document.querySelectorAll('.sec-panel'));
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.proj-list .proj-card[data-section]'));
+  function clearAll(){
+   items.forEach(function(b){b.classList.remove('active');b.setAttribute('aria-expanded','false');});
+   panels.forEach(function(p){p.hidden=true;});
+   cards.forEach(function(c){c.style.display='';});
+   if(heading)heading.textContent=defaultLabel;
+   if(resetBtn)resetBtn.hidden=true;
+  }
+  function selectSec(sid){
+   items.forEach(function(b){
+    var on=b.getAttribute('data-sec')===String(sid);
+    b.classList.toggle('active',on);
+    b.setAttribute('aria-expanded',on?'true':'false');
+   });
+   var foundTitle='';
+   panels.forEach(function(p){
+    var on=p.getAttribute('data-sec')===String(sid);
+    p.hidden=!on;
+    if(on){var t=p.querySelector('.sec-panel-title');if(t)foundTitle=t.textContent;}
+   });
+   cards.forEach(function(c){
+    c.style.display=(c.getAttribute('data-section')===String(sid))?'':'none';
+   });
+   if(heading)heading.textContent=foundTitle||defaultLabel;
+   if(resetBtn)resetBtn.hidden=false;
+  }
+  items.forEach(function(b){
+   b.addEventListener('click',function(e){
+    e.preventDefault();
+    var sid=b.getAttribute('data-sec');
+    if(b.classList.contains('active'))clearAll();
+    else selectSec(sid);
+   });
+  });
+  document.querySelectorAll('[data-sec-reset], #proj-reset').forEach(function(r){
+   r.addEventListener('click',function(e){e.preventDefault();clearAll();});
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')clearAll();});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initHomeSec);
+ else initHomeSec();
+})();
 </script></body></html>

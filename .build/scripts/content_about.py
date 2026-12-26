@@ -77,6 +77,74 @@ CV = [
  ]),
 ]
 
+import re as _re
+import html as _html
+
+
+def _cv_split_zh(plain):
+    if plain.startswith('合作机构与伙伴：'):
+        a, b = plain.split('：', 1)
+        return a, '：', b
+    m = _re.match(r'^(.*?)(｜(?=\d{4}(?:\.|｜|$|，)))([\s\S]*)$', plain)
+    if m:
+        return m.group(1), m.group(2), m.group(3)
+    if '｜' in plain:
+        a, b = plain.split('｜', 1)
+        return a, '｜', b
+    return plain, '', ''
+
+
+def _cv_split_en_rest(en_rest):
+    s = en_rest.strip()
+    if s.startswith(':'):
+        return ':', s[1:].strip()
+    if s.startswith('|'):
+        return ' | ', s[1:].strip()
+    return ' | ', s
+
+
+def cv_table_html(trans=None, lang='zh'):
+    trans = trans or {}
+    rows = []
+    for cat, items in CV:
+        lis = []
+        for it in items:
+            plain = _re.sub(r'</?strong>', '', it)
+            if lang == 'zh':
+                h, sep, tail = _cv_split_zh(plain)
+                html_item = '<strong>%s</strong>%s%s' % (_html.escape(h, quote=False), sep, _html.escape(tail, quote=False))
+            else:
+                s0 = _re.match(r'^<strong>(.*?)</strong>([\s\S]*)$', it)
+                if s0:
+                    k1, r = s0.group(1), s0.group(2)
+                    e1 = trans.get(k1, k1)
+                    sep, body = _cv_split_en_rest(trans.get(r, r))
+                    html_item = '<strong>%s</strong>%s%s' % (_html.escape(e1, quote=False), sep, _html.escape(body, quote=False))
+                else:
+                    full_en = trans.get(plain, plain)
+                    if plain.startswith('合作机构与伙伴：') and ':' in full_en:
+                        e1, tail_en = full_en.split(':', 1)
+                        html_item = '<strong>%s</strong>:%s' % (_html.escape(e1.strip(), quote=False), _html.escape(tail_en, quote=False))
+                    else:
+                        # split at the pipe separator preceding the date (YYYY.)
+                        m_en = _re.match(r'^(.*?)(\s*\|\s*(?=\d{4}(?:\.|\s*\||$|,)))([\s\S]*)$', full_en)
+                        if m_en:
+                            e1, sep_en, tail_en = m_en.group(1), m_en.group(2), m_en.group(3)
+                        else:
+                            parts = full_en.split(' | ', 1)
+                            e1 = parts[0]
+                            sep_en = ' | ' if len(parts) > 1 else ''
+                            tail_en = parts[1] if len(parts) > 1 else ''
+                        e1s = e1.strip()
+                        seps = ' | ' if '|' in sep_en else (': ' if ':' in sep_en else sep_en)
+                        html_item = '<strong>%s</strong>%s%s' % (
+                            _html.escape(e1s, quote=False), seps, _html.escape(tail_en.strip(), quote=False))
+            lis.append('<li>%s</li>' % html_item)
+        th = cat if lang == 'zh' else trans.get(cat, cat)
+        rows.append('<tr><th>%s</th><td><ul>%s</ul></td></tr>' % (_html.escape(str(th), quote=False), ''.join(lis)))
+    return '<table>' + ''.join(rows) + '</table>'
+
+
 def build(g):
     parts = []
     parts.append(g['p']('我们是「咩都有小组」（Omni-here Art Group），一个流动于粤港澳大湾区的艺术小组。我们的日常，是在珠三角一带的具体生活中，琢磨「社区」怎么自然而然地长出来，人们又是怎么在「一起玩」中成为朋友的。'))
@@ -95,8 +163,6 @@ def build(g):
             g['html'].escape(M['nick'])))
     parts.append('<div class="members">%s</div>' % ''.join(cards))
     parts.append(g['h']('小组简历'))
-    table = '<table>' + ''.join('<tr><th>%s</th><td><ul>%s</ul></td></tr>' % (
-        k, ''.join('<li>%s</li>' % it for it in v)) for k, v in CV) + '</table>'
-    parts.append(table)
+    parts.append(cv_table_html())
     crumb = '<a href="index.html">项目</a> / 成员与简历'
     g['write']('about.html', g['shell']('成员与简历', '关于我们', crumb, ''.join(parts), active='about'))

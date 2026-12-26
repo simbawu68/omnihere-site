@@ -292,6 +292,7 @@ iframe{width:100%;height:100%;border:0;display:block}
     var a = fmtMonth(start);
     if (!end || String(end).toLowerCase() === 'present') return a + '—' + (presentLabel || '至今');
     var b = fmtMonth(end);
+    if (a === b) return a;
     var ya = a.split('.')[0], yb = b.split('.')[0];
     if (ya === yb && b.indexOf('.') >= 0) b = b.split('.')[1];
     return a + '—' + b;
@@ -352,34 +353,61 @@ iframe{width:100%;height:100%;border:0;display:block}
     if (lang === 'en' && src.indexOf('/') !== 0) src = '/' + src;
     return '<figure><img src="' + escH(src) + '" loading="lazy" alt=""></figure>';
   }
+  function secOrderJs(sections) {
+    function isInd(S) { return Number(S.id) === 7 || S.title_zh === '独立收录' || S.title === '独立收录'; }
+    var normal = sections.filter(function (S) { return !isInd(S); });
+    var ind = sections.filter(isInd);
+    normal.sort(function (a, b) { return String(b.start || '').localeCompare(String(a.start || '')); });
+    ind.sort(function (a, b) { return Number(a.id) - Number(b.id); });
+    return normal.concat(ind);
+  }
   function secChipsInner(sections, lang) {
-    var out = sections.map(function (S) {
+    var items = [], panels = [];
+    secOrderJs(sections).forEach(function (S) {
+      var sid = Number(S.id);
       var title = lang === 'zh' ? S.title_zh : (S.title_en || S.title_zh);
       var lead = lang === 'zh' ? (S.lead_zh || '') : (S.lead_en || S.lead_zh || '');
-      var numLabel = (lang === 'zh' ? '板块 ' : 'Section ') + pad2(S.id);
-      var tip = lead ? '<span class="tip">' + escH(lead) + '</span>' : '';
+      var cov = S.cover || S.thumb || '';
+      var covSrc = cov;
+      if (lang === 'en' && covSrc && covSrc.indexOf('/') !== 0) covSrc = '/' + covSrc;
+      var numLabel = (lang === 'zh' ? '板块 ' : 'Section ') + pad2(sid);
+      var rlabel = lang === 'zh' ? (S.range_zh || '') : (S.range_en || S.range_zh || '');
       var href = lang === 'zh' ? S.page : '/en/' + S.page;
-      return '<a class="sec-chip" href="' + escH(href) + '">' + thumbFig(S.thumb, lang) +
-        '<div><div class="num">' + escH(numLabel) + '</div><div class="t">' + escH(title) + '</div></div>' + tip + '</a>';
+      var goTxt = lang === 'zh' ? '进入板块详情 →' : 'Enter section →';
+      var resetTxt = lang === 'zh' ? '显示全部项目' : 'Show all projects';
+      items.push('<button type="button" class="sec-item" data-sec="' + sid + '" aria-expanded="false">' +
+        '<span class="sec-sq"><img src="' + escH(covSrc) + '" alt="' + escH(title) + '"></span>' +
+        '<span class="sec-cap">' + pad2(sid) + '</span>' +
+        '<span class="sec-tip" role="tooltip"><span class="tip-num">' + escH(numLabel) + '</span>' +
+        '<span class="tip-title">' + escH(title) + '</span>' +
+        (rlabel ? '<span class="tip-time">' + escH(rlabel) + '</span>' : '') + '</span></button>');
+      panels.push('<div class="sec-panel" data-sec="' + sid + '" hidden>' +
+        '<span class="sec-panel-fig"><img src="' + escH(covSrc) + '" alt="' + escH(title) + '"></span>' +
+        '<div class="sec-panel-txt"><div class="sec-panel-kicker">' + escH(numLabel) + ' · ' + escH(rlabel) + '</div>' +
+        '<h3 class="sec-panel-title">' + escH(title) + '</h3>' +
+        (lead ? '<p class="sec-panel-lead">' + escH(lead) + '</p>' : '') +
+        '<div class="sec-panel-actions"><a class="sec-go" href="' + escH(href) + '">' + goTxt + '</a>' +
+        '<button type="button" class="sec-reset-btn" data-sec-reset>' + resetTxt + '</button></div></div></div>');
     });
-    return '<div class="sec-grid">' + out.join('') + '</div>';
+    return '<div class="sec-strip-wrap"><div class="sec-strip" id="sec-strip">' + items.join('') +
+      '</div><div class="sec-panels">' + panels.join('') + '</div></div>';
   }
   function projCardsInner(projs, lang) {
     var sorted = projs.slice().sort(function (a, b) {
       var c = String(b.sort_date || '').localeCompare(String(a.sort_date || ''));
-      return c !== 0 ? c : b.id.localeCompare(a.id);
+      return c !== 0 ? c : String(b.id).localeCompare(String(a.id));
     });
     var out = sorted.map(function (P) {
       var title = lang === 'zh' ? P.title_zh : (P.title_en || P.title_zh);
-      var desc = lang === 'zh' ? (P.desc_zh || '') : (P.desc_en || P.desc_zh || '');
       var secT = lang === 'zh' ? (P.section_title_zh || '') : (P.section_title_en || P.section_title_zh || '');
       var cd = P.card_date || '';
       var meta = cd && secT ? (cd + ' · ' + secT) : (cd || secT);
-      var more = lang === 'zh' ? '进入项目 →' : 'Enter project →';
       var page = P.page || (P.id + '.html');
       var href = lang === 'zh' ? page : ('/en/' + page);
-      return '<a class="proj-card" href="' + escH(href) + '">' + thumbFig(P.thumb, lang) +
-        '<div class="proj-card-body"><div class="proj-meta">' + escH(meta) + '</div><h3>' + escH(title) + '</h3><p>' + escH(desc) + '</p><span class="more">' + escH(more) + '</span></div></a>';
+      var sid = P.section_id || '';
+      return '<a class="proj-card" href="' + escH(href) + '" data-section="' + escH(String(sid)) + '">' +
+        thumbFig(P.thumb, lang) + '<div class="proj-card-body"><div class="proj-meta">' +
+        escH(meta) + '</div><h3>' + escH(title) + '</h3></div></a>';
     });
     return '<div class="proj-list">' + out.join('') + '</div>';
   }
@@ -541,7 +569,7 @@ iframe{width:100%;height:100%;border:0;display:block}
     var pageEnHtml = buildPageFromTemplate(tplEn, mainEn, te + ' · Omni-here Art Group', '/' + page);
 
     // Update homepage cards (zh & en)
-    var newSecObj = { id: nextId, page: page, title_zh: tz, title_en: te, lead_zh: lz, lead_en: le, thumb: thumb, start: start, end: end };
+    var newSecObj = { id: nextId, page: page, title_zh: tz, title_en: te, lead_zh: lz, lead_en: le, thumb: thumb, cover: thumb, range_zh: rangeZh, range_en: rangeEn, start: start, end: end };
     var nextSections = sectionsList.concat([newSecObj]);
     var idxZh = await apiRaw('contents/index.html');
     var idxEn = await apiRaw('contents/en/index.html');
@@ -1010,6 +1038,21 @@ iframe{width:100%;height:100%;border:0;display:block}
         img.setAttribute('src', img.getAttribute('data-remote'));
         img.removeAttribute('data-remote');
       });
+      // Reset transient homepage filter state before saving
+      cmain.querySelectorAll('.sec-item').forEach(function (b) {
+        b.classList.remove('active');
+        b.setAttribute('aria-expanded', 'false');
+        if (!b.getAttribute('class')) b.removeAttribute('class');
+      });
+      cmain.querySelectorAll('.sec-panel').forEach(function (p) { p.setAttribute('hidden', ''); });
+      cmain.querySelectorAll('.proj-card').forEach(function (c) {
+        c.style.display = '';
+        if (!c.getAttribute('style')) c.removeAttribute('style');
+      });
+      var rst = cmain.querySelector('#proj-reset');
+      if (rst) rst.setAttribute('hidden', '');
+      var hd = cmain.querySelector('#proj-list-heading');
+      if (hd && hd.getAttribute('data-default-label')) hd.textContent = hd.getAttribute('data-default-label');
       var t = $('doc-title').value.trim() || currentTitle;
       clone.querySelector('title').textContent = t;
       var fullHtml = ('<!DOCTYPE html>' + clone.outerHTML).replace(/src="assets\//g, 'src="/assets/');
