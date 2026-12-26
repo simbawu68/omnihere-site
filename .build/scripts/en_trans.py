@@ -882,3 +882,22 @@ TRANS.update({
     '蝴蝶': 'Butterfly',
     '其他': 'Others',
 })
+
+TRANS.update({
+    '《是的，我在发酵》剧场现场': '"Yes, I\'m Fermenting" live on stage',
+    '亲子曲艺纸版画共创工作坊现场': 'On-site of the family Cantonese opera paper printmaking workshop',
+    '公园鼓聚中的即兴舞动': 'Improvised movement at the park drum gathering',
+    '参与者展示年历版画作品': "A participant presents their printmaking calendar",
+    '发酵啤酒与装置细节': 'Fermented beer and installation details',
+    '咩都有小组在左滩驻地': 'Omni-here Art Group in residence at Zuotan',
+    '咩都有小组田野与活动现场': 'Omni-here Art Group in fieldwork and on-site activities',
+    '工作坊现场与参与者作品': "Workshop scenes and participants' works",
+    '左滩现场与成员介绍': 'Zuotan fieldwork and member introductions',
+    '新美安大厦公共空间': 'Public space of San Mei On Building',
+})
+
+TRANS.update({
+    '活动招募海报与信息': 'Workshop recruitment poster and details',
+    '项目海报与田野片段': 'Project posters and fieldwork documentation',
+    '鼓聚现场与参与者合影': 'Drum gathering scenes and group photo with participants',
+})
