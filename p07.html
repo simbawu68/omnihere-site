@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Workshop Vol.01「摸一条鱼」 · 咩都有小组作品集</title><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Workshop Vol.01「摸一条鱼」 · 咩都有小组</title><style>
 :root{--paper:#f8f6f0;--card:#fffdf9;--ink:#211e1a;--muted:#6b655c;--line:#e6e0d5;
 --red:#c5452c;--red-soft:#faeae5;--teal:#1b767c;--teal-soft:#e5f2f1;--max:960px}
 *{box-sizing:border-box}
@@ -13,7 +13,7 @@ border-bottom:1px solid var(--line)}
 .nav{max-width:var(--max);margin:0 auto;padding:0 26px;height:62px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:baseline;gap:10px;font-weight:700;font-size:19px;letter-spacing:.04em}
 .brand small{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.08em}
-.nav-links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+.nav-links{display:flex;align-items:center;gap:24px;font-size:14px;color:var(--muted)}
 .nav-links a:hover,.nav-links a.on{color:var(--red)}
 main{max-width:var(--max);margin:0 auto;padding:38px 26px 90px}
 .crumb{font-size:13px;color:var(--muted);margin-bottom:26px}
@@ -78,7 +78,8 @@ border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}
 .member{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
 .member .top{display:flex;gap:16px;align-items:flex-start}
 .member .portrait{width:86px;height:86px;flex:none;border-radius:8px;overflow:hidden;background:#eee9df}
-.member .portrait img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.member .portrait figure{margin:0;width:100%;height:100%}
+.member .portrait img{width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:0}
 .member h3{margin:0 0 2px;font-size:19px}
 .member .role{font-size:12px;color:var(--red);font-weight:600;line-height:1.5}
 .member p{font-size:14px;margin:10px 0 0;line-height:1.8}
@@ -95,21 +96,62 @@ display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .lang-sw span{color:var(--ink);font-weight:600}
 .lang-sw a:hover{color:var(--red)}
 .note{font-size:13px;color:var(--muted)}
+
+.sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:8px 0 16px}
+.sec-chip{position:relative;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow:hidden;transition:.2s}
+.sec-chip:hover{border-color:#d8b5a8;box-shadow:0 6px 18px rgba(45,35,20,.07)}
+.sec-chip figure{margin:0;width:56px;height:56px;flex:none;border-radius:6px;overflow:hidden}
+.sec-chip figure img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.sec-chip .num{font-size:11px;color:var(--red);font-weight:700;letter-spacing:.06em}
+.sec-chip .t{font-size:14.5px;font-weight:650;line-height:1.35;margin-top:2px}
+.sec-chip .tip{position:absolute;inset:0;background:rgba(255,253,249,.97);padding:10px 12px;font-size:12px;line-height:1.55;color:#3d3831;opacity:0;visibility:hidden;transition:.18s;overflow:hidden;display:block}
+.sec-chip:hover .tip,.sec-chip:focus-visible .tip{opacity:1;visibility:visible}
+.contact-wrap{position:relative}
+.contact-btn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.contact-btn:hover,.contact-btn[aria-expanded="true"]{color:var(--red)}
+.contact-panel{display:none;position:absolute;right:0;top:36px;width:264px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(30,25,15,.13);padding:10px;z-index:60;color:var(--ink)}
+.contact-panel.open{display:block}
+.contact-panel a.c-item{display:flex;align-items:center;gap:10px;padding:8px 8px;border-radius:8px;font-size:14px}
+.contact-panel a.c-item:hover{background:#f3efe6}
+.c-ico{width:26px;height:26px;flex:none;display:flex;align-items:center;justify-content:center}
+.wx-box{margin-top:6px;padding:10px 8px 4px;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.wx-box img{width:104px;height:104px;border-radius:6px;object-fit:contain;background:#fff}
+.wx-t{font-size:14px;margin:4px 0 2px}
+.wx-box small{display:block;color:var(--muted);font-size:12px;line-height:1.4}
+
 .src{font-size:12.5px;color:var(--muted);margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
 .src a{color:var(--teal)}
 @media(max-width:720px){
  h1{font-size:29px}.nav-links{gap:14px}.line-list,.members,.gallery.pair,.gallery.trio{grid-template-columns:1fr}
  .proj-card{grid-template-columns:1fr}.proj-card figure{height:190px}
  .brand small{display:none}
+ .sec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nav-links{gap:12px;font-size:13px}
 }
-</style></head><body><header><div class="nav"><a class="brand" href="index.html">咩都有 <small>OMNI-HERE ART GROUP</small></a><nav class="nav-links"><a href="index.html" id="nav-home">首页</a><a href="line-1.html" id="nav-works" class="on">作品主线</a><a href="about.html" id="nav-about">成员与简历</a><span class="lang-sw"><span>中</span><span>/</span><a href="/en/p07">EN</a></span></nav></div></header><main><div class="crumb"><a href="index.html">首页</a> / <a href="line-2.html">主线二 · 左滩：水面之下</a> / Workshop Vol.01「摸一条鱼」</div><div class="kicker">具体项目 · P07</div><p>「2025年5月5日，咩都有小组在二高表演·南方舞馆发起了左滩驻地期间的第一次公开工作坊。既然是咩都有的工作坊，那必然要做到『乜都有』（什么都有）！我们为这次工作坊起名叫『摸一条鱼』。」</p><div class="meta"><span><b>时间</b> 2025.5.5 14:00—17:00</span><span><b>地点</b> 二高表演·南方舞馆（左滩村3500书屋）以及西江边</span><span><b>概念及延伸</b> 左滩计划Creative LAB 2024</span></div><div class="hero"><figure><img src="assets/articles/a09/img_02.jpg" loading="lazy" alt="「摸一条鱼」工作坊海报"><figcaption>「摸一条鱼」工作坊海报</figcaption></figure></div><h2>01 / 什么是「摸鱼」</h2><p>「『摸鱼』源于成语浑水摸鱼，指把水搅混然后趁机捞取好处，在当下的中文互联网中被引申为在压力中暂时抽离，即时抓住一段不稳定的休闲机会。我们则用『摸鱼』来指代在驻地期间以轻松的方式主动从含混记忆与错位交织的事件印象中捕获叙事空间的行为。」</p><p>「左滩村伴水而建，居住在水边的人和水中生物/水本身有一种已成为习惯的相处方式——在日常生活中理解水的逻辑、顺应水的脾气。水能给予，也能掠夺。平静的水面藏着许多暗流，江边的居民把一楼的空间空置起来，留给在未来某一天可能突然到来的洪水。」</p><p>「而咩都有和驻地地方的相处方式也是一种近乎摸鱼的策略——减弱自己的功利性，真正生活在地方的日常当中。Move with the flow, then fish in muddy water, no matter what we will get.」</p><div class="gallery pair"><figure><img src="assets/articles/a09/img_04.png" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a09/img_06.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">江边一楼留给洪水空置的空间、最近在六点起床划龙舟的咩都有</p><h2>02 / 工作坊的四个环节</h2><p><strong>a. 江边游荡</strong>｜「在旧蚕房集合起来，以贴在身上的蚊子为令！」走出去，伴着或真或假的故事游荡在西江边；「闭上眼睛，在浮台的起伏中穿过有鱼腥味的浮筒和渔网」，看一看渔船、摸一摸鱼箱，寻觅散落江边的水族馆碎片，「紧握文革时期发电站混凝土扶手的粗粝表面，在手心留下印记」，「轻轻迈下九十年代大洪水水平面的刻痕」。</p><div class="gallery pair"><figure><img src="assets/articles/a09/img_22.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a09/img_23.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a09/img_33.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a09/img_35.png" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">江边游荡、浮台、混凝土扶手与大洪水刻痕</p><p><strong>b. 肢体觉知</strong>｜「行走到筋疲力尽之时，回到室内，大家一同躺倒在黑色地胶上……让自己暂时成为一半扎在水流和淤泥里、一半暴露在空气中的，恒常不变的石头。想象它的日常和它的视角。」渐渐从凝固中苏醒，「从微小的肢体位移开始，立起身，成为一只横行的螃蟹」；两位参与者套上鱼尾，成为「心怀不甘的鱼生用鱼」。</p><div class="gallery pair"><figure><img src="assets/articles/a09/img_36.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a09/img_39.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">躺倒在黑色地胶上、套上鱼尾的参与者</p><p><strong>c. 共同写作</strong>｜大家将沿着江行走过程中关注到的物以八个名词的形式记录，并把觉察的明晰程度量化为百分比，「大家根据每个人摸到的这八条『鱼』共同写作着十个故事」。「在故事中，苍蝇围着羊的尸体跳起《春之祭》、村委会开会决议是否要将有着悲悯眼神的大鲶鱼做成鱼生、因粉色肤色不受待见的螃蟹努力打洞为自己的未来做着打算……」</p><p><strong>d. 拼马赛克</strong>｜「随时间的流变，我们对于物和事件的『感知』也早已不同于初始的印象——这就像一种在水下的观看。」「马赛克小瓷砖常见于顺德的居民建筑，塑造着乡村的视觉景观。」大家借助马赛克工艺将游荡中捕获的并不过分清晰的元素拼贴出来，「做出像素可视的转化」。</p><div class="gallery pair"><figure><img src="assets/articles/a09/img_43.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a09/img_55.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a09/img_65.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a09/img_71.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">记录卡片、共同写作的故事、马赛克拼贴现场</p><figure class="video"><video controls preload="metadata" playsinline src="assets/videos/a09_v01.mp4"></video><figcaption>彩蛋：工作坊参与者马赛克作品做成的动态海报</figcaption></figure><h2>03 / 尾声</h2><p>「在水的包裹中，大家摸出了自己的那一条鱼——用文字和像素图像讲出了自己对江的体悟和想象。这种想象的内容本身固然精彩，但更为关键的是进行着这些想象的人。」</p><p>「在咩都有小组进行艺术驻地的工作中，我们持续进行着口述史的收集，关注宏大历史下具体的个人。在这个过程中我们时常意识到，故事是怎样的这个问题似乎可以暂且搁置，讲述故事的人及他们真实的生活远走在这些故事之前。」</p><div class="gallery pair"><figure><img src="assets/articles/a09/img_77.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">工作坊大合照</p><p><span class="note">本次工作坊概念及延伸来自「左滩计划Creative LAB 2024」；感谢「二高表演·南方舞馆·和地在创」对小组驻地提供的支持。</span></p><div class="related"><h3>相关项目与主线</h3><ul><li><a href="line-2.html">主线二 · 左滩：水面之下</a></li><li><a href="p06.html">咩都有在左滩</a></li><li><a href="p08.html">Workshop Vol.02「建设一个蚊子的风景区」</a></li><li><a href="p09.html">驻地展览「水面之下」</a></li><li><a href="line-2.html">主线 2</a></li></ul></div><div class="src">原文出处：<a href="https://mp.weixin.qq.com/s/EkytJ4A1Z95P9rcejk8kVQ" target="_blank">https://mp.weixin.qq.com/s/EkytJ4A1Z95P9rcejk8kVQ</a> · <a href="https://mp.weixin.qq.com/s/DpASkVRMc8r1Vy3Ioq1njQ" target="_blank">https://mp.weixin.qq.com/s/DpASkVRMc8r1Vy3Ioq1njQ</a></div></main><footer><span>咩都有小组 · Omni-here Art Group · 作品集（中文审看稿）</span><span><a href="admin.html" style="color:inherit;text-decoration:underline">后台编辑</a> · 基于公众号推文整理 · 2023—2026</span></footer><script>
+</style></head><body><header><div class="nav"><a class="brand" href="index.html">咩都有 <small>OMNI-HERE ART GROUP</small></a><nav class="nav-links"><a href="index.html" id="nav-home" class="on">项目</a><a href="about.html" id="nav-about">成员与简历</a><span class="contact-wrap"><button type="button" class="contact-btn" id="contact-btn" aria-expanded="false">联系我们</button><div class="contact-panel" id="contact-panel"><a class="c-item" href="https://www.xiaohongshu.com/user/profile/6003b45a0000000001003d13" target="_blank" rel="noopener"><span class="c-ico"><svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#ff2442"/><text x="12" y="16.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="sans-serif">红</text></svg></span><span>小红书</span></a><a class="c-item" href="https://www.instagram.com/omnihere_artgroup/" target="_blank" rel="noopener"><span class="c-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d64578" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#d64578" stroke="none"/></svg></span><span>Instagram</span></a><div class="wx-box"><div><span class="c-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="#07c160"><path d="M9.5 4C5.4 4 2 6.7 2 10c0 1.9 1 3.5 2.6 4.6L4 16.8l2.5-1.2c.9.3 1.9.4 3 .4h.4c-.2-.5-.4-1.1-.4-1.7 0-3.3 3.1-6 7-6h.4C16.4 5.9 13.2 4 9.5 4zm-2.6 4.6c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1-.5 1.1-1.1 1.1zm5.2 0c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1-.5 1.1-1.1 1.1zM16.5 11c-3.6 0-6.5 2.3-6.5 5.1s2.9 5.1 6.5 5.1c.8 0 1.6-.1 2.3-.3l2.2 1-.5-1.8c1.2-.9 2-2.1 2-3.6 0-2.9-2.9-5.5-6-5.5zm-2.2 4c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9zm4.4 0c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z"/></svg></span><div class="wx-t">微信公众号</div><small>咩都有工作室</small></div><img src="assets/wechat-qr.jpg" alt="咩都有工作室微信公众号二维码"></div></div></span><span class="lang-sw"><span>中</span><span>/</span><a href="/en/p07">EN</a></span></nav></div></header><main><div class="crumb"><a href="index.html">项目</a> / <a href="line-2.html">左滩：水面之下</a> / Workshop Vol.01「摸一条鱼」</div><div class="kicker">项目</div><p>「2025年5月5日，咩都有小组在二高表演·南方舞馆发起了左滩驻地期间的第一次公开工作坊。既然是咩都有的工作坊，那必然要做到『乜都有』（什么都有）！我们为这次工作坊起名叫『摸一条鱼』。」</p><div class="meta"><span><b>时间</b> 2025.5.5 14:00—17:00</span><span><b>地点</b> 二高表演·南方舞馆（左滩村3500书屋）以及西江边</span><span><b>概念及延伸</b> 左滩计划Creative LAB 2024</span></div><div class="hero"><figure><img src="assets/articles/a09/img_02.jpg" loading="lazy" alt="「摸一条鱼」工作坊海报"><figcaption>「摸一条鱼」工作坊海报</figcaption></figure></div><h2>01 / 什么是「摸鱼」</h2><p>「『摸鱼』源于成语浑水摸鱼，指把水搅混然后趁机捞取好处，在当下的中文互联网中被引申为在压力中暂时抽离，即时抓住一段不稳定的休闲机会。我们则用『摸鱼』来指代在驻地期间以轻松的方式主动从含混记忆与错位交织的事件印象中捕获叙事空间的行为。」</p><p>「左滩村伴水而建，居住在水边的人和水中生物/水本身有一种已成为习惯的相处方式——在日常生活中理解水的逻辑、顺应水的脾气。水能给予，也能掠夺。平静的水面藏着许多暗流，江边的居民把一楼的空间空置起来，留给在未来某一天可能突然到来的洪水。」</p><p>「而咩都有和驻地地方的相处方式也是一种近乎摸鱼的策略——减弱自己的功利性，真正生活在地方的日常当中。Move with the flow, then fish in muddy water, no matter what we will get.」</p><div class="gallery pair"><figure><img src="assets/articles/a09/img_04.png" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a09/img_06.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">江边一楼留给洪水空置的空间、最近在六点起床划龙舟的咩都有</p><h2>02 / 工作坊的四个环节</h2><p><strong>a. 江边游荡</strong>｜「在旧蚕房集合起来，以贴在身上的蚊子为令！」走出去，伴着或真或假的故事游荡在西江边；「闭上眼睛，在浮台的起伏中穿过有鱼腥味的浮筒和渔网」，看一看渔船、摸一摸鱼箱，寻觅散落江边的水族馆碎片，「紧握文革时期发电站混凝土扶手的粗粝表面，在手心留下印记」，「轻轻迈下九十年代大洪水水平面的刻痕」。</p><div class="gallery pair"><figure><img src="assets/articles/a09/img_22.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a09/img_23.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a09/img_33.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a09/img_35.png" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">江边游荡、浮台、混凝土扶手与大洪水刻痕</p><p><strong>b. 肢体觉知</strong>｜「行走到筋疲力尽之时，回到室内，大家一同躺倒在黑色地胶上……让自己暂时成为一半扎在水流和淤泥里、一半暴露在空气中的，恒常不变的石头。想象它的日常和它的视角。」渐渐从凝固中苏醒，「从微小的肢体位移开始，立起身，成为一只横行的螃蟹」；两位参与者套上鱼尾，成为「心怀不甘的鱼生用鱼」。</p><div class="gallery pair"><figure><img src="assets/articles/a09/img_36.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a09/img_39.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">躺倒在黑色地胶上、套上鱼尾的参与者</p><p><strong>c. 共同写作</strong>｜大家将沿着江行走过程中关注到的物以八个名词的形式记录，并把觉察的明晰程度量化为百分比，「大家根据每个人摸到的这八条『鱼』共同写作着十个故事」。「在故事中，苍蝇围着羊的尸体跳起《春之祭》、村委会开会决议是否要将有着悲悯眼神的大鲶鱼做成鱼生、因粉色肤色不受待见的螃蟹努力打洞为自己的未来做着打算……」</p><p><strong>d. 拼马赛克</strong>｜「随时间的流变，我们对于物和事件的『感知』也早已不同于初始的印象——这就像一种在水下的观看。」「马赛克小瓷砖常见于顺德的居民建筑，塑造着乡村的视觉景观。」大家借助马赛克工艺将游荡中捕获的并不过分清晰的元素拼贴出来，「做出像素可视的转化」。</p><div class="gallery pair"><figure><img src="assets/articles/a09/img_43.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a09/img_55.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a09/img_65.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a09/img_71.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">记录卡片、共同写作的故事、马赛克拼贴现场</p><figure class="video"><video controls preload="metadata" playsinline src="assets/videos/a09_v01.mp4"></video><figcaption>彩蛋：工作坊参与者马赛克作品做成的动态海报</figcaption></figure><h2>03 / 尾声</h2><p>「在水的包裹中，大家摸出了自己的那一条鱼——用文字和像素图像讲出了自己对江的体悟和想象。这种想象的内容本身固然精彩，但更为关键的是进行着这些想象的人。」</p><p>「在咩都有小组进行艺术驻地的工作中，我们持续进行着口述史的收集，关注宏大历史下具体的个人。在这个过程中我们时常意识到，故事是怎样的这个问题似乎可以暂且搁置，讲述故事的人及他们真实的生活远走在这些故事之前。」</p><div class="gallery pair"><figure><img src="assets/articles/a09/img_77.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">工作坊大合照</p><p><span class="note">本次工作坊概念及延伸来自「左滩计划Creative LAB 2024」；感谢「二高表演·南方舞馆·和地在创」对小组驻地提供的支持。</span></p><div class="related"><h3>相关项目</h3><ul><li><a href="p06.html">咩都有在左滩</a></li><li><a href="p08.html">Workshop Vol.02「建设一个蚊子的风景区」</a></li><li><a href="p09.html">驻地展览「水面之下」</a></li></ul></div></main><footer><span>咩都有小组 · Omni-here Art Group</span><span><a href="admin.html" style="color:inherit;text-decoration:underline">后台编辑</a></span></footer><script>
 document.addEventListener('click',function(e){
- var im=e.target.closest('main figure img'); if(!im) return;
+ var btn=e.target.closest('#contact-btn');
+ var panel=document.getElementById('contact-panel');
+ if(btn&&panel){
+  e.preventDefault();e.stopPropagation();
+  var open=panel.classList.toggle('open');
+  btn.setAttribute('aria-expanded',open?'true':'false');
+  return;
+ }
+ if(panel&&panel.classList.contains('open')&&!e.target.closest('.contact-wrap')){
+  panel.classList.remove('open');
+  if(btn)btn.setAttribute('aria-expanded','false');
+ }
+ var im=e.target.closest('main figure img');
+ if(!im||im.closest('a'))return;
  var box=document.createElement('div');
  box.style.cssText='position:fixed;inset:0;background:rgba(18,16,14,.9);z-index:99;display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out';
  var big=document.createElement('img'); big.src=im.src;
  big.style.cssText='max-width:96%;max-height:94%;object-fit:contain;border-radius:4px';
  box.appendChild(big); box.onclick=function(){document.body.removeChild(box)};
  document.body.appendChild(box);
+});
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'){var p=document.getElementById('contact-panel');if(p)p.classList.remove('open');}
 });
 </script></body></html>

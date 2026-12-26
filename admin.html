@@ -45,6 +45,23 @@ iframe{width:100%;height:100%;border:0;display:block}
 .login button{width:100%}
 .hint{font-size:12px;color:var(--muted);line-height:1.6;margin-top:10px}
 @media(max-width:980px){.layout{grid-template-columns:1fr}.pages{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:2px}.pages h4{width:100%;margin:6px}.pages button.page{width:auto}.stage-wrap{grid-template-columns:1fr}.imgpanel{height:300px;min-height:0}}
+
+.modal-mask{position:fixed;inset:0;background:rgba(20,18,15,.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-mask[hidden]{display:none}
+.modal-card{background:#fff;border-radius:14px;width:min(760px,96vw);max-height:92vh;overflow:auto;padding:22px 26px;box-shadow:0 20px 60px rgba(0,0,0,.22)}
+.modal-card h3{margin:0 0 14px;font-size:18px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.frow{margin-bottom:10px}
+.frow.full{grid-column:1/-1}
+.frow label{display:block;font-size:12.5px;color:#555;margin-bottom:4px}
+.frow input[type=text],.frow input[type=date],.frow input[type=month],.frow select,.frow textarea{width:100%;box-sizing:border-box;border:1px solid var(--line,#ddd);border-radius:6px;padding:7px 10px;font-size:13.5px;font-family:inherit;background:#fff}
+.frow textarea{min-height:80px;resize:vertical}
+.mfoot{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:14px}
+.cover-pick{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px;max-height:200px;overflow:auto}
+.cover-pick button{padding:0;border:1px solid #eee;border-radius:5px;overflow:hidden;cursor:pointer;background:none}
+.cover-pick img{width:100%;height:68px;object-fit:cover;display:block}
+@media(max-width:700px){.fgrid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -68,6 +85,10 @@ iframe{width:100%;height:100%;border:0;display:block}
   <div class="layout">
     <aside class="pages" id="page-list"></aside>
     <section class="work">
+      <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+        <button id="new-sec-btn" type="button" class="primary">+ 新建板块</button>
+        <button id="new-proj-btn" type="button" class="primary">+ 新建项目</button>
+      </div>
       <div id="placeholder-msg" style="padding:40px 0;color:var(--muted)">从左侧选择一个页面开始编辑。</div>
       <div id="editor-wrap" hidden>
         <div class="toolbar">
@@ -120,38 +141,73 @@ iframe{width:100%;height:100%;border:0;display:block}
   </div>
 </div>
 
+<div class="modal-mask" id="create-modal" hidden>
+  <div class="modal-card">
+    <h3 id="modal-title">新建</h3>
+    <!-- Section form -->
+    <div id="sec-form">
+      <div class="fgrid">
+        <div class="frow"><label>板块中文名称 *</label><input type="text" id="cs-title-zh" placeholder="例如：社区共学"></div>
+        <div class="frow"><label>板块英文名称</label><input type="text" id="cs-title-en" placeholder="Section title (EN)"></div>
+        <div class="frow"><label>开始时间（年月）*</label><input type="month" id="cs-start"></div>
+        <div class="frow">
+          <label>结束时间（年月）*</label>
+          <div style="display:flex;gap:10px;align-items:center">
+            <input type="month" id="cs-end" style="flex:1">
+            <label style="margin:0;font-weight:400;white-space:nowrap"><input type="checkbox" id="cs-present"> 至今</label>
+          </div>
+        </div>
+        <div class="frow full"><label>一句话简介（悬停显示 / 板块页导语，中文）</label><textarea id="cs-lead-zh" style="min-height:54px"></textarea></div>
+        <div class="frow full"><label>一句话简介（English）</label><textarea id="cs-lead-en" style="min-height:54px"></textarea></div>
+        <div class="frow full">
+          <label>封面缩略图路径（可不填，也可点「从图库选」）</label>
+          <div style="display:flex;gap:8px">
+            <input type="text" id="cs-thumb" placeholder="assets/articles/a25/img_01.jpg">
+            <button type="button" id="cs-pick-btn" style="white-space:nowrap">从图库选</button>
+          </div>
+          <div class="cover-pick" id="cs-cover-grid" style="display:none"></div>
+        </div>
+        <div class="frow full"><label>总述补充段落（可选，中文，支持文字或 HTML）</label><textarea id="cs-body"></textarea></div>
+        <div class="frow full"><label>Overview text (optional, English; HTML or plain text)</label><textarea id="cs-body-en"></textarea></div>
+      </div>
+    </div>
+    <!-- Project form -->
+    <div id="proj-form" hidden>
+      <div class="fgrid">
+        <div class="frow"><label>项目中文标题 *</label><input type="text" id="cp-title-zh"></div>
+        <div class="frow"><label>项目英文标题</label><input type="text" id="cp-title-en"></div>
+        <div class="frow"><label>项目日期（具体日期）*</label><input type="date" id="cp-date"></div>
+        <div class="frow"><label>归属板块 *</label><select id="cp-section"></select></div>
+        <div class="frow full"><label>一句话简介（中文）</label><textarea id="cp-desc-zh" style="min-height:54px"></textarea></div>
+        <div class="frow full"><label>一句话简介（English）</label><textarea id="cp-desc-en" style="min-height:54px"></textarea></div>
+        <div class="frow full">
+          <label>封面图路径</label>
+          <div style="display:flex;gap:8px">
+            <input type="text" id="cp-thumb" placeholder="assets/articles/a25/img_01.jpg">
+            <button type="button" id="cp-pick-btn" style="white-space:nowrap">从图库选</button>
+          </div>
+          <div class="cover-pick" id="cp-cover-grid" style="display:none"></div>
+        </div>
+        <div class="frow full"><label>中文正文初稿（可选，支持 HTML，创建后会自动打开可视化编辑器继续排版）</label><textarea id="cp-body" style="min-height:90px"></textarea></div>
+        <div class="frow full"><label>English body draft (optional, HTML or plain text)</label><textarea id="cp-body-en" style="min-height:70px"></textarea></div>
+      </div>
+    </div>
+    <div class="mfoot">
+      <span id="modal-status" style="margin-right:auto;font-size:12.5px;color:#c5452c"></span>
+      <button type="button" id="modal-cancel">取消</button>
+      <button type="button" id="modal-submit" class="primary">创建并发布</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   var TOKEN_KEY = 'omni_admin_token';
-  var PAGES = [
-    { group: '总览', items: [['index.html', '首页'], ['about.html', '成员与简历']] },
-    { group: '六条作品主线', items: [
-      ['line-1.html', '主线 01 · 成为沙头村民的79天'],
-      ['line-2.html', '主线 02 · 左滩：水面之下'],
-      ['line-3.html', '主线 03 · 新美安：垂直村落的邻里印画'],
-      ['line-4.html', '主线 04 · 是的，我在发酵'],
-      ['line-5.html', '主线 05 · 玩乐作为方法'],
-      ['line-6.html', '主线 06 · 拼哩啪啦，有蝶到']
-    ] },
-    { group: '项目页面', items: [] }
-  ];
-  for (var i = 1; i <= 24; i++) {
-    var id = 'p' + (i < 10 ? '0' + i : i);
-    PAGES[2].items.push([id + '.html', '项目 ' + (i < 10 ? '0' + i : i) + '（' + id + '.html）']);
-  }
-  var EN_PAGES = [
-    { group: '英文 EN · 总览', items: [['en/index.html', 'EN · Home 首页'], ['en/about.html', 'EN · People & CV 成员与简历']] },
-    { group: '英文 EN · 六条主线', items: [] },
-    { group: '英文 EN · 项目页面', items: [] }
-  ];
-  for (var j = 1; j <= 6; j++) {
-    EN_PAGES[1].items.push(['en/line-' + j + '.html', 'EN · Thread ' + j + '（line-' + j + '）']);
-  }
-  for (var k = 1; k <= 24; k++) {
-    var eid = 'p' + (k < 10 ? '0' + k : k);
-    EN_PAGES[2].items.push(['en/' + eid + '.html', 'EN · Project ' + (k < 10 ? '0' + k : k) + '（' + eid + '）']);
-  }
-  PAGES = PAGES.concat(EN_PAGES);
+  var PAGES = [];
+  var cardIndex = { sections: [], projects: [] };
+  var catalog = { section_dates: {}, extra_sections: [], extra_projects: [], i18n: {} };
+  var sectionsList = [];
+  var projectsList = [];
 
   var key = '';
   var currentFile = null;
@@ -220,6 +276,391 @@ iframe{width:100%;height:100%;border:0;display:block}
     el.className = type || '';
   }
 
+  // ---------- Catalog / Create Section & Project ----------
+  function escH(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#x27;');
+  }
+  function pad2(n) { n = Number(n); return n < 10 ? '0' + n : '' + n; }
+  function fmtMonth(m) {
+    var s = String(m || '').trim().replace(/-/g, '.').split('.');
+    if (s.length >= 2 && /^\d+$/.test(s[1])) return parseInt(s[0], 10) + '.' + parseInt(s[1], 10);
+    return s[0] || '';
+  }
+  function fmtRange(start, end, presentLabel) {
+    var a = fmtMonth(start);
+    if (!end || String(end).toLowerCase() === 'present') return a + '—' + (presentLabel || '至今');
+    var b = fmtMonth(end);
+    var ya = a.split('.')[0], yb = b.split('.')[0];
+    if (ya === yb && b.indexOf('.') >= 0) b = b.split('.')[1];
+    return a + '—' + b;
+  }
+  function fmtDate(iso) {
+    var p = String(iso || '').split('-');
+    if (p.length >= 3) return parseInt(p[0], 10) + '.' + parseInt(p[1], 10) + '.' + parseInt(p[2], 10);
+    return iso || '';
+  }
+  function textToParas(txt) {
+    txt = String(txt || '').trim();
+    if (!txt) return '';
+    if (txt.indexOf('<') >= 0) return txt;
+    return txt.split(/\n\s*\n/).map(function (para) {
+      return '<p>' + para.trim().replace(/\n/g, '<br>') + '</p>';
+    }).join('');
+  }
+
+  async function loadCatalogData() {
+    try {
+      cardIndex = JSON.parse(await apiRaw('contents/catalog-cards.json'));
+    } catch (e) {
+      cardIndex = { sections: [], projects: [] };
+    }
+    try {
+      catalog = JSON.parse(await apiRaw('contents/.build/data/catalog.json'));
+    } catch (e) {
+      catalog = { section_dates: {}, extra_sections: [], extra_projects: [], i18n: {} };
+    }
+    catalog.section_dates = catalog.section_dates || {};
+    catalog.extra_sections = catalog.extra_sections || [];
+    catalog.extra_projects = catalog.extra_projects || [];
+    catalog.i18n = catalog.i18n || {};
+    sectionsList = cardIndex.sections.slice();
+    projectsList = cardIndex.projects.slice();
+  }
+
+  function buildPageGroups() {
+    var secSorted = sectionsList.slice().sort(function (a, b) { return a.id - b.id; });
+    var pSorted = projectsList.slice().sort(function (a, b) { return a.id.localeCompare(b.id); });
+    var gZhSec = secSorted.map(function (s) { return [s.page, '板块 ' + pad2(s.id) + ' · ' + s.title_zh]; });
+    var gZhP = pSorted.map(function (p) { return [p.page || p.id + '.html', p.title_zh + '（' + p.id + '）']; });
+    var gEnSec = secSorted.map(function (s) { return ['en/' + s.page, 'EN · Section ' + pad2(s.id) + ' · ' + (s.title_en || s.title_zh)]; });
+    var gEnP = pSorted.map(function (p) { return ['en/' + (p.page || p.id + '.html'), 'EN · ' + (p.title_en || p.title_zh) + '（' + p.id + '）']; });
+    PAGES = [
+      { group: '总览', items: [['index.html', '首页 / 项目总览'], ['about.html', '成员与简历']] },
+      { group: '板块', items: gZhSec },
+      { group: '项目', items: gZhP },
+      { group: '英文 EN · 总览', items: [['en/index.html', 'EN · Projects 首页'], ['en/about.html', 'EN · People & CV 成员与简历']] },
+      { group: '英文 EN · 板块', items: gEnSec },
+      { group: '英文 EN · 项目', items: gEnP }
+    ];
+  }
+
+  function thumbFig(thumb, lang) {
+    if (!thumb) return '';
+    var src = thumb;
+    if (lang === 'en' && src.indexOf('/') !== 0) src = '/' + src;
+    return '<figure><img src="' + escH(src) + '" loading="lazy" alt=""></figure>';
+  }
+  function secChipsInner(sections, lang) {
+    var out = sections.map(function (S) {
+      var title = lang === 'zh' ? S.title_zh : (S.title_en || S.title_zh);
+      var lead = lang === 'zh' ? (S.lead_zh || '') : (S.lead_en || S.lead_zh || '');
+      var numLabel = (lang === 'zh' ? '板块 ' : 'Section ') + pad2(S.id);
+      var tip = lead ? '<span class="tip">' + escH(lead) + '</span>' : '';
+      var href = lang === 'zh' ? S.page : '/en/' + S.page;
+      return '<a class="sec-chip" href="' + escH(href) + '">' + thumbFig(S.thumb, lang) +
+        '<div><div class="num">' + escH(numLabel) + '</div><div class="t">' + escH(title) + '</div></div>' + tip + '</a>';
+    });
+    return '<div class="sec-grid">' + out.join('') + '</div>';
+  }
+  function projCardsInner(projs, lang) {
+    var sorted = projs.slice().sort(function (a, b) {
+      var c = String(b.sort_date || '').localeCompare(String(a.sort_date || ''));
+      return c !== 0 ? c : b.id.localeCompare(a.id);
+    });
+    var out = sorted.map(function (P) {
+      var title = lang === 'zh' ? P.title_zh : (P.title_en || P.title_zh);
+      var desc = lang === 'zh' ? (P.desc_zh || '') : (P.desc_en || P.desc_zh || '');
+      var secT = lang === 'zh' ? (P.section_title_zh || '') : (P.section_title_en || P.section_title_zh || '');
+      var cd = P.card_date || '';
+      var meta = cd && secT ? (cd + ' · ' + secT) : (cd || secT);
+      var more = lang === 'zh' ? '进入项目 →' : 'Enter project →';
+      var page = P.page || (P.id + '.html');
+      var href = lang === 'zh' ? page : ('/en/' + page);
+      return '<a class="proj-card" href="' + escH(href) + '">' + thumbFig(P.thumb, lang) +
+        '<div class="proj-card-body"><div class="proj-meta">' + escH(meta) + '</div><h3>' + escH(title) + '</h3><p>' + escH(desc) + '</p><span class="more">' + escH(more) + '</span></div></a>';
+    });
+    return '<div class="proj-list">' + out.join('') + '</div>';
+  }
+  function replaceMarked(html, openM, closeM, inner) {
+    var i = html.indexOf(openM), j = html.indexOf(closeM);
+    if (i < 0 || j < 0 || j < i) throw new Error('页面缺少卡片标记 ' + openM);
+    return html.slice(0, i) + openM + inner + closeM + html.slice(j + closeM.length);
+  }
+
+  function buildPageFromTemplate(tplHtml, mainHtml, title, swHref) {
+    var doc = new DOMParser().parseFromString(tplHtml, 'text/html');
+    doc.title = title;
+    var sw = doc.querySelector('.lang-sw a');
+    if (sw) sw.setAttribute('href', swHref.replace(/\.html$/, ''));
+    var main = doc.querySelector('main');
+    main.innerHTML = mainHtml;
+    return '<!DOCTYPE html>' + doc.documentElement.outerHTML;
+  }
+
+  function buildCoverGrid(gridId, inputId) {
+    var grid = $(gridId);
+    grid.innerHTML = '';
+    library.slice(0, 400).forEach(function (p) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      var im = document.createElement('img');
+      im.src = p; im.loading = 'lazy';
+      b.appendChild(im);
+      b.onclick = function () {
+        var clean = p.replace(/^\//, '');
+        $(inputId).value = clean;
+        grid.style.display = 'none';
+      };
+      grid.appendChild(b);
+    });
+  }
+
+  $('cs-pick-btn').onclick = function () {
+    var g = $('cs-cover-grid');
+    if (g.style.display === 'none' || !g.style.display) { buildCoverGrid('cs-cover-grid', 'cs-thumb'); g.style.display = 'grid'; }
+    else g.style.display = 'none';
+  };
+  $('cp-pick-btn').onclick = function () {
+    var g = $('cp-cover-grid');
+    if (g.style.display === 'none' || !g.style.display) { buildCoverGrid('cp-cover-grid', 'cp-thumb'); g.style.display = 'grid'; }
+    else g.style.display = 'none';
+  };
+  $('cs-present').onchange = function () { $('cs-end').disabled = this.checked; };
+
+  function openModal(mode) {
+    $('create-modal').hidden = false;
+    $('modal-status').textContent = '';
+    $('modal-title').textContent = mode === 'section' ? '新建板块' : '新建项目';
+    $('sec-form').hidden = mode !== 'section';
+    $('proj-form').hidden = mode !== 'project';
+    if (mode === 'section') {
+      var now = new Date();
+      var ym = now.getFullYear() + '-' + pad2(now.getMonth() + 1);
+      $('cs-start').value = ym; $('cs-end').value = ym; $('cs-present').checked = false; $('cs-end').disabled = false;
+      $('cs-title-zh').value = ''; $('cs-title-en').value = ''; $('cs-lead-zh').value = ''; $('cs-lead-en').value = ''; $('cs-thumb').value = ''; $('cs-body').value = ''; $('cs-body-en').value = '';
+    } else {
+      var sel = $('cp-section');
+      sel.innerHTML = '';
+      sectionsList.slice().sort(function (a, b) { return a.id - b.id; }).forEach(function (s) {
+        var o = document.createElement('option');
+        o.value = s.id;
+        o.textContent = '板块 ' + pad2(s.id) + ' · ' + s.title_zh;
+        sel.appendChild(o);
+      });
+      $('cp-date').value = new Date().toISOString().slice(0, 10);
+      $('cp-title-zh').value = ''; $('cp-title-en').value = ''; $('cp-desc-zh').value = ''; $('cp-desc-en').value = '';
+      $('cp-thumb').value = ''; $('cp-body').value = ''; $('cp-body-en').value = '';
+    }
+    window._createMode = mode;
+  }
+  $('new-sec-btn').onclick = function () { openModal('section'); };
+  $('new-proj-btn').onclick = function () { openModal('project'); };
+  $('modal-cancel').onclick = function () { if ($('modal-submit').disabled) return; $('create-modal').hidden = true; };
+
+  async function commitFilesMap(msg, fileMap) {
+    var tree = Object.keys(fileMap).map(function (p) {
+      return { path: p, content: utf8ToBase64(fileMap[p]), encoding: 'base64' };
+    });
+    await commitTree(msg, tree);
+  }
+
+  $('modal-submit').onclick = async function () {
+    var mode = window._createMode || 'section';
+    var btn = $('modal-submit');
+    $('modal-status').textContent = '';
+    btn.disabled = true;
+    try {
+      btn.textContent = '正在创建并提交…';
+      if (mode === 'section') await createSectionFlow();
+      else await createProjectFlow();
+    } catch (e) {
+      $('modal-status').textContent = '创建失败：' + e.message;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '创建并发布';
+    }
+  };
+
+  async function createSectionFlow() {
+    var tz = $('cs-title-zh').value.trim();
+    if (!tz) throw new Error('请填写板块中文名称');
+    var start = $('cs-start').value;
+    var present = $('cs-present').checked;
+    var end = present ? 'present' : $('cs-end').value;
+    if (!start) throw new Error('请选择开始时间');
+    if (!end) throw new Error('请选择结束时间或勾选「至今」');
+    var te = $('cs-title-en').value.trim() || tz;
+    var lz = $('cs-lead-zh').value.trim(), le = $('cs-lead-en').value.trim() || lz;
+    var thumb = $('cs-thumb').value.trim().replace(/^\//, '');
+    var bodyRaw = $('cs-body').value.trim();
+    var nextId = sectionsList.reduce(function (m, s) { return Math.max(m, Number(s.id)); }, 0) + 1;
+    var page = 'line-' + nextId + '.html';
+    var rangeZh = fmtRange(start, end, '至今');
+    var rangeEn = fmtRange(start, end, 'Present');
+
+    catalog.section_dates[String(nextId)] = { start: start, end: end };
+    var bodyEnRaw = $('cs-body-en').value.trim();
+    var bodyHtmlZh = textToParas(bodyRaw);
+    var bodyHtmlEn = bodyEnRaw ? textToParas(bodyEnRaw) : '';
+    catalog.extra_sections.push({
+      id: nextId, title_zh: tz, title_en: te, lead_zh: lz, lead_en: le,
+      thumb: thumb, start: start, end: end, body_zh: bodyRaw, body_en: bodyEnRaw
+    });
+    catalog.i18n[tz] = te;
+    if (lz) catalog.i18n[lz] = le;
+    catalog.i18n[rangeZh] = rangeEn;
+    catalog.i18n['/' + ' ' + tz] = '/ ' + te;
+
+    // New section page main blocks
+    var metaItemsZh = [['时间', rangeZh]];
+    var metaItemsEn = [['Date', rangeEn]];
+    var nProjs = 0;
+    var countZh = nProjs + ' 个', countEn = '0 projects';
+    metaItemsZh.push(['项目', countZh]);
+    metaItemsEn.push(['Projects', countEn]);
+    catalog.i18n[countZh] = countEn;
+
+    var mainZh = '<div class="crumb"><a href="index.html">项目</a> / ' + escH(tz) + '</div><div class="kicker">板块 ' + pad2(nextId) + '</div>';
+    if (lz) mainZh += '<p>' + escH(lz) + '</p>';
+    mainZh += '<div class="meta">' + metaItemsZh.map(function (x) { return '<span><b>' + escH(x[0]) + '</b> ' + escH(x[1]) + '</span>'; }).join('') + '</div>';
+    if (thumb) mainZh += '<div class="hero">' + thumbFig(thumb, 'zh') + '</div>';
+    if (bodyHtmlZh) mainZh += bodyHtmlZh;
+    mainZh += '<section class="sec-projects"><h2>收录项目</h2><!--SECTION_PROJECTS-->' + projCardsInner([], 'zh') + '<!--/SECTION_PROJECTS--></section>';
+
+    var mainEn = '<div class="crumb"><a href="/en/">Projects</a> / ' + escH(te) + '</div><div class="kicker">Section ' + pad2(nextId) + '</div>';
+    if (le) mainEn += '<p>' + escH(le) + '</p>';
+    mainEn += '<div class="meta">' + metaItemsEn.map(function (x) { return '<span><b>' + escH(x[0]) + '</b> ' + escH(x[1]) + '</span>'; }).join('') + '</div>';
+    if (thumb) mainEn += '<div class="hero">' + thumbFig(thumb, 'en') + '</div>';
+    mainEn += '<section class="sec-projects"><h2>Projects</h2><!--SECTION_PROJECTS-->' + projCardsInner([], 'en') + '<!--/SECTION_PROJECTS--></section>';
+
+    var tplZh = await apiRaw('contents/line-7.html');
+    var tplEn = await apiRaw('contents/en/line-7.html');
+    var pageZhHtml = buildPageFromTemplate(tplZh, mainZh, tz + ' · 咩都有小组', '/en/' + page);
+    var pageEnHtml = buildPageFromTemplate(tplEn, mainEn, te + ' · Omni-here Art Group', '/' + page);
+
+    // Update homepage cards (zh & en)
+    var newSecObj = { id: nextId, page: page, title_zh: tz, title_en: te, lead_zh: lz, lead_en: le, thumb: thumb, start: start, end: end };
+    var nextSections = sectionsList.concat([newSecObj]);
+    var idxZh = await apiRaw('contents/index.html');
+    var idxEn = await apiRaw('contents/en/index.html');
+    idxZh = replaceMarked(idxZh, '<!--SECTION_CARDS-->', '<!--/SECTION_CARDS-->', secChipsInner(nextSections, 'zh'));
+    idxEn = replaceMarked(idxEn, '<!--SECTION_CARDS-->', '<!--/SECTION_CARDS-->', secChipsInner(nextSections, 'en'));
+
+    var cardsJsonNext = { sections: nextSections, projects: projectsList };
+    var files = {};
+    files[page] = pageZhHtml;
+    files['en/' + page] = pageEnHtml;
+    files['index.html'] = idxZh;
+    files['en/index.html'] = idxEn;
+    files['catalog-cards.json'] = JSON.stringify(cardsJsonNext, null, 1);
+    files['.build/data/catalog.json'] = JSON.stringify(catalog, null, 2);
+
+    setStatus('正在创建板块「' + tz + '」…');
+    await commitFilesMap('Add section ' + page + ' via admin', files);
+    sectionsList = nextSections;
+    cardIndex = cardsJsonNext;
+    buildPageGroups();
+    $('create-modal').hidden = true;
+    await openPage(page, '板块 ' + pad2(nextId) + ' · ' + tz);
+    setStatus('已创建板块「' + tz + '」，约 1 分钟后线上生效；可直接在下方编辑后点「保存并发布」。', 'ok');
+  }
+
+  async function createProjectFlow() {
+    var tz = $('cp-title-zh').value.trim();
+    if (!tz) throw new Error('请填写项目中文标题');
+    var date = $('cp-date').value;
+    if (!date) throw new Error('请选择项目具体日期');
+    var sid = parseInt($('cp-section').value, 10);
+    var sec = sectionsList.find(function (s) { return Number(s.id) === sid; });
+    if (!sec) throw new Error('请选择归属板块');
+    var te = $('cp-title-en').value.trim() || tz;
+    var dz = $('cp-desc-zh').value.trim(), de = $('cp-desc-en').value.trim() || dz;
+    var thumb = $('cp-thumb').value.trim().replace(/^\//, '');
+    var bodyZhHtml = textToParas($('cp-body').value);
+    var bodyEnHtml = textToParas($('cp-body-en').value) || bodyZhHtml;
+
+    var maxNum = projectsList.reduce(function (m, p) { return Math.max(m, parseInt(p.id.slice(1), 10) || 0); }, 0);
+    var pid = 'p' + (maxNum + 1 < 10 ? '0' + (maxNum + 1) : '' + (maxNum + 1));
+    var page = pid + '.html';
+    var cardDate = fmtDate(date);
+
+    var bodyRawZh = $('cp-body').value.trim();
+    var bodyRawEn = $('cp-body-en').value.trim();
+    catalog.extra_projects.push({
+      id: pid, section_id: sid, date: date, title_zh: tz, title_en: te,
+      desc_zh: dz, desc_en: de, thumb: thumb, body_zh: bodyRawZh, body_en: bodyRawEn
+    });
+    catalog.i18n[tz] = te;
+    if (dz) catalog.i18n[dz] = de;
+    catalog.i18n['/' + ' ' + tz] = '/ ' + te;
+
+    // Related siblings in same section
+    var sibs = projectsList.filter(function (p) { return Number(p.section_id) === sid; }).slice(0, 4);
+    function relHtml(lang) {
+      if (!sibs.length) return '';
+      var items = sibs.map(function (x) {
+        var t = lang === 'zh' ? x.title_zh : (x.title_en || x.title_zh);
+        var href = lang === 'zh' ? (x.page || x.id + '.html') : ('/en/' + (x.page || x.id + '.html'));
+        return '<li><a href="' + escH(href) + '">' + escH(t) + '</a></li>';
+      });
+      return '<div class="related"><h3>' + (lang === 'zh' ? '相关项目' : 'Related Projects') + '</h3><ul>' + items.join('') + '</ul></div>';
+    }
+
+    var mainZh = '<div class="crumb"><a href="index.html">项目</a> / <a href="' + sec.page + '">' + escH(sec.title_zh) + '</a> / ' + escH(tz) + '</div><div class="kicker">项目</div>';
+    if (dz) mainZh += '<p class="lead">' + escH(dz) + '</p>';
+    mainZh += '<div class="meta"><span><b>时间</b> ' + escH(date.replace(/-/g, '.')) + '</span></div>';
+    if (thumb) mainZh += '<div class="hero">' + thumbFig(thumb, 'zh') + '</div>';
+    mainZh += '<!--EXTRA_BODY--><div class="extra-body">' + bodyZhHtml + '</div><!--/EXTRA_BODY-->' + relHtml('zh');
+
+    var mainEn = '<div class="crumb"><a href="/en/">Projects</a> / <a href="/en/' + sec.page + '">' + escH(sec.title_en || sec.title_zh) + '</a> / ' + escH(te) + '</div><div class="kicker">Project</div>';
+    if (de) mainEn += '<p class="lead">' + escH(de) + '</p>';
+    mainEn += '<div class="meta"><span><b>Date</b> ' + escH(date.replace(/-/g, '.')) + '</span></div>';
+    if (thumb) mainEn += '<div class="hero">' + thumbFig(thumb, 'en') + '</div>';
+    mainEn += '<!--EXTRA_BODY--><div class="extra-body">' + bodyEnHtml + '</div><!--/EXTRA_BODY-->' + relHtml('en');
+
+    var tplZh = await apiRaw('contents/p01.html');
+    var tplEn = await apiRaw('contents/en/p01.html');
+    var pZhHtml = buildPageFromTemplate(tplZh, mainZh, tz + ' · 咩都有小组', '/en/' + page);
+    var pEnHtml = buildPageFromTemplate(tplEn, mainEn, te + ' · Omni-here Art Group', '/' + page);
+
+    var newProjObj = {
+      id: pid, page: page, section_id: sid,
+      section_title_zh: sec.title_zh, section_title_en: sec.title_en || sec.title_zh,
+      card_date: cardDate, sort_date: date, title_zh: tz, title_en: te, desc_zh: dz, desc_en: de, thumb: thumb
+    };
+    var nextProjects = projectsList.concat([newProjObj]);
+
+    // Update homepage cards and section page project lists (zh & en)
+    var idxZh = replaceMarked(await apiRaw('contents/index.html'), '<!--PROJECT_CARDS-->', '<!--/PROJECT_CARDS-->', projCardsInner(nextProjects, 'zh'));
+    var idxEn = replaceMarked(await apiRaw('contents/en/index.html'), '<!--PROJECT_CARDS-->', '<!--/PROJECT_CARDS-->', projCardsInner(nextProjects, 'en'));
+    var secZhHtml = replaceMarked(await apiRaw('contents/' + sec.page), '<!--SECTION_PROJECTS-->', '<!--/SECTION_PROJECTS-->',
+      projCardsInner(nextProjects.filter(function (p) { return Number(p.section_id) === sid; }), 'zh'));
+    var secEnHtml = replaceMarked(await apiRaw('contents/en/' + sec.page), '<!--SECTION_PROJECTS-->', '<!--/SECTION_PROJECTS-->',
+      projCardsInner(nextProjects.filter(function (p) { return Number(p.section_id) === sid; }), 'en'));
+
+    var cardsJsonNext = { sections: sectionsList, projects: nextProjects };
+    var files = {};
+    files[page] = pZhHtml;
+    files['en/' + page] = pEnHtml;
+    files['index.html'] = idxZh;
+    files['en/index.html'] = idxEn;
+    files[sec.page] = secZhHtml;
+    files['en/' + sec.page] = secEnHtml;
+    files['catalog-cards.json'] = JSON.stringify(cardsJsonNext, null, 1);
+    files['.build/data/catalog.json'] = JSON.stringify(catalog, null, 2);
+
+    setStatus('正在创建项目「' + tz + '」…');
+    await commitFilesMap('Add project ' + page + ' via admin', files);
+    projectsList = nextProjects;
+    cardIndex = cardsJsonNext;
+    buildPageGroups();
+    $('create-modal').hidden = true;
+    await openPage(page, tz + '（' + pid + '）');
+    setStatus('已创建项目「' + tz + '」（' + pid + '），约 1 分钟后上线；可直接在下方编辑正文后保存。', 'ok');
+  }
+
   // ---------- Login ----------
   async function login(pwd) {
     $('login-msg').textContent = '';
@@ -231,6 +672,8 @@ iframe{width:100%;height:100%;border:0;display:block}
       $('login-view').hidden = true;
       $('app-view').hidden = false;
       await loadLibrary();
+      await loadCatalogData();
+      buildPageGroups();
       renderPageList();
     } catch (e) {
       $('login-msg').textContent = '登录失败：' + e.message;

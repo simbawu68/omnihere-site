@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>新美安：垂直村落的邻里印画 · 咩都有小组作品集</title><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>新美安：垂直村落的邻里印画 · 咩都有小组</title><style>
 :root{--paper:#f8f6f0;--card:#fffdf9;--ink:#211e1a;--muted:#6b655c;--line:#e6e0d5;
 --red:#c5452c;--red-soft:#faeae5;--teal:#1b767c;--teal-soft:#e5f2f1;--max:960px}
 *{box-sizing:border-box}
@@ -13,7 +13,7 @@ border-bottom:1px solid var(--line)}
 .nav{max-width:var(--max);margin:0 auto;padding:0 26px;height:62px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:baseline;gap:10px;font-weight:700;font-size:19px;letter-spacing:.04em}
 .brand small{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.08em}
-.nav-links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+.nav-links{display:flex;align-items:center;gap:24px;font-size:14px;color:var(--muted)}
 .nav-links a:hover,.nav-links a.on{color:var(--red)}
 main{max-width:var(--max);margin:0 auto;padding:38px 26px 90px}
 .crumb{font-size:13px;color:var(--muted);margin-bottom:26px}
@@ -78,7 +78,8 @@ border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}
 .member{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
 .member .top{display:flex;gap:16px;align-items:flex-start}
 .member .portrait{width:86px;height:86px;flex:none;border-radius:8px;overflow:hidden;background:#eee9df}
-.member .portrait img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.member .portrait figure{margin:0;width:100%;height:100%}
+.member .portrait img{width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:0}
 .member h3{margin:0 0 2px;font-size:19px}
 .member .role{font-size:12px;color:var(--red);font-weight:600;line-height:1.5}
 .member p{font-size:14px;margin:10px 0 0;line-height:1.8}
@@ -95,21 +96,62 @@ display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .lang-sw span{color:var(--ink);font-weight:600}
 .lang-sw a:hover{color:var(--red)}
 .note{font-size:13px;color:var(--muted)}
+
+.sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:8px 0 16px}
+.sec-chip{position:relative;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow:hidden;transition:.2s}
+.sec-chip:hover{border-color:#d8b5a8;box-shadow:0 6px 18px rgba(45,35,20,.07)}
+.sec-chip figure{margin:0;width:56px;height:56px;flex:none;border-radius:6px;overflow:hidden}
+.sec-chip figure img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.sec-chip .num{font-size:11px;color:var(--red);font-weight:700;letter-spacing:.06em}
+.sec-chip .t{font-size:14.5px;font-weight:650;line-height:1.35;margin-top:2px}
+.sec-chip .tip{position:absolute;inset:0;background:rgba(255,253,249,.97);padding:10px 12px;font-size:12px;line-height:1.55;color:#3d3831;opacity:0;visibility:hidden;transition:.18s;overflow:hidden;display:block}
+.sec-chip:hover .tip,.sec-chip:focus-visible .tip{opacity:1;visibility:visible}
+.contact-wrap{position:relative}
+.contact-btn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.contact-btn:hover,.contact-btn[aria-expanded="true"]{color:var(--red)}
+.contact-panel{display:none;position:absolute;right:0;top:36px;width:264px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(30,25,15,.13);padding:10px;z-index:60;color:var(--ink)}
+.contact-panel.open{display:block}
+.contact-panel a.c-item{display:flex;align-items:center;gap:10px;padding:8px 8px;border-radius:8px;font-size:14px}
+.contact-panel a.c-item:hover{background:#f3efe6}
+.c-ico{width:26px;height:26px;flex:none;display:flex;align-items:center;justify-content:center}
+.wx-box{margin-top:6px;padding:10px 8px 4px;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.wx-box img{width:104px;height:104px;border-radius:6px;object-fit:contain;background:#fff}
+.wx-t{font-size:14px;margin:4px 0 2px}
+.wx-box small{display:block;color:var(--muted);font-size:12px;line-height:1.4}
+
 .src{font-size:12.5px;color:var(--muted);margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
 .src a{color:var(--teal)}
 @media(max-width:720px){
  h1{font-size:29px}.nav-links{gap:14px}.line-list,.members,.gallery.pair,.gallery.trio{grid-template-columns:1fr}
  .proj-card{grid-template-columns:1fr}.proj-card figure{height:190px}
  .brand small{display:none}
+ .sec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nav-links{gap:12px;font-size:13px}
 }
-</style></head><body><header><div class="nav"><a class="brand" href="index.html">咩都有 <small>OMNI-HERE ART GROUP</small></a><nav class="nav-links"><a href="index.html" id="nav-home">首页</a><a href="line-1.html" id="nav-works" class="on">作品主线</a><a href="about.html" id="nav-about">成员与简历</a><span class="lang-sw"><span>中</span><span>/</span><a href="/en/line-3">EN</a></span></nav></div></header><main><div class="crumb"><a href="index.html">首页</a> / 主线 3 · 新美安：垂直村落的邻里印画</div><div class="kicker">总述 · 主线 3</div><p>「艺文薈澳：澳门国际艺术双年展2025」公共艺术板块受邀小组，进驻澳门黑沙环新美安大厦——一栋「像一座垂直的村落」的老楼，用印张画和一部短片，让「邻里」重新变得温暖和具体。</p><div class="meta"><span><b>时间</b> 2025.10—12</span><span><b>地点</b> 中国澳门黑沙环新美安大厦</span><span><b>关键词</b> 垂直村落 · 共同玩乐 · 野生家人 · 塔斯玛</span><span><b>项目</b> 2 个</span></div><div class="hero"><figure><img src="assets/articles/a19/img_03.jpg" loading="lazy" alt="「左邻右里印张画」活动海报"><figcaption>「左邻右里印张画」活动海报</figcaption></figure></div><h2>01 / 一栋楼，一座垂直的村落</h2><p>「不同于小组以往在佛山顺德村落里近乎熟人社会的驻地背景，新美安——一栋有几十年历史的楼宇，像一座垂直的村落。」这里居住着本地老居民、来自各国的劳工，人口密集，故事也密集；同时面临老旧社区共同的难题：「楼道沉默，公共空间缺席，邻居之间可能住了十几年还是陌生人。」</p><p>小组格外好奇的是：「在这样一个人口构成丰富、生活轨迹交错的独特空间里，有没有可能另辟蹊径，通过一些不那么沉重的方式，让『邻里』这个词重新变得温暖和具体？」</p><h2>02 / 从一次最直接的邀请开始</h2><p>「我们的驻地计划想从一次最直接的邀請开始。」10 月 2 日的「左邻右里印张画」版画聚会，是业主大会前的一场邻里热身，也是「一次社区行动的温和前奏」；12 月，小组把驻留中听到的故事讲成一篇从新美安生成的神话——短片《新美安·塔斯玛(Tasma)》，并以公共首映与身体行动两次放映让它继续发生。</p><p>「在共同玩乐中，我们互相成为彼此的『野生家人』。」《新美安·塔斯玛》的完整体「并不只是这段十五分钟的影像」，而是「当人们聚在一起，让时间慢下来，让快乐、好奇和陪伴成为行动的理由」。</p><div class="related"><h3>这条主线下的项目</h3><div class="proj-list"><a class="proj-card" href="p11.html"><figure><img src="assets/articles/a19/img_03.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><div class="proj-card-body"><div class="proj-meta">2025.10.2</div><h3>「左邻右里印张画」版画聚会</h3><p>一滚一压之间，为同栋楼的朋友制造一次见面与闲聊的理由</p><span class="more">进入项目 →</span></div></a><a class="proj-card" href="p12.html"><figure><img src="assets/articles/a21/img_01.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><div class="proj-card-body"><div class="proj-meta">2025.12.20 / 12.24</div><h3>影像《新美安·塔斯玛(Tasma)》与两场放映</h3><p>一篇从新美安生成的神话，关于聚集、停留与散去</p><span class="more">进入项目 →</span></div></a></div></div><div class="related"><h3>相关主线</h3><ul><li><a href="line-1.html">主线一 · 沙头：成为沙头村民的79天</a></li><li><a href="line-5.html">主线五 · 玩乐作为方法</a></li><li><a href="index.html">返回首页 · 全部主线</a></li></ul></div></main><footer><span>咩都有小组 · Omni-here Art Group · 作品集（中文审看稿）</span><span><a href="admin.html" style="color:inherit;text-decoration:underline">后台编辑</a> · 基于公众号推文整理 · 2023—2026</span></footer><script>
+</style></head><body><header><div class="nav"><a class="brand" href="index.html">咩都有 <small>OMNI-HERE ART GROUP</small></a><nav class="nav-links"><a href="index.html" id="nav-home" class="on">项目</a><a href="about.html" id="nav-about">成员与简历</a><span class="contact-wrap"><button type="button" class="contact-btn" id="contact-btn" aria-expanded="false">联系我们</button><div class="contact-panel" id="contact-panel"><a class="c-item" href="https://www.xiaohongshu.com/user/profile/6003b45a0000000001003d13" target="_blank" rel="noopener"><span class="c-ico"><svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#ff2442"/><text x="12" y="16.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="sans-serif">红</text></svg></span><span>小红书</span></a><a class="c-item" href="https://www.instagram.com/omnihere_artgroup/" target="_blank" rel="noopener"><span class="c-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d64578" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#d64578" stroke="none"/></svg></span><span>Instagram</span></a><div class="wx-box"><div><span class="c-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="#07c160"><path d="M9.5 4C5.4 4 2 6.7 2 10c0 1.9 1 3.5 2.6 4.6L4 16.8l2.5-1.2c.9.3 1.9.4 3 .4h.4c-.2-.5-.4-1.1-.4-1.7 0-3.3 3.1-6 7-6h.4C16.4 5.9 13.2 4 9.5 4zm-2.6 4.6c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1-.5 1.1-1.1 1.1zm5.2 0c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1-.5 1.1-1.1 1.1zM16.5 11c-3.6 0-6.5 2.3-6.5 5.1s2.9 5.1 6.5 5.1c.8 0 1.6-.1 2.3-.3l2.2 1-.5-1.8c1.2-.9 2-2.1 2-3.6 0-2.9-2.9-5.5-6-5.5zm-2.2 4c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9zm4.4 0c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z"/></svg></span><div class="wx-t">微信公众号</div><small>咩都有工作室</small></div><img src="assets/wechat-qr.jpg" alt="咩都有工作室微信公众号二维码"></div></div></span><span class="lang-sw"><span>中</span><span>/</span><a href="/en/line-3">EN</a></span></nav></div></header><main><div class="crumb"><a href="index.html">项目</a> / 新美安：垂直村落的邻里印画</div><div class="kicker">板块 03</div><p>「艺文薈澳：澳门国际艺术双年展2025」公共艺术板块受邀小组，进驻澳门黑沙环新美安大厦——一栋「像一座垂直的村落」的老楼，用印张画和一部短片，让「邻里」重新变得温暖和具体。</p><div class="meta"><span><b>时间</b> 2025.10—12</span><span><b>地点</b> 中国澳门黑沙环新美安大厦</span><span><b>关键词</b> 垂直村落 · 共同玩乐 · 野生家人 · 塔斯玛</span><span><b>项目</b> 2 个</span></div><div class="hero"><figure><img src="assets/articles/a19/img_03.jpg" loading="lazy" alt="「左邻右里印张画」活动海报"><figcaption>「左邻右里印张画」活动海报</figcaption></figure></div><h2>01 / 一栋楼，一座垂直的村落</h2><p>「不同于小组以往在佛山顺德村落里近乎熟人社会的驻地背景，新美安——一栋有几十年历史的楼宇，像一座垂直的村落。」这里居住着本地老居民、来自各国的劳工，人口密集，故事也密集；同时面临老旧社区共同的难题：「楼道沉默，公共空间缺席，邻居之间可能住了十几年还是陌生人。」</p><p>小组格外好奇的是：「在这样一个人口构成丰富、生活轨迹交错的独特空间里，有没有可能另辟蹊径，通过一些不那么沉重的方式，让『邻里』这个词重新变得温暖和具体？」</p><h2>02 / 从一次最直接的邀请开始</h2><p>「我们的驻地计划想从一次最直接的邀請开始。」10 月 2 日的「左邻右里印张画」版画聚会，是业主大会前的一场邻里热身，也是「一次社区行动的温和前奏」；12 月，小组把驻留中听到的故事讲成一篇从新美安生成的神话——短片《新美安·塔斯玛(Tasma)》，并以公共首映与身体行动两次放映让它继续发生。</p><p>「在共同玩乐中，我们互相成为彼此的『野生家人』。」《新美安·塔斯玛》的完整体「并不只是这段十五分钟的影像」，而是「当人们聚在一起，让时间慢下来，让快乐、好奇和陪伴成为行动的理由」。</p><section class="sec-projects"><h2>收录项目</h2><!--SECTION_PROJECTS--><div class="proj-list"><a class="proj-card" href="p12.html"><figure><img src="assets/articles/a21/img_01.jpg" loading="lazy" alt=""></figure><div class="proj-card-body"><div class="proj-meta">2025.12 · 新美安：垂直村落的邻里印画</div><h3>影像《新美安·塔斯玛(Tasma)》与两场放映</h3><p>「在新美安駐留的日子裏我們聽到了很多故事……也許这一次可以講述一篇從新美安生成的神話」——一部关于聚集与散去的十五分钟短片。</p><span class="more">进入项目 →</span></div></a><a class="proj-card" href="p11.html"><figure><img src="assets/articles/a19/img_03.jpg" loading="lazy" alt=""></figure><div class="proj-card-body"><div class="proj-meta">2025.10 · 新美安：垂直村落的邻里印画</div><h3>「左邻右里印张画」版画聚会</h3><p>「放假不想出門人擠人？不如上樓和我們一起印印版畫、聊聊天！」2025 年 10 月 2 日，新美安驻地的第一场公共活动。</p><span class="more">进入项目 →</span></div></a></div><!--/SECTION_PROJECTS--></section></main><footer><span>咩都有小组 · Omni-here Art Group</span><span><a href="admin.html" style="color:inherit;text-decoration:underline">后台编辑</a></span></footer><script>
 document.addEventListener('click',function(e){
- var im=e.target.closest('main figure img'); if(!im) return;
+ var btn=e.target.closest('#contact-btn');
+ var panel=document.getElementById('contact-panel');
+ if(btn&&panel){
+  e.preventDefault();e.stopPropagation();
+  var open=panel.classList.toggle('open');
+  btn.setAttribute('aria-expanded',open?'true':'false');
+  return;
+ }
+ if(panel&&panel.classList.contains('open')&&!e.target.closest('.contact-wrap')){
+  panel.classList.remove('open');
+  if(btn)btn.setAttribute('aria-expanded','false');
+ }
+ var im=e.target.closest('main figure img');
+ if(!im||im.closest('a'))return;
  var box=document.createElement('div');
  box.style.cssText='position:fixed;inset:0;background:rgba(18,16,14,.9);z-index:99;display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out';
  var big=document.createElement('img'); big.src=im.src;
  big.style.cssText='max-width:96%;max-height:94%;object-fit:contain;border-radius:4px';
  box.appendChild(big); box.onclick=function(){document.body.removeChild(box)};
  document.body.appendChild(box);
+});
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'){var p=document.getElementById('contact-panel');if(p)p.classList.remove('open');}
 });
 </script></body></html>

@@ -17,7 +17,7 @@ except Exception:
 HAN = re.compile(r'[\u4e00-\u9fff]')
 PAGES = (['index.html'] + ['line-%d.html' % i for i in range(1, 7)]
          + ['p%02d.html' % i for i in range(1, 25)] + ['about.html'])
-TITLE_SUFFIX = ' · 咩都有小组作品集'
+TITLE_SUFFIX = ' · 咩都有小组'
 EN_TITLE_SUFFIX = ' · Omni-here Art Group'
 
 
@@ -93,10 +93,12 @@ class EnRenderer(HTMLParser):
                 else:
                     self.missing_alt.append(v)
             elif k == 'href' and v:
-                if v in PAGES:
-                    v = en_href_for(v)
-                elif v == 'admin.html':
+                if v == 'admin.html':
                     v = '/admin'
+                elif re.match(r'^(?:index|line-\d+|p\d+)\.html$', v):
+                    v = en_href_for(v)
+            elif k == 'href' and re.match(r'^/(?:index|line-\d+|p\d+)\.html$', v):
+                v = '/en' + (v if v != '/index.html' else '/')
             elif k == 'src' and v.startswith('assets/'):
                 v = '/' + v
             out_attrs.append(' %s="%s"' % (k, html.escape(v, quote=True)))
@@ -127,10 +129,21 @@ class EnRenderer(HTMLParser):
                 self.out.append(data)
             return
         key = data.strip()
+        m_cnt = re.match(r'^(\d+) 个$', key)
+        m_sec = re.match(r'^板块 (\d+)$', key)
+        m_cmeta = re.match(r'^(\d{4}\.\d+(?:\.\d+)?(?:[—–-][\d.]+)?) · (.+)$', key)
+        lead = data[:len(data) - len(data.lstrip())]
+        tail = data[len(data.rstrip()):]
         if key in TRANS:
-            lead = data[:len(data) - len(data.lstrip())]
-            tail = data[len(data.rstrip()):]
             self.out.append(html.escape(lead + TRANS[key] + tail, quote=False))
+        elif m_cnt:
+            n = int(m_cnt.group(1))
+            en = str(n) + (' project' if n == 1 else ' projects')
+            self.out.append(html.escape(lead + en + tail, quote=False))
+        elif m_sec:
+            self.out.append(html.escape(lead + 'Section ' + m_sec.group(1) + tail, quote=False))
+        elif m_cmeta and m_cmeta.group(2) in TRANS:
+            self.out.append(html.escape(lead + m_cmeta.group(1) + ' · ' + TRANS[m_cmeta.group(2)] + tail, quote=False))
         elif HAN.search(key):
             self.missing_text.append(key)
             self.out.append(html.escape(data, quote=False))
@@ -162,22 +175,99 @@ def render_en_page(zh_doc, base_name):
     return doc, r.missing_text, r.missing_alt
 
 
-def build(out_dir):
+def build(out_dir, sections=None, all_projs=None, cat=None):
+    import catalog as catmod
+    cat = cat if cat is not None else catmod.load_catalog()
+    extra_i18n = cat.get('i18n', {})
+    for k, v in extra_i18n.items():
+        if v:
+            TRANS[k] = v
+    # dynamic list of base zh pages present in out_dir
+    zh_files = []
+    for fn in os.listdir(out_dir):
+        if fn == 'about.html' or re.match(r'^(?:index|line-\d+|p\d+)\.html$', fn):
+            if os.path.isfile(os.path.join(out_dir, fn)):
+                zh_files.append(fn)
+    def sort_key(fn):
+        if fn == 'index.html': return (0, 0)
+        if fn.startswith('line-'): return (1, int(fn[5:-5]))
+        if fn.startswith('p'): return (3, int(fn[1:-5]))
+        return (4, 0)
+    zh_files = sorted(set(zh_files), key=sort_key)
     en_dir = os.path.join(out_dir, 'en')
     os.makedirs(en_dir, exist_ok=True)
     all_missing_t, all_missing_a = [], []
-    for base in PAGES:
+
+    import build_portfolio as bp
+    merged_map = dict(TRANS)
+    for k, v in extra_i18n.items():
+        if v:
+            merged_map[k] = v
+    # section titles/desc for extras also in sections dicts
+    if sections:
+        for S in sections:
+            if S.get('is_extra'):
+                if S.get('title_en'): merged_map[S['title']] = S['title_en']
+                if S.get('lead_en') and S.get('lead'): merged_map[S['lead']] = S['lead_en']
+    if all_projs:
+        for P in all_projs:
+            if P.get('is_extra'):
+                if P.get('title_en'): merged_map[P['title']] = P['title_en']
+                if P.get('desc_en') and P.get('desc'): merged_map[P['desc']] = P['desc_en']
+
+    sec_cards_re = re.compile(r'<!--SECTION_CARDS-->[\s\S]*?<!--/SECTION_CARDS-->')
+    proj_cards_re = re.compile(r'<!--PROJECT_CARDS-->[\s\S]*?<!--/PROJECT_CARDS-->')
+    sec_projs_re = re.compile(r'<!--SECTION_PROJECTS-->[\s\S]*?<!--/SECTION_PROJECTS-->')
+
+    # extra section & project body translations on extra pages (not in base TRANS blocks)
+    def apply_extra_body_translation(doc, base):
+        if all_projs and base.startswith('p'):
+            pid = base[:-5]
+            ep = next((x for x in all_projs if x['id'] == pid and x.get('is_extra')), None)
+            if ep is not None and ep.get('body_en'):
+                # replace body between hero and related if body_en provided
+                return doc
+        return doc
+
+    for base in zh_files:
         p = os.path.join(out_dir, base)
-        if not os.path.exists(p):
-            continue
         zh = open(p, encoding='utf-8').read()
         zh_with_sw = inject_switch(zh, switch_html(False, base))
         if zh_with_sw != zh:
             open(p, 'w', encoding='utf-8').write(zh_with_sw)
-        en_doc, mt, ma = render_en_page(zh, base)
+        en_doc, _, _ = render_en_page(zh, base)
+        # apply extra section/project English body draft if provided (unless visual edit overlay exists)
+        extra_body_en = None
+        if sections and base.startswith('line-'):
+            sid = int(base[5:-5])
+            es = next((x for x in cat.get('extra_sections', []) if int(x['id']) == sid), None)
+            if es is not None and es.get('body_en'):
+                extra_body_en = es['body_en']
+        if all_projs and base.startswith('p'):
+            ep = next((x for x in all_projs if x['id'] == base[:-5] and x.get('is_extra')), None)
+            if ep is not None and ep.get('body_en'):
+                extra_body_en = ep['body_en']
+        if extra_body_en:
+            edir2 = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'edits', 'en')
+            if not os.path.exists(os.path.join(edir2, base[:-5] + '.json')):
+                body_html_en = extra_body_en if '<' in extra_body_en else ''.join('<p>%s</p>' % html.escape(p.strip()).replace('\n', '<br>') for p in re.split(r'\n\s*\n', extra_body_en) if p.strip())
+                b_html = '<!--EXTRA_BODY--><div class="extra-body">' + body_html_en + '</div><!--/EXTRA_BODY-->'
+                en_doc = re.sub(r'<!--EXTRA_BODY-->[\s\S]*?<!--/EXTRA_BODY-->', lambda m: b_html, en_doc, count=1)
+        # refresh catalog-driven card blocks in English
+        if sections:
+            if base == 'index.html':
+                en_doc = sec_cards_re.sub(lambda m: bp.section_chips_html(sections, 'en', merged_map), en_doc, count=1)
+                en_doc = proj_cards_re.sub(lambda m: '<!--PROJECT_CARDS-->' + bp.project_cards_inner(all_projs or [], 'en', merged_map) + '<!--/PROJECT_CARDS-->', en_doc, count=1)
+            elif base.startswith('line-'):
+                S = next((x for x in sections if x['page'] == base), None)
+                if S is not None:
+                    en_doc = sec_projs_re.sub(lambda m: '<!--SECTION_PROJECTS-->' + bp.project_cards_inner(S.get('projects_sorted') or [], 'en', merged_map) + '<!--/SECTION_PROJECTS-->', en_doc, count=1)
         open(os.path.join(en_dir, base), 'w', encoding='utf-8').write(en_doc)
-        all_missing_t.extend(mt)
-        all_missing_a.extend(ma)
+        rchk = EnRenderer(base)
+        rchk.feed(en_doc)
+        rchk.close()
+        all_missing_t.extend(rchk.missing_text)
+        all_missing_a.extend(rchk.missing_alt)
     return sorted(set(all_missing_t)), sorted(set(all_missing_a))
 
 

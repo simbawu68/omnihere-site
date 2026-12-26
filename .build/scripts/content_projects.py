@@ -129,7 +129,7 @@ dict(
   ('h','01 / 从沙头迁移至左滩'),
   ('p','「咩都有小组受到二高表演发起的『青年创作实验室』计划邀约，将在今年九月份从均安沙头迁移至龙江左滩，于二高表演的支持下进行驻地创作。」'),
   ('p','「届时，小组将围绕咩都有工作室（左滩分部）开启一系列的社区观察、公共活动及创作实践。咩都有小组是 2023 年 12 月于广州美术学院组建起的驻地工作小组，本小组的工作以佛山顺德区均安镇沙头社区为圆心，研究辐射周边地区。我们试图在一种地方视角下，探索顺德地区时代变迁中社区/共同体（community）的生成方式以及个体间关系建立的方式以及互动形式。咩都有小组致力于在驻地期间通过多种形式进行在地关系建立的尝试，并于当代艺术及交叉学科的探索中完成一种风格化的微观民族志实践。」'),
-  ('gal','a05',[2,3],'长图原文（第 2、3 张）：驻地缘起、研究问题、驻地计划与成员图文简介','pair'),
+  ('gal','a05',[2,3],'驻地缘起、研究问题、驻地计划与成员图文简介','pair'),
   ('h','02 / 两地的观察作为对照组'),
   ('p','「咩都有小组以艺术驻地的形式在高度变动的不可控日常中重返熟人社会，围绕居民『怎么玩』进行参与式观察，用一种轻松的姿态探索与理解周遭。在本次小组即将开始的左滩驻留中，咩都有小组将延续此前于均安沙头社区驻地研究的问题和方法，计划把两地的观察所得作为对照组进行并行研究。」'),
   ('p','「小组在驻地期间进行档案阅读的过程中把集体记忆的书写与讲述作为问题，关注『讲故事的技巧』——即修辞和叙事在建构文本时发挥的作用。我们通过口述史收集与访谈，将历史事件放在微观社会框架内部、在琐碎信息的串联与梳理中进行理解。小组工作强调『参与』，在具身经验的累积下理解并以小组视角重新呈现居民口述中涉及的元素与事件。」'),
@@ -138,7 +138,7 @@ dict(
   ('p','「小组在左滩村的几次初步观察中发现村内事务、居民日常生计与娱乐总是围绕『江』展开的，这条江也理所应当地为村落气质的生成奠定了基调。小组将在与村民互动中以江为例，关注村落内部作为记忆触发、怀旧情感萦绕空间的玩乐与劳作地点变迁。我们在后期的驻地中也将围绕『水』积攒起玩乐与劳作经验，将具身体验结合收集到的口述史信息，作为创作实验最终呈现的材料。」'),
   ('h','04 / 驻地计划'),
   ('p','1、社区观察与文本收集（档案文本阅读、口述史收集、访谈影像）；<br>2、关系建立及文本书写（小组视角出发的文本书写、亲历社区日常生活、咩都有工作室主持的公共活动）；<br>3、实验性综合媒介创作。'),
-  ('gal','a05',[4,5],'长图动图与结尾','pair'),
+  ('gal','a05',[4,5],'驻地记录与现场','pair'),
  ],
  related=['p07.html','p09.html','line-2.html'],
  src=['https://mp.weixin.qq.com/s/0X1BpRt_qYVCcet5yExo8A']
@@ -403,7 +403,7 @@ dict(
  id='p18', line=(4,'主线四 · 是的，我在发酵'),
  title='「异方酿」酿造计划',
  lead='「异方酿是2026年启动的一个计划。把酿造实践，搬到一个个本不属于酿酒的地方：剧场后台、商场，以及此后更多场所。场所不是背景：当地的温度、空气、人情、风物，都或许会转译进入那一批酒。一地一批次，记录此时此地的发酵。」',
- meta=[('第一批次','剧场 · 千灯湖戏剧节 · Blonde Ale 12L'),('第二批次','商场 · 杭州天目里 B1OCK · Dark Mild 20L'),('形式','酿造 · 写作 · 现场')],
+ meta=[('时间', '2026.8 / 2026.10'), ('第一批次','剧场 · 千灯湖戏剧节 · Blonde Ale 12L'),('第二批次','商场 · 杭州天目里 B1OCK · Dark Mild 20L'),('形式','酿造 · 写作 · 现场')],
  hero=('a34',1,'第一批次：剧场，后台的发酵罐'),
  blocks=[
   ('h','第一批次：剧场 Batch #1: Theater'),
@@ -439,7 +439,7 @@ dict(
   ('quote','「气候变化和发酵，都是一种和人类习以为常的尺度不一样的东西。」'),
   ('p','「回顾这个项目，魏蓝说，微生物很小，气候变化很大，人们很难对它们产生一种体认，但是当我们真正开始去制作发酵食物，去照料一罐康普茶，照料泡菜的时候，就会对身边的变化变得非常的敏锐。lolo则认为，做发酵本身就是一个打开感官的过程，要经历漫长的过程，又要接受发酵与环境密切相关，因此会注意到平常不曾留意的东西。」'),
   ('gal','a36',[12,13,20],'「发酵之神」、在剧场发酵的啤酒与地胆社回顾','trio'),
-  ('p','<span class="note">本文整理自艺术家采访及对谈活动中的叙述｜采访：嘉宁｜对谈主持：阿童｜编辑&排版：Ming｜视觉设计：lolo。</span>'),
+  ('p','<span class="note">采访：嘉宁｜对谈主持：阿童｜编辑&排版：Ming｜视觉设计：lolo</span>'),
  ],
  related=['p14.html','p16.html','p18.html','line-4.html'],
  src=['https://mp.weixin.qq.com/s/UZLurwDN3O9q2KuP-gQ0xA']
@@ -536,7 +536,7 @@ dict(
 ),
 # ---------------- 独立收录 · 委托设计 ----------------
 dict(
- id='p24', line=(0,'独立收录 · 委托设计'),
+ id='p24', line=(7,'独立收录'),
  title='「春日星茶」茶包装设计',
  lead='「星，寓意这些来自星星的孩子们；春日，既点出采摘的季节，也期望他们未来的人生，如春天般温暖明媚。」',
  meta=[('时间','2026.3 受邀设计 / 2026.5.25 发布'),('地点','扬州'),('性质','公益茶包装设计委托')],
@@ -548,14 +548,19 @@ dict(
   ('gal','a25',[2,6,10,14,18,22,26],'春日星茶包装与制作过程','trio'),
   ('p','「感谢扬州市邗江区明月湖社会工作事务所，新盛街道残疾人之家、未成年人保护工作站、民政工作服务站、志愿者协会，山河林场组织了这场有意义的活动。也感谢@呆阳在读书 的邀请，使我们有幸加入这场春日聚会～」'),
  ],
- related=['line-1.html','line-6.html'],
+ related=['p22.html','p05.html'],
  src=['https://mp.weixin.qq.com/s/4cFR7xCG3LtgiHUI9BL2Ow']
 ),
 ]
 
 def build(g):
     PROJ = g['PROJECT_DATA'] if 'PROJECT_DATA' in g else PROJECTS
+    sec_by_id = g.get('SEC_BY_ID') or {}
     for P in PROJ:
+        sid = P['line'][0]
+        sec_info = sec_by_id.get(sid)
+        sec_title = sec_info['title'] if sec_info else P['line'][1]
+        line_href = 'line-%d.html' % sid
         parts = []
         parts.append(g['p'](P['lead']))
         parts.append('<div class="meta">' + ''.join('<span><b>%s</b> %s</span>' % (k, g['html'].escape(v)) for k, v in P['meta']) + '</div>')
@@ -569,17 +574,21 @@ def build(g):
             elif t == 'gal': parts.append(g['gallery'](b[1], b[2], b[3] if len(b) > 3 else '', b[4] if len(b) > 4 else 'pair'))
             elif t == 'video': parts.append(g['video'](b[1], b[2] if len(b) > 2 else ''))
             elif t == 'ph': parts.append(g['placeholder'](b[1], b[2] if len(b) > 2 else ''))
-        line_href = 'index.html' if P['line'][0] == 0 else 'line-%d.html' % P['line'][0]
-        rel_items = ['<li><a href="%s">%s</a></li>' % (line_href, g['html'].escape(P['line'][1]))]
+        rel_labels = []
         for r in P['related']:
-            label = g['TITLES'].get(r.replace('.html', ''), None)
-            if not label:
-                m = re.match(r'line-(\d+)\.html', r)
-                label = '主线 %s' % m.group(1) if m else r
-            rel_items.append('<li><a href="%s">%s</a></li>' % (r, g['html'].escape(label)))
-        parts.append('<div class="related"><h3>相关项目与主线</h3><ul>%s</ul></div>' % ''.join(rel_items))
-        crumb = ('<a href="index.html">首页</a> / <a href="%s">%s</a> / %s' %
-                 (line_href, g['html'].escape(P['line'][1]), g['html'].escape(P['title'])))
-        src = ' · '.join('<a href="%s" target="_blank">%s</a>' % (u, u) for u in P['src'])
+            if not re.match(r'^p\d+\.html$', r):
+                continue
+            pid = r[:-5]
+            label = g['TITLES'].get(pid)
+            if label:
+                rel_labels.append('<li><a href="%s">%s</a></li>' % (r, g['html'].escape(label)))
+        if not rel_labels:
+            sibs = [x for x in g.get('PROJECTS_ALL', []) if x['line'][0] == sid and x['id'] != P['id']][:3]
+            for x in sibs:
+                rel_labels.append('<li><a href="%s">%s</a></li>' % (x['id'] + '.html', g['html'].escape(x['title'])))
+        if rel_labels:
+            parts.append('<div class="related"><h3>相关项目</h3><ul>%s</ul></div>' % ''.join(rel_labels))
+        crumb = ('<a href="index.html">项目</a> / <a href="%s">%s</a> / %s' %
+                 (line_href, g['html'].escape(sec_title), g['html'].escape(P['title'])))
         g['write'](P['id'] + '.html',
-                   g['shell'](P['title'], '具体项目 · ' + P['id'].upper(), crumb, ''.join(parts), active='works', src=src))
+                   g['shell'](P['title'], '项目', crumb, ''.join(parts), active='home'))

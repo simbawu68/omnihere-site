@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>咩都有在左滩 · 咩都有小组作品集</title><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>咩都有在左滩 · 咩都有小组</title><style>
 :root{--paper:#f8f6f0;--card:#fffdf9;--ink:#211e1a;--muted:#6b655c;--line:#e6e0d5;
 --red:#c5452c;--red-soft:#faeae5;--teal:#1b767c;--teal-soft:#e5f2f1;--max:960px}
 *{box-sizing:border-box}
@@ -13,7 +13,7 @@ border-bottom:1px solid var(--line)}
 .nav{max-width:var(--max);margin:0 auto;padding:0 26px;height:62px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:baseline;gap:10px;font-weight:700;font-size:19px;letter-spacing:.04em}
 .brand small{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.08em}
-.nav-links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+.nav-links{display:flex;align-items:center;gap:24px;font-size:14px;color:var(--muted)}
 .nav-links a:hover,.nav-links a.on{color:var(--red)}
 main{max-width:var(--max);margin:0 auto;padding:38px 26px 90px}
 .crumb{font-size:13px;color:var(--muted);margin-bottom:26px}
@@ -78,7 +78,8 @@ border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}
 .member{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
 .member .top{display:flex;gap:16px;align-items:flex-start}
 .member .portrait{width:86px;height:86px;flex:none;border-radius:8px;overflow:hidden;background:#eee9df}
-.member .portrait img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.member .portrait figure{margin:0;width:100%;height:100%}
+.member .portrait img{width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:0}
 .member h3{margin:0 0 2px;font-size:19px}
 .member .role{font-size:12px;color:var(--red);font-weight:600;line-height:1.5}
 .member p{font-size:14px;margin:10px 0 0;line-height:1.8}
@@ -95,21 +96,62 @@ display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .lang-sw span{color:var(--ink);font-weight:600}
 .lang-sw a:hover{color:var(--red)}
 .note{font-size:13px;color:var(--muted)}
+
+.sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:8px 0 16px}
+.sec-chip{position:relative;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow:hidden;transition:.2s}
+.sec-chip:hover{border-color:#d8b5a8;box-shadow:0 6px 18px rgba(45,35,20,.07)}
+.sec-chip figure{margin:0;width:56px;height:56px;flex:none;border-radius:6px;overflow:hidden}
+.sec-chip figure img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.sec-chip .num{font-size:11px;color:var(--red);font-weight:700;letter-spacing:.06em}
+.sec-chip .t{font-size:14.5px;font-weight:650;line-height:1.35;margin-top:2px}
+.sec-chip .tip{position:absolute;inset:0;background:rgba(255,253,249,.97);padding:10px 12px;font-size:12px;line-height:1.55;color:#3d3831;opacity:0;visibility:hidden;transition:.18s;overflow:hidden;display:block}
+.sec-chip:hover .tip,.sec-chip:focus-visible .tip{opacity:1;visibility:visible}
+.contact-wrap{position:relative}
+.contact-btn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.contact-btn:hover,.contact-btn[aria-expanded="true"]{color:var(--red)}
+.contact-panel{display:none;position:absolute;right:0;top:36px;width:264px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(30,25,15,.13);padding:10px;z-index:60;color:var(--ink)}
+.contact-panel.open{display:block}
+.contact-panel a.c-item{display:flex;align-items:center;gap:10px;padding:8px 8px;border-radius:8px;font-size:14px}
+.contact-panel a.c-item:hover{background:#f3efe6}
+.c-ico{width:26px;height:26px;flex:none;display:flex;align-items:center;justify-content:center}
+.wx-box{margin-top:6px;padding:10px 8px 4px;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.wx-box img{width:104px;height:104px;border-radius:6px;object-fit:contain;background:#fff}
+.wx-t{font-size:14px;margin:4px 0 2px}
+.wx-box small{display:block;color:var(--muted);font-size:12px;line-height:1.4}
+
 .src{font-size:12.5px;color:var(--muted);margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
 .src a{color:var(--teal)}
 @media(max-width:720px){
  h1{font-size:29px}.nav-links{gap:14px}.line-list,.members,.gallery.pair,.gallery.trio{grid-template-columns:1fr}
  .proj-card{grid-template-columns:1fr}.proj-card figure{height:190px}
  .brand small{display:none}
+ .sec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nav-links{gap:12px;font-size:13px}
 }
-</style></head><body><header><div class="nav"><a class="brand" href="index.html">咩都有 <small>OMNI-HERE ART GROUP</small></a><nav class="nav-links"><a href="index.html" id="nav-home">首页</a><a href="line-1.html" id="nav-works" class="on">作品主线</a><a href="about.html" id="nav-about">成员与简历</a><span class="lang-sw"><span>中</span><span>/</span><a href="/en/p06">EN</a></span></nav></div></header><main><div class="crumb"><a href="index.html">首页</a> / <a href="line-2.html">主线二 · 左滩：水面之下</a> / 咩都有在左滩</div><div class="kicker">具体项目 · P06</div><p>2025 年 1 月，一篇长图漫画向左滩、也向读者介绍了这次迁移：我们为什么来，带着什么问题来，打算怎么玩。</p><div class="meta"><span><b>时间</b> 2025.1.17</span><span><b>形式</b> 长图文</span><span><b>背景</b> 二高表演发起「青年创作实验室」计划邀约</span></div><div class="hero"><figure><img src="assets/articles/a05/img_01.jpg" loading="lazy" alt="《咩都有在左滩！》长图开篇"><figcaption>《咩都有在左滩！》长图开篇</figcaption></figure></div><h2>01 / 从沙头迁移至左滩</h2><p>「咩都有小组受到二高表演发起的『青年创作实验室』计划邀约，将在今年九月份从均安沙头迁移至龙江左滩，于二高表演的支持下进行驻地创作。」</p><p>「届时，小组将围绕咩都有工作室（左滩分部）开启一系列的社区观察、公共活动及创作实践。咩都有小组是 2023 年 12 月于广州美术学院组建起的驻地工作小组，本小组的工作以佛山顺德区均安镇沙头社区为圆心，研究辐射周边地区。我们试图在一种地方视角下，探索顺德地区时代变迁中社区/共同体（community）的生成方式以及个体间关系建立的方式以及互动形式。咩都有小组致力于在驻地期间通过多种形式进行在地关系建立的尝试，并于当代艺术及交叉学科的探索中完成一种风格化的微观民族志实践。」</p><div class="gallery pair"><figure><img src="assets/articles/a05/img_02.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a05/img_03.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">长图原文（第 2、3 张）：驻地缘起、研究问题、驻地计划与成员图文简介</p><h2>02 / 两地的观察作为对照组</h2><p>「咩都有小组以艺术驻地的形式在高度变动的不可控日常中重返熟人社会，围绕居民『怎么玩』进行参与式观察，用一种轻松的姿态探索与理解周遭。在本次小组即将开始的左滩驻留中，咩都有小组将延续此前于均安沙头社区驻地研究的问题和方法，计划把两地的观察所得作为对照组进行并行研究。」</p><p>「小组在驻地期间进行档案阅读的过程中把集体记忆的书写与讲述作为问题，关注『讲故事的技巧』——即修辞和叙事在建构文本时发挥的作用。我们通过口述史收集与访谈，将历史事件放在微观社会框架内部、在琐碎信息的串联与梳理中进行理解。小组工作强调『参与』，在具身经验的累积下理解并以小组视角重新呈现居民口述中涉及的元素与事件。」</p><h2>03 / 「身体与触觉」与围绕「江」的观察</h2><p>「近期舞者煎锅作为新成员正式加入了咩都有小组！当我们一同回溯过往观察时，他从身体角度出发为我们的工作带来了极具启发性的新视角。本次驻留，我们将『身体与触觉』作为一个新的关键词纳入小组研究范畴，并期待以此为基开启一轮崭新的驻地工作方式探索与多媒介创作实践。」</p><p>「小组在左滩村的几次初步观察中发现村内事务、居民日常生计与娱乐总是围绕『江』展开的，这条江也理所应当地为村落气质的生成奠定了基调。小组将在与村民互动中以江为例，关注村落内部作为记忆触发、怀旧情感萦绕空间的玩乐与劳作地点变迁。我们在后期的驻地中也将围绕『水』积攒起玩乐与劳作经验，将具身体验结合收集到的口述史信息，作为创作实验最终呈现的材料。」</p><h2>04 / 驻地计划</h2><p>1、社区观察与文本收集（档案文本阅读、口述史收集、访谈影像）；<br>2、关系建立及文本书写（小组视角出发的文本书写、亲历社区日常生活、咩都有工作室主持的公共活动）；<br>3、实验性综合媒介创作。</p><div class="gallery pair"><figure><img src="assets/articles/a05/img_04.gif" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a05/img_05.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">长图动图与结尾</p><div class="related"><h3>相关项目与主线</h3><ul><li><a href="line-2.html">主线二 · 左滩：水面之下</a></li><li><a href="p07.html">Workshop Vol.01「摸一条鱼」</a></li><li><a href="p09.html">驻地展览「水面之下」</a></li><li><a href="line-2.html">主线 2</a></li></ul></div><div class="src">原文出处：<a href="https://mp.weixin.qq.com/s/0X1BpRt_qYVCcet5yExo8A" target="_blank">https://mp.weixin.qq.com/s/0X1BpRt_qYVCcet5yExo8A</a></div></main><footer><span>咩都有小组 · Omni-here Art Group · 作品集（中文审看稿）</span><span><a href="admin.html" style="color:inherit;text-decoration:underline">后台编辑</a> · 基于公众号推文整理 · 2023—2026</span></footer><script>
+</style></head><body><header><div class="nav"><a class="brand" href="index.html">咩都有 <small>OMNI-HERE ART GROUP</small></a><nav class="nav-links"><a href="index.html" id="nav-home" class="on">项目</a><a href="about.html" id="nav-about">成员与简历</a><span class="contact-wrap"><button type="button" class="contact-btn" id="contact-btn" aria-expanded="false">联系我们</button><div class="contact-panel" id="contact-panel"><a class="c-item" href="https://www.xiaohongshu.com/user/profile/6003b45a0000000001003d13" target="_blank" rel="noopener"><span class="c-ico"><svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#ff2442"/><text x="12" y="16.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="sans-serif">红</text></svg></span><span>小红书</span></a><a class="c-item" href="https://www.instagram.com/omnihere_artgroup/" target="_blank" rel="noopener"><span class="c-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d64578" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#d64578" stroke="none"/></svg></span><span>Instagram</span></a><div class="wx-box"><div><span class="c-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="#07c160"><path d="M9.5 4C5.4 4 2 6.7 2 10c0 1.9 1 3.5 2.6 4.6L4 16.8l2.5-1.2c.9.3 1.9.4 3 .4h.4c-.2-.5-.4-1.1-.4-1.7 0-3.3 3.1-6 7-6h.4C16.4 5.9 13.2 4 9.5 4zm-2.6 4.6c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1-.5 1.1-1.1 1.1zm5.2 0c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1-.5 1.1-1.1 1.1zM16.5 11c-3.6 0-6.5 2.3-6.5 5.1s2.9 5.1 6.5 5.1c.8 0 1.6-.1 2.3-.3l2.2 1-.5-1.8c1.2-.9 2-2.1 2-3.6 0-2.9-2.9-5.5-6-5.5zm-2.2 4c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9zm4.4 0c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z"/></svg></span><div class="wx-t">微信公众号</div><small>咩都有工作室</small></div><img src="assets/wechat-qr.jpg" alt="咩都有工作室微信公众号二维码"></div></div></span><span class="lang-sw"><span>中</span><span>/</span><a href="/en/p06">EN</a></span></nav></div></header><main><div class="crumb"><a href="index.html">项目</a> / <a href="line-2.html">左滩：水面之下</a> / 咩都有在左滩</div><div class="kicker">项目</div><p>2025 年 1 月，一篇长图漫画向左滩、也向读者介绍了这次迁移：我们为什么来，带着什么问题来，打算怎么玩。</p><div class="meta"><span><b>时间</b> 2025.1.17</span><span><b>形式</b> 长图文</span><span><b>背景</b> 二高表演发起「青年创作实验室」计划邀约</span></div><div class="hero"><figure><img src="assets/articles/a05/img_01.jpg" loading="lazy" alt="《咩都有在左滩！》长图开篇"><figcaption>《咩都有在左滩！》长图开篇</figcaption></figure></div><h2>01 / 从沙头迁移至左滩</h2><p>「咩都有小组受到二高表演发起的『青年创作实验室』计划邀约，将在今年九月份从均安沙头迁移至龙江左滩，于二高表演的支持下进行驻地创作。」</p><p>「届时，小组将围绕咩都有工作室（左滩分部）开启一系列的社区观察、公共活动及创作实践。咩都有小组是 2023 年 12 月于广州美术学院组建起的驻地工作小组，本小组的工作以佛山顺德区均安镇沙头社区为圆心，研究辐射周边地区。我们试图在一种地方视角下，探索顺德地区时代变迁中社区/共同体（community）的生成方式以及个体间关系建立的方式以及互动形式。咩都有小组致力于在驻地期间通过多种形式进行在地关系建立的尝试，并于当代艺术及交叉学科的探索中完成一种风格化的微观民族志实践。」</p><div class="gallery pair"><figure><img src="assets/articles/a05/img_02.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a05/img_03.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">驻地缘起、研究问题、驻地计划与成员图文简介</p><h2>02 / 两地的观察作为对照组</h2><p>「咩都有小组以艺术驻地的形式在高度变动的不可控日常中重返熟人社会，围绕居民『怎么玩』进行参与式观察，用一种轻松的姿态探索与理解周遭。在本次小组即将开始的左滩驻留中，咩都有小组将延续此前于均安沙头社区驻地研究的问题和方法，计划把两地的观察所得作为对照组进行并行研究。」</p><p>「小组在驻地期间进行档案阅读的过程中把集体记忆的书写与讲述作为问题，关注『讲故事的技巧』——即修辞和叙事在建构文本时发挥的作用。我们通过口述史收集与访谈，将历史事件放在微观社会框架内部、在琐碎信息的串联与梳理中进行理解。小组工作强调『参与』，在具身经验的累积下理解并以小组视角重新呈现居民口述中涉及的元素与事件。」</p><h2>03 / 「身体与触觉」与围绕「江」的观察</h2><p>「近期舞者煎锅作为新成员正式加入了咩都有小组！当我们一同回溯过往观察时，他从身体角度出发为我们的工作带来了极具启发性的新视角。本次驻留，我们将『身体与触觉』作为一个新的关键词纳入小组研究范畴，并期待以此为基开启一轮崭新的驻地工作方式探索与多媒介创作实践。」</p><p>「小组在左滩村的几次初步观察中发现村内事务、居民日常生计与娱乐总是围绕『江』展开的，这条江也理所应当地为村落气质的生成奠定了基调。小组将在与村民互动中以江为例，关注村落内部作为记忆触发、怀旧情感萦绕空间的玩乐与劳作地点变迁。我们在后期的驻地中也将围绕『水』积攒起玩乐与劳作经验，将具身体验结合收集到的口述史信息，作为创作实验最终呈现的材料。」</p><h2>04 / 驻地计划</h2><p>1、社区观察与文本收集（档案文本阅读、口述史收集、访谈影像）；<br>2、关系建立及文本书写（小组视角出发的文本书写、亲历社区日常生活、咩都有工作室主持的公共活动）；<br>3、实验性综合媒介创作。</p><div class="gallery pair"><figure><img src="assets/articles/a05/img_04.gif" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a05/img_05.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">驻地记录与现场</p><div class="related"><h3>相关项目</h3><ul><li><a href="p07.html">Workshop Vol.01「摸一条鱼」</a></li><li><a href="p09.html">驻地展览「水面之下」</a></li></ul></div></main><footer><span>咩都有小组 · Omni-here Art Group</span><span><a href="admin.html" style="color:inherit;text-decoration:underline">后台编辑</a></span></footer><script>
 document.addEventListener('click',function(e){
- var im=e.target.closest('main figure img'); if(!im) return;
+ var btn=e.target.closest('#contact-btn');
+ var panel=document.getElementById('contact-panel');
+ if(btn&&panel){
+  e.preventDefault();e.stopPropagation();
+  var open=panel.classList.toggle('open');
+  btn.setAttribute('aria-expanded',open?'true':'false');
+  return;
+ }
+ if(panel&&panel.classList.contains('open')&&!e.target.closest('.contact-wrap')){
+  panel.classList.remove('open');
+  if(btn)btn.setAttribute('aria-expanded','false');
+ }
+ var im=e.target.closest('main figure img');
+ if(!im||im.closest('a'))return;
  var box=document.createElement('div');
  box.style.cssText='position:fixed;inset:0;background:rgba(18,16,14,.9);z-index:99;display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out';
  var big=document.createElement('img'); big.src=im.src;
  big.style.cssText='max-width:96%;max-height:94%;object-fit:contain;border-radius:4px';
  box.appendChild(big); box.onclick=function(){document.body.removeChild(box)};
  document.body.appendChild(box);
+});
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'){var p=document.getElementById('contact-panel');if(p)p.classList.remove('open');}
 });
 </script></body></html>

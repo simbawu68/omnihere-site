@@ -64,7 +64,7 @@ LINES = [
  ),
  dict(
   id=4, title='是的，我在发酵', lead='2026 年，小组以舞蹈、影像和装置展开一段关于「发酵」的旅程：走进厨房向「民间发酵大师」拜师，把身体想象成一个容器，思考人与他人、人与环境之间相处及建立关系的方式。',
-  meta=[('时间','2026.1—12'),('地点','广州 · 佛山南海夏漖粮园 · 杭州天目里'),('关键词','发酵 · 身体作为容器 · 照料与非人时间 · 异方酿'),('项目','7 个')],
+  meta=[('时间','2026.1—至今'),('地点','广州 · 佛山南海夏漖粮园 · 杭州天目里'),('关键词','发酵 · 身体作为容器 · 照料与非人时间 · 异方酿'),('项目','7 个')],
   hero=('a28',2,'当代表演《是的，我在发酵》海报'),
   overview=[
    ('人如同一个容器',
@@ -121,26 +121,46 @@ LINES = [
   ],
   related=[('line-1.html','主线一 · 沙头：成为沙头村民的79天'),('line-2.html','主线二 · 左滩：水面之下')]
  ),
+ dict(
+  id=7, title='独立收录', lead='收录驻地与长期研究计划之外的独立委托与合作项目。',
+  meta=[('时间','2026.3—2026.5'),('地点','扬州'),('项目','1 个')],
+  hero=('a25',1,'「春日星茶」茶包装'),
+  overview=[
+   ('独立委托与合作',
+    '「星，寓意这些来自星星的孩子们；春日，既点出采摘的季节，也期望他们未来的人生，如春天般温暖明媚。」2026 年 3 月，小组受邀为扬州公益春季茶活动设计包装，茶叶由孤独症儿童家庭、残障儿童家庭、残障成年人群与爱心志愿者共同采摘分制，300 盒义卖售罄。',
+    '小组的委托实践关注日常物件与公共价值之间的连接，以视觉设计与工艺语言回应具体的社区议题。')
+  ],
+  projects=[
+   ('p24','「春日星茶」茶包装设计','为扬州公益春茶设计的包装：300 盒义卖售罄，善款化作残障儿童的儿童节礼物','2026.5.25',('a25',1)),
+  ],
+  related=[]
+ ),
 ]
 
 def build(g):
-    lines = g['LINES'] if 'LINES' in g else LINES
+    lines = g.get('SECTIONS') or g['LINES']
     for L in lines:
         parts = []
-        parts.append(g['p'](L['lead']))
-        parts.append('<div class="meta">' + ''.join('<span><b>%s</b> %s</span>' % (k, g['html'].escape(v)) for k, v in L['meta']) + '</div>')
-        parts.append('<div class="hero">' + g['img'](*L['hero']) + '</div>')
-        for idx, (hd, *ps) in enumerate(L['overview'], 1):
+        if L.get('lead'):
+            parts.append(g['p'](L['lead']))
+        meta = L.get('meta_out') or L['meta']
+        parts.append('<div class="meta">' + ''.join('<span><b>%s</b> %s</span>' % (k, g['html'].escape(str(v))) for k, v in meta) + '</div>')
+        if L.get('hero') and not L.get('is_extra'):
+            parts.append('<div class="hero">' + g['img'](*L['hero']) + '</div>')
+        elif L.get('thumb'):
+            parts.append('<div class="hero">' + g['_thumb_fig'](L['thumb']) + '</div>')
+        for idx, item in enumerate(L.get('overview', []), 1):
+            hd = item[0]
+            ps = item[1:] if not L.get('is_extra') else [x for x in item[1:] if x]
+            if not hd:
+                continue
             parts.append(g['h']('%02d / %s' % (idx, hd)))
             for t in ps:
-                parts.append(g['p'](t))
-        parts.append('<div class="related"><h3>这条主线下的项目</h3><div class="proj-list">' +
-                     ''.join(g['card'](title, desc, date, pid + '.html', thumb) for pid, title, desc, date, thumb in L['projects']) +
-                     '</div></div>')
-        rel = '<ul>' + ''.join('<li><a href="%s">%s</a></li>' % (u, t) for u, t in L['related']) + \
-              '<li><a href="index.html">返回首页 · 全部主线</a></li></ul>'
-        parts.append('<div class="related"><h3>相关主线</h3>%s</div>' % rel)
-        crumb = '<a href="index.html">首页</a> / 主线 %d · %s' % (L['id'], g['html'].escape(L['title']))
+                if t:
+                    parts.append(g['p'](t))
+        cards = g['project_cards_inner'](L.get('projects_sorted') or [], 'zh') if 'project_cards_inner' in g else ''
+        parts.append('<section class="sec-projects"><h2>收录项目</h2><!--SECTION_PROJECTS-->' + cards + '<!--/SECTION_PROJECTS--></section>')
+        crumb = '<a href="index.html">项目</a> / ' + g['html'].escape(L['title'])
         body = ''.join(parts)
         g['write']('line-%d.html' % L['id'],
-                   g['shell'](L['title'], '总述 · 主线 %d' % L['id'], crumb, body, active='works'))
+                   g['shell'](L['title'], '板块 %02d' % L['id'], crumb, body, active='home'))

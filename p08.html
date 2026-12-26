@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Workshop Vol.02「建设一个蚊子的风景区」 · 咩都有小组作品集</title><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Workshop Vol.02「建设一个蚊子的风景区」 · 咩都有小组</title><style>
 :root{--paper:#f8f6f0;--card:#fffdf9;--ink:#211e1a;--muted:#6b655c;--line:#e6e0d5;
 --red:#c5452c;--red-soft:#faeae5;--teal:#1b767c;--teal-soft:#e5f2f1;--max:960px}
 *{box-sizing:border-box}
@@ -13,7 +13,7 @@ border-bottom:1px solid var(--line)}
 .nav{max-width:var(--max);margin:0 auto;padding:0 26px;height:62px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:baseline;gap:10px;font-weight:700;font-size:19px;letter-spacing:.04em}
 .brand small{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.08em}
-.nav-links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+.nav-links{display:flex;align-items:center;gap:24px;font-size:14px;color:var(--muted)}
 .nav-links a:hover,.nav-links a.on{color:var(--red)}
 main{max-width:var(--max);margin:0 auto;padding:38px 26px 90px}
 .crumb{font-size:13px;color:var(--muted);margin-bottom:26px}
@@ -78,7 +78,8 @@ border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}
 .member{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
 .member .top{display:flex;gap:16px;align-items:flex-start}
 .member .portrait{width:86px;height:86px;flex:none;border-radius:8px;overflow:hidden;background:#eee9df}
-.member .portrait img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.member .portrait figure{margin:0;width:100%;height:100%}
+.member .portrait img{width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:0}
 .member h3{margin:0 0 2px;font-size:19px}
 .member .role{font-size:12px;color:var(--red);font-weight:600;line-height:1.5}
 .member p{font-size:14px;margin:10px 0 0;line-height:1.8}
@@ -95,21 +96,62 @@ display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .lang-sw span{color:var(--ink);font-weight:600}
 .lang-sw a:hover{color:var(--red)}
 .note{font-size:13px;color:var(--muted)}
+
+.sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:8px 0 16px}
+.sec-chip{position:relative;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow:hidden;transition:.2s}
+.sec-chip:hover{border-color:#d8b5a8;box-shadow:0 6px 18px rgba(45,35,20,.07)}
+.sec-chip figure{margin:0;width:56px;height:56px;flex:none;border-radius:6px;overflow:hidden}
+.sec-chip figure img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.sec-chip .num{font-size:11px;color:var(--red);font-weight:700;letter-spacing:.06em}
+.sec-chip .t{font-size:14.5px;font-weight:650;line-height:1.35;margin-top:2px}
+.sec-chip .tip{position:absolute;inset:0;background:rgba(255,253,249,.97);padding:10px 12px;font-size:12px;line-height:1.55;color:#3d3831;opacity:0;visibility:hidden;transition:.18s;overflow:hidden;display:block}
+.sec-chip:hover .tip,.sec-chip:focus-visible .tip{opacity:1;visibility:visible}
+.contact-wrap{position:relative}
+.contact-btn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.contact-btn:hover,.contact-btn[aria-expanded="true"]{color:var(--red)}
+.contact-panel{display:none;position:absolute;right:0;top:36px;width:264px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(30,25,15,.13);padding:10px;z-index:60;color:var(--ink)}
+.contact-panel.open{display:block}
+.contact-panel a.c-item{display:flex;align-items:center;gap:10px;padding:8px 8px;border-radius:8px;font-size:14px}
+.contact-panel a.c-item:hover{background:#f3efe6}
+.c-ico{width:26px;height:26px;flex:none;display:flex;align-items:center;justify-content:center}
+.wx-box{margin-top:6px;padding:10px 8px 4px;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.wx-box img{width:104px;height:104px;border-radius:6px;object-fit:contain;background:#fff}
+.wx-t{font-size:14px;margin:4px 0 2px}
+.wx-box small{display:block;color:var(--muted);font-size:12px;line-height:1.4}
+
 .src{font-size:12.5px;color:var(--muted);margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
 .src a{color:var(--teal)}
 @media(max-width:720px){
  h1{font-size:29px}.nav-links{gap:14px}.line-list,.members,.gallery.pair,.gallery.trio{grid-template-columns:1fr}
  .proj-card{grid-template-columns:1fr}.proj-card figure{height:190px}
  .brand small{display:none}
+ .sec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nav-links{gap:12px;font-size:13px}
 }
-</style></head><body><header><div class="nav"><a class="brand" href="index.html">咩都有 <small>OMNI-HERE ART GROUP</small></a><nav class="nav-links"><a href="index.html" id="nav-home">首页</a><a href="line-1.html" id="nav-works" class="on">作品主线</a><a href="about.html" id="nav-about">成员与简历</a><span class="lang-sw"><span>中</span><span>/</span><a href="/en/p08">EN</a></span></nav></div></header><main><div class="crumb"><a href="index.html">首页</a> / <a href="line-2.html">主线二 · 左滩：水面之下</a> / Workshop Vol.02「建设一个蚊子的风景区」</div><div class="kicker">具体项目 · P08</div><p>「2025年5月24日，咩都有小组在二高表演·南方舞馆发起了左滩驻地期间的第二次公开工作坊『蚊子的风景区⸺左滩蚊帐定制』。」</p><div class="meta"><span><b>时间</b> 2025.5.24 14:00—17:00</span><span><b>地点</b> 二高表演·南方舞馆（左滩村3500书屋）以及户外</span><span><b>概念及延伸</b> 左滩计划Creative LAB 2024</span></div><div class="hero"><figure><img src="assets/articles/a15/img_03.jpg" loading="lazy" alt="「蚊子的风景区——左滩蚊帐定制」工作坊海报"><figcaption>「蚊子的风景区——左滩蚊帐定制」工作坊海报</figcaption></figure></div><h2>01 / 从工地与蚊子的嗡嗡声出发</h2><p>「小组在左滩驻留的过程也是我们每天和蚊子做艰辛斗争的过程。五六月的顺德已经变得湿润炎热，蚊子也愈发猖狂……但这种操作的实际效果却总是微乎其微，蚊子总能在黑暗中飞快地躲开我们的动作。蚊子在想什么？它们是怎么去进行空间感知的？」</p><p>「我们对于左滩村的一大印象来源于工地——工地是在左滩生活绕不开的日常，这里的工地遍布村落各处，施工工程接连不断。我们在这里目睹着路面材料更替、住房外观变化、景观步道架起、江边停车场新建起来。」「工地的轰鸣声和我们耳边蚊子的嗡嗡声交织着，共同塑造着我们对左滩的声景印象。」</p><div class="gallery pair"><figure><img src="assets/articles/a15/img_02.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a15/img_06.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">西江边景观栈道施工现场、南方舞馆隔壁墙上张贴的小海报</p><h2>02 / 前期准备：蚊帐、缫丝厂与居民聊天</h2><p>「我们选择做蚊帐有个非常直接的引子：最近左滩新增了一个蚊帐定制私人小工厂，a4大小的白底黑体字海报传单张贴得四处可见，我们立马被深深吸引了。」小组去探访蚊帐定制工作室，向花姐打探制作技巧。「她一聊到做蚊帐便双目放光，向我们直言道做蚊帐是她最大的爱好。」</p><p>「读到蚊帐最初起源的传说：将头发劈成细丝，然后编织成为网眼蚊帐。头发作为身体的延伸、生命体之上的无生命部分被塑形成为保护人体的屏障，以此来隔绝其它生物的入侵。」顺着材料线索，小组还找到了清末顺德第一家机械缫丝厂遗址——就在路过很多次的篮球场，「缫丝厂原本的空间已经被推平，地面全面做了水泥硬化成为了公共健身和儿童游乐空间」。</p><div class="gallery pair"><figure><img src="assets/articles/a15/img_08.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a15/img_10.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">在花姐的小店、缫丝厂遗址：吊在健身器材上玩耍的儿童</p><p>小组也和左滩居民聊起江边生活的变化。船长阿晖说：「左滩这边的发展就是工业少，厂很少，必然要发展农业和旅游业」「左滩这里之前是龙江的西伯利亚，是没有人开荒的地方」；陶瓷艺术家阿嘚说：「一些原本空旷的地方变成了停车场或是安上了大型的艺术装置，（生活节奏）变得很快」「打破了一种宁静吧……现在变得正规了许多，多了很多规矩」；国画工作室胡老师说：「没有特别大的风景，但有一些小的风景」「这里也有一些历史故事，如果在来的时候能有人讲一下的话，那就可能会更加好。」</p><div class="gallery trio"><figure><img src="assets/articles/a15/img_12.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a15/img_13.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a15/img_14.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">船长阿晖、陶瓷艺术家阿嘚、国画工作室胡老师</p><h2>03 / 工作坊过程</h2><p><strong>a. 谈谈风景（区）</strong>｜观看居民讨论家乡发展旅游业之后变化的影像，「聊聊日常生活空间向被强调的观看空间转化的过程」。<br><strong>b. 游荡与选址</strong>｜「一同行走在正在建设中的风景区内外，留意着什么处于变化之中，什么又将要发生改变」，讨论「什么是不同于暴力统一规划的建设？」。<br><strong>c. 蚊子般观看</strong>｜「从蚊子的视角出发，在考虑环境问题时关注它们的生态必要项，以及更多的生存非必需项」，做「人蚊视角」切换的肢体游戏与声音练习。<br><strong>d. 做一顶蚊帐</strong>｜「大家完成了身份转换，拿到咩都有颁发的蚊子护照，开始为蚊子个体定制『蚊子的风景区』」，以蚊帐纱、铁丝及其他综合材料为媒，模拟风景区设定与建造的过程。</p><div class="gallery trio"><figure><img src="assets/articles/a15/img_16.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a15/img_18.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a15/img_22.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a15/img_24.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a15/img_32.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">围坐讨论、户外游荡、人蚊视角肢体游戏、蚊子护照与做蚊帐现场</p><figure class="video"><video controls preload="metadata" playsinline src="assets/videos/a15_v01.mp4"></video><figcaption>彩蛋：点开感受一群蚊子在耳边飞</figcaption></figure><h2>04 / 回到蚊帐本身</h2><p>「从头发，到蚕丝，最后是尼龙。我们从神话开始，在蚊帐材料本身的时代变迁中窥见身体与材料、生活与生产间暧昧的界限。」</p><p>「当大家成为蚊子，一切的问题似乎就可以暂时变得不再那样沉重与复杂。」「在这次工作坊中，我们延续了此前在『摸一条鱼』工作坊中确认下来的问题意识以及协作方法——暂且搁置一种决断的价值判断，而是先尝试把叙事中的虚构作为一种对地方具体问题进行模拟的手法……这一次，我们引入『非人的视角』去尝试更为彻底地去除叙事人称带来的立场问题。」</p><p><span class="note">本次工作坊概念及延伸来自「左滩计划Creative LAB 2024」；感谢「二高表演·南方舞馆·和地在创」对小组驻地提供的支持。</span></p><div class="related"><h3>相关项目与主线</h3><ul><li><a href="line-2.html">主线二 · 左滩：水面之下</a></li><li><a href="p07.html">Workshop Vol.01「摸一条鱼」</a></li><li><a href="p09.html">驻地展览「水面之下」</a></li><li><a href="line-2.html">主线 2</a></li></ul></div><div class="src">原文出处：<a href="https://mp.weixin.qq.com/s/Qw1WgaX7yLxQZ_WqveSCIQ" target="_blank">https://mp.weixin.qq.com/s/Qw1WgaX7yLxQZ_WqveSCIQ</a> · <a href="https://mp.weixin.qq.com/s/CE8p5xtcmQtn8oGSgCIbPg" target="_blank">https://mp.weixin.qq.com/s/CE8p5xtcmQtn8oGSgCIbPg</a></div></main><footer><span>咩都有小组 · Omni-here Art Group · 作品集（中文审看稿）</span><span><a href="admin.html" style="color:inherit;text-decoration:underline">后台编辑</a> · 基于公众号推文整理 · 2023—2026</span></footer><script>
+</style></head><body><header><div class="nav"><a class="brand" href="index.html">咩都有 <small>OMNI-HERE ART GROUP</small></a><nav class="nav-links"><a href="index.html" id="nav-home" class="on">项目</a><a href="about.html" id="nav-about">成员与简历</a><span class="contact-wrap"><button type="button" class="contact-btn" id="contact-btn" aria-expanded="false">联系我们</button><div class="contact-panel" id="contact-panel"><a class="c-item" href="https://www.xiaohongshu.com/user/profile/6003b45a0000000001003d13" target="_blank" rel="noopener"><span class="c-ico"><svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#ff2442"/><text x="12" y="16.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="sans-serif">红</text></svg></span><span>小红书</span></a><a class="c-item" href="https://www.instagram.com/omnihere_artgroup/" target="_blank" rel="noopener"><span class="c-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d64578" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#d64578" stroke="none"/></svg></span><span>Instagram</span></a><div class="wx-box"><div><span class="c-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="#07c160"><path d="M9.5 4C5.4 4 2 6.7 2 10c0 1.9 1 3.5 2.6 4.6L4 16.8l2.5-1.2c.9.3 1.9.4 3 .4h.4c-.2-.5-.4-1.1-.4-1.7 0-3.3 3.1-6 7-6h.4C16.4 5.9 13.2 4 9.5 4zm-2.6 4.6c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1-.5 1.1-1.1 1.1zm5.2 0c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1-.5 1.1-1.1 1.1zM16.5 11c-3.6 0-6.5 2.3-6.5 5.1s2.9 5.1 6.5 5.1c.8 0 1.6-.1 2.3-.3l2.2 1-.5-1.8c1.2-.9 2-2.1 2-3.6 0-2.9-2.9-5.5-6-5.5zm-2.2 4c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9zm4.4 0c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z"/></svg></span><div class="wx-t">微信公众号</div><small>咩都有工作室</small></div><img src="assets/wechat-qr.jpg" alt="咩都有工作室微信公众号二维码"></div></div></span><span class="lang-sw"><span>中</span><span>/</span><a href="/en/p08">EN</a></span></nav></div></header><main><div class="crumb"><a href="index.html">项目</a> / <a href="line-2.html">左滩：水面之下</a> / Workshop Vol.02「建设一个蚊子的风景区」</div><div class="kicker">项目</div><p>「2025年5月24日，咩都有小组在二高表演·南方舞馆发起了左滩驻地期间的第二次公开工作坊『蚊子的风景区⸺左滩蚊帐定制』。」</p><div class="meta"><span><b>时间</b> 2025.5.24 14:00—17:00</span><span><b>地点</b> 二高表演·南方舞馆（左滩村3500书屋）以及户外</span><span><b>概念及延伸</b> 左滩计划Creative LAB 2024</span></div><div class="hero"><figure><img src="assets/articles/a15/img_03.jpg" loading="lazy" alt="「蚊子的风景区——左滩蚊帐定制」工作坊海报"><figcaption>「蚊子的风景区——左滩蚊帐定制」工作坊海报</figcaption></figure></div><h2>01 / 从工地与蚊子的嗡嗡声出发</h2><p>「小组在左滩驻留的过程也是我们每天和蚊子做艰辛斗争的过程。五六月的顺德已经变得湿润炎热，蚊子也愈发猖狂……但这种操作的实际效果却总是微乎其微，蚊子总能在黑暗中飞快地躲开我们的动作。蚊子在想什么？它们是怎么去进行空间感知的？」</p><p>「我们对于左滩村的一大印象来源于工地——工地是在左滩生活绕不开的日常，这里的工地遍布村落各处，施工工程接连不断。我们在这里目睹着路面材料更替、住房外观变化、景观步道架起、江边停车场新建起来。」「工地的轰鸣声和我们耳边蚊子的嗡嗡声交织着，共同塑造着我们对左滩的声景印象。」</p><div class="gallery pair"><figure><img src="assets/articles/a15/img_02.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a15/img_06.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">西江边景观栈道施工现场、南方舞馆隔壁墙上张贴的小海报</p><h2>02 / 前期准备：蚊帐、缫丝厂与居民聊天</h2><p>「我们选择做蚊帐有个非常直接的引子：最近左滩新增了一个蚊帐定制私人小工厂，a4大小的白底黑体字海报传单张贴得四处可见，我们立马被深深吸引了。」小组去探访蚊帐定制工作室，向花姐打探制作技巧。「她一聊到做蚊帐便双目放光，向我们直言道做蚊帐是她最大的爱好。」</p><p>「读到蚊帐最初起源的传说：将头发劈成细丝，然后编织成为网眼蚊帐。头发作为身体的延伸、生命体之上的无生命部分被塑形成为保护人体的屏障，以此来隔绝其它生物的入侵。」顺着材料线索，小组还找到了清末顺德第一家机械缫丝厂遗址——就在路过很多次的篮球场，「缫丝厂原本的空间已经被推平，地面全面做了水泥硬化成为了公共健身和儿童游乐空间」。</p><div class="gallery pair"><figure><img src="assets/articles/a15/img_08.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a15/img_10.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">在花姐的小店、缫丝厂遗址：吊在健身器材上玩耍的儿童</p><p>小组也和左滩居民聊起江边生活的变化。船长阿晖说：「左滩这边的发展就是工业少，厂很少，必然要发展农业和旅游业」「左滩这里之前是龙江的西伯利亚，是没有人开荒的地方」；陶瓷艺术家阿嘚说：「一些原本空旷的地方变成了停车场或是安上了大型的艺术装置，（生活节奏）变得很快」「打破了一种宁静吧……现在变得正规了许多，多了很多规矩」；国画工作室胡老师说：「没有特别大的风景，但有一些小的风景」「这里也有一些历史故事，如果在来的时候能有人讲一下的话，那就可能会更加好。」</p><div class="gallery trio"><figure><img src="assets/articles/a15/img_12.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a15/img_13.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a15/img_14.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">船长阿晖、陶瓷艺术家阿嘚、国画工作室胡老师</p><h2>03 / 工作坊过程</h2><p><strong>a. 谈谈风景（区）</strong>｜观看居民讨论家乡发展旅游业之后变化的影像，「聊聊日常生活空间向被强调的观看空间转化的过程」。<br><strong>b. 游荡与选址</strong>｜「一同行走在正在建设中的风景区内外，留意着什么处于变化之中，什么又将要发生改变」，讨论「什么是不同于暴力统一规划的建设？」。<br><strong>c. 蚊子般观看</strong>｜「从蚊子的视角出发，在考虑环境问题时关注它们的生态必要项，以及更多的生存非必需项」，做「人蚊视角」切换的肢体游戏与声音练习。<br><strong>d. 做一顶蚊帐</strong>｜「大家完成了身份转换，拿到咩都有颁发的蚊子护照，开始为蚊子个体定制『蚊子的风景区』」，以蚊帐纱、铁丝及其他综合材料为媒，模拟风景区设定与建造的过程。</p><div class="gallery trio"><figure><img src="assets/articles/a15/img_16.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a15/img_18.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a15/img_22.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a15/img_24.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a15/img_32.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">围坐讨论、户外游荡、人蚊视角肢体游戏、蚊子护照与做蚊帐现场</p><figure class="video"><video controls preload="metadata" playsinline src="assets/videos/a15_v01.mp4"></video><figcaption>彩蛋：点开感受一群蚊子在耳边飞</figcaption></figure><h2>04 / 回到蚊帐本身</h2><p>「从头发，到蚕丝，最后是尼龙。我们从神话开始，在蚊帐材料本身的时代变迁中窥见身体与材料、生活与生产间暧昧的界限。」</p><p>「当大家成为蚊子，一切的问题似乎就可以暂时变得不再那样沉重与复杂。」「在这次工作坊中，我们延续了此前在『摸一条鱼』工作坊中确认下来的问题意识以及协作方法——暂且搁置一种决断的价值判断，而是先尝试把叙事中的虚构作为一种对地方具体问题进行模拟的手法……这一次，我们引入『非人的视角』去尝试更为彻底地去除叙事人称带来的立场问题。」</p><p><span class="note">本次工作坊概念及延伸来自「左滩计划Creative LAB 2024」；感谢「二高表演·南方舞馆·和地在创」对小组驻地提供的支持。</span></p><div class="related"><h3>相关项目</h3><ul><li><a href="p07.html">Workshop Vol.01「摸一条鱼」</a></li><li><a href="p09.html">驻地展览「水面之下」</a></li></ul></div></main><footer><span>咩都有小组 · Omni-here Art Group</span><span><a href="admin.html" style="color:inherit;text-decoration:underline">后台编辑</a></span></footer><script>
 document.addEventListener('click',function(e){
- var im=e.target.closest('main figure img'); if(!im) return;
+ var btn=e.target.closest('#contact-btn');
+ var panel=document.getElementById('contact-panel');
+ if(btn&&panel){
+  e.preventDefault();e.stopPropagation();
+  var open=panel.classList.toggle('open');
+  btn.setAttribute('aria-expanded',open?'true':'false');
+  return;
+ }
+ if(panel&&panel.classList.contains('open')&&!e.target.closest('.contact-wrap')){
+  panel.classList.remove('open');
+  if(btn)btn.setAttribute('aria-expanded','false');
+ }
+ var im=e.target.closest('main figure img');
+ if(!im||im.closest('a'))return;
  var box=document.createElement('div');
  box.style.cssText='position:fixed;inset:0;background:rgba(18,16,14,.9);z-index:99;display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out';
  var big=document.createElement('img'); big.src=im.src;
  big.style.cssText='max-width:96%;max-height:94%;object-fit:contain;border-radius:4px';
  box.appendChild(big); box.onclick=function(){document.body.removeChild(box)};
  document.body.appendChild(box);
+});
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'){var p=document.getElementById('contact-panel');if(p)p.classList.remove('open');}
 });
 </script></body></html>

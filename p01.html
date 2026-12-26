@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>免费玩的工作室 · 开张 · 咩都有小组作品集</title><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>免费玩的工作室 · 开张 · 咩都有小组</title><style>
 :root{--paper:#f8f6f0;--card:#fffdf9;--ink:#211e1a;--muted:#6b655c;--line:#e6e0d5;
 --red:#c5452c;--red-soft:#faeae5;--teal:#1b767c;--teal-soft:#e5f2f1;--max:960px}
 *{box-sizing:border-box}
@@ -13,7 +13,7 @@ border-bottom:1px solid var(--line)}
 .nav{max-width:var(--max);margin:0 auto;padding:0 26px;height:62px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:baseline;gap:10px;font-weight:700;font-size:19px;letter-spacing:.04em}
 .brand small{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.08em}
-.nav-links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+.nav-links{display:flex;align-items:center;gap:24px;font-size:14px;color:var(--muted)}
 .nav-links a:hover,.nav-links a.on{color:var(--red)}
 main{max-width:var(--max);margin:0 auto;padding:38px 26px 90px}
 .crumb{font-size:13px;color:var(--muted);margin-bottom:26px}
@@ -78,7 +78,8 @@ border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}
 .member{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
 .member .top{display:flex;gap:16px;align-items:flex-start}
 .member .portrait{width:86px;height:86px;flex:none;border-radius:8px;overflow:hidden;background:#eee9df}
-.member .portrait img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.member .portrait figure{margin:0;width:100%;height:100%}
+.member .portrait img{width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:0}
 .member h3{margin:0 0 2px;font-size:19px}
 .member .role{font-size:12px;color:var(--red);font-weight:600;line-height:1.5}
 .member p{font-size:14px;margin:10px 0 0;line-height:1.8}
@@ -95,21 +96,62 @@ display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .lang-sw span{color:var(--ink);font-weight:600}
 .lang-sw a:hover{color:var(--red)}
 .note{font-size:13px;color:var(--muted)}
+
+.sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:8px 0 16px}
+.sec-chip{position:relative;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow:hidden;transition:.2s}
+.sec-chip:hover{border-color:#d8b5a8;box-shadow:0 6px 18px rgba(45,35,20,.07)}
+.sec-chip figure{margin:0;width:56px;height:56px;flex:none;border-radius:6px;overflow:hidden}
+.sec-chip figure img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.sec-chip .num{font-size:11px;color:var(--red);font-weight:700;letter-spacing:.06em}
+.sec-chip .t{font-size:14.5px;font-weight:650;line-height:1.35;margin-top:2px}
+.sec-chip .tip{position:absolute;inset:0;background:rgba(255,253,249,.97);padding:10px 12px;font-size:12px;line-height:1.55;color:#3d3831;opacity:0;visibility:hidden;transition:.18s;overflow:hidden;display:block}
+.sec-chip:hover .tip,.sec-chip:focus-visible .tip{opacity:1;visibility:visible}
+.contact-wrap{position:relative}
+.contact-btn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.contact-btn:hover,.contact-btn[aria-expanded="true"]{color:var(--red)}
+.contact-panel{display:none;position:absolute;right:0;top:36px;width:264px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(30,25,15,.13);padding:10px;z-index:60;color:var(--ink)}
+.contact-panel.open{display:block}
+.contact-panel a.c-item{display:flex;align-items:center;gap:10px;padding:8px 8px;border-radius:8px;font-size:14px}
+.contact-panel a.c-item:hover{background:#f3efe6}
+.c-ico{width:26px;height:26px;flex:none;display:flex;align-items:center;justify-content:center}
+.wx-box{margin-top:6px;padding:10px 8px 4px;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.wx-box img{width:104px;height:104px;border-radius:6px;object-fit:contain;background:#fff}
+.wx-t{font-size:14px;margin:4px 0 2px}
+.wx-box small{display:block;color:var(--muted);font-size:12px;line-height:1.4}
+
 .src{font-size:12.5px;color:var(--muted);margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
 .src a{color:var(--teal)}
 @media(max-width:720px){
  h1{font-size:29px}.nav-links{gap:14px}.line-list,.members,.gallery.pair,.gallery.trio{grid-template-columns:1fr}
  .proj-card{grid-template-columns:1fr}.proj-card figure{height:190px}
  .brand small{display:none}
+ .sec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nav-links{gap:12px;font-size:13px}
 }
-</style></head><body><header><div class="nav"><a class="brand" href="index.html">咩都有 <small>OMNI-HERE ART GROUP</small></a><nav class="nav-links"><a href="index.html" id="nav-home">首页</a><a href="line-1.html" id="nav-works" class="on">作品主线</a><a href="about.html" id="nav-about">成员与简历</a><span class="lang-sw"><span>中</span><span>/</span><a href="/en/p01">EN</a></span></nav></div></header><main><div class="crumb"><a href="index.html">首页</a> / <a href="line-1.html">主线一 · 沙头：成为沙头村民的79天</a> / 免费玩的工作室 · 开张</div><div class="kicker">具体项目 · P01</div><p>「听说了吗？佛山顺德的均安沙头社区有一家免费玩的工作室，就是『咩都有工作室』！」2024 年 4 月 2 日，我们正式开业。</p><div class="meta"><span><b>时间</b> 2024.4.1 / 4.9</span><span><b>地点</b> 佛山顺德区均安镇沙头社区卫生服务站对面（黄氏大宗祠前面）</span><span><b>开放时间</b> 14:00—20:00</span></div><div class="hero"><figure><img src="assets/articles/a01/img_02.jpg" loading="lazy" alt="沙头社区里的咩都有工作室"><figcaption>沙头社区里的咩都有工作室</figcaption></figure></div><h2>01 / 一间与居民共创的工作室</h2><p>「咩都有工作室是一群来自广州美术学院的大四学生组建的临时工作室，目前驻扎在佛山市顺德区均安镇沙头社区的卫生服务站对面。咩都有工作室是一个与居民共创的艺术文化工作室，工作室致力于挖掘沙头社区的曲艺文化和社区生活的联系。」</p><p>工作室为所有来宾提供免费茶水，「散步路过的伙伴们可以进来工作室喝一杯茶，聊一聊天，分享一下大家在沙头社区的故事」。特殊成员<strong>海胆</strong>是工作室伙伴们在祠前广场捡到的流浪小狸花猫，也是「咩都有工作室的唯一一位本地成员」，「爱好是到处乱串，和友好的人类玩耍」。</p><div class="gallery pair"><figure><img src="assets/articles/a01/img_04.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a01/img_07.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a01/img_09.png" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a01/img_11.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">版画印制体验、《白蛇传·情》纪念版画、海胆与工作室茶水</p><h2>02 / 4 月 2 日，开业仪式</h2><p>「2024年4月2日星期二，咩都有工作室激情澎湃地迎来了成立以来的重要时刻——我们正式开业啦！」工作室成员兼主持人刘婷欣向大家简要介绍了工作室的构成以及目前开设的活动栏目，表达「进一步挖掘弘扬曲艺文化、为社区带来更多的乐趣与活力」的期许。</p><blockquote>「曲艺文化是沙头社区的重要品牌之一，通过美育共创的形式将广州美术学院与均安沙头社区联系在一起，可探索出一条将曲艺文化用更轻松的方式传播给下一代的全新路径。」<cite>——均安镇沙头社区妇联主任黄艳雯，开业仪式致辞</cite></blockquote><p>全场嘉宾共同参与了「简单但不失隆重」的剪彩仪式，仪式道具全手工制作。「『砰』地一声，彩带喷涌而出……这一刻，咩都有工作室与社区的关系在无言中更为密切地结合在了一起。」开业仪式上还准备了结合版画元素、纯手工制作的趣味签到板，以及版画帆布包印制抽奖。</p><div class="gallery pair"><figure><img src="assets/articles/a02/img_10.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a02/img_14.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a02/img_16.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a02/img_22.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">丝网花簇拥的演讲台、剪彩的瞬间、版画帆布包与合影</p><h2>03 / 免费玩的日常</h2><p>工作室根据沙头社区的元素制作了一系列视觉符号，供大家自由选择进行版画印制体验，也可以体验版画刻制；并不定期放映露天电影，暂定每周二和周五晚上 19:00 左右，「观影过程中提供免费茶水，位置有限，可自带板凳，观影结束后可获取由咩都有工作室自制的电影专属纪念版画」。近期放映《白蛇传·情》。</p><p>「咩都有工作室希望通过为期三个月的驻地实验，将目光聚焦于沙头社区的曲艺文化和社区生活。在进行深度社区生活体验的过程中与社区和居民产生更多有趣的互动，一起通过艺术创作讲述沙头社区的故事！」</p><p><span class="note">沙头时期成员：刘婷欣、魏蓝、何毅婷、毛泽恩，以及本地成员海胆。支持单位：广州美术学院、广州美术学院美术教育学院、均安镇沙头社区居民委员会、新造艺术研学。</span></p><div class="related"><h3>相关项目与主线</h3><ul><li><a href="line-1.html">主线一 · 沙头：成为沙头村民的79天</a></li><li><a href="p02.html">亲子曲艺纸版画共创工作坊</a></li><li><a href="p03.html">《成为沙头村民的79天》展览</a></li><li><a href="line-1.html">主线 1</a></li></ul></div><div class="src">原文出处：<a href="https://mp.weixin.qq.com/s/SVigXOmRUcuzfgBTzmyQJA" target="_blank">https://mp.weixin.qq.com/s/SVigXOmRUcuzfgBTzmyQJA</a> · <a href="https://mp.weixin.qq.com/s/K2GWnJdTqFGYHE5XBLjnKw" target="_blank">https://mp.weixin.qq.com/s/K2GWnJdTqFGYHE5XBLjnKw</a></div></main><footer><span>咩都有小组 · Omni-here Art Group · 作品集（中文审看稿）</span><span><a href="admin.html" style="color:inherit;text-decoration:underline">后台编辑</a> · 基于公众号推文整理 · 2023—2026</span></footer><script>
+</style></head><body><header><div class="nav"><a class="brand" href="index.html">咩都有 <small>OMNI-HERE ART GROUP</small></a><nav class="nav-links"><a href="index.html" id="nav-home" class="on">项目</a><a href="about.html" id="nav-about">成员与简历</a><span class="contact-wrap"><button type="button" class="contact-btn" id="contact-btn" aria-expanded="false">联系我们</button><div class="contact-panel" id="contact-panel"><a class="c-item" href="https://www.xiaohongshu.com/user/profile/6003b45a0000000001003d13" target="_blank" rel="noopener"><span class="c-ico"><svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#ff2442"/><text x="12" y="16.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="sans-serif">红</text></svg></span><span>小红书</span></a><a class="c-item" href="https://www.instagram.com/omnihere_artgroup/" target="_blank" rel="noopener"><span class="c-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d64578" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#d64578" stroke="none"/></svg></span><span>Instagram</span></a><div class="wx-box"><div><span class="c-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="#07c160"><path d="M9.5 4C5.4 4 2 6.7 2 10c0 1.9 1 3.5 2.6 4.6L4 16.8l2.5-1.2c.9.3 1.9.4 3 .4h.4c-.2-.5-.4-1.1-.4-1.7 0-3.3 3.1-6 7-6h.4C16.4 5.9 13.2 4 9.5 4zm-2.6 4.6c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1-.5 1.1-1.1 1.1zm5.2 0c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1-.5 1.1-1.1 1.1zM16.5 11c-3.6 0-6.5 2.3-6.5 5.1s2.9 5.1 6.5 5.1c.8 0 1.6-.1 2.3-.3l2.2 1-.5-1.8c1.2-.9 2-2.1 2-3.6 0-2.9-2.9-5.5-6-5.5zm-2.2 4c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9zm4.4 0c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z"/></svg></span><div class="wx-t">微信公众号</div><small>咩都有工作室</small></div><img src="assets/wechat-qr.jpg" alt="咩都有工作室微信公众号二维码"></div></div></span><span class="lang-sw"><span>中</span><span>/</span><a href="/en/p01">EN</a></span></nav></div></header><main><div class="crumb"><a href="index.html">项目</a> / <a href="line-1.html">成为沙头村民的79天</a> / 免费玩的工作室 · 开张</div><div class="kicker">项目</div><p>「听说了吗？佛山顺德的均安沙头社区有一家免费玩的工作室，就是『咩都有工作室』！」2024 年 4 月 2 日，我们正式开业。</p><div class="meta"><span><b>时间</b> 2024.4.1 / 4.9</span><span><b>地点</b> 佛山顺德区均安镇沙头社区卫生服务站对面（黄氏大宗祠前面）</span><span><b>开放时间</b> 14:00—20:00</span></div><div class="hero"><figure><img src="assets/articles/a01/img_02.jpg" loading="lazy" alt="沙头社区里的咩都有工作室"><figcaption>沙头社区里的咩都有工作室</figcaption></figure></div><h2>01 / 一间与居民共创的工作室</h2><p>「咩都有工作室是一群来自广州美术学院的大四学生组建的临时工作室，目前驻扎在佛山市顺德区均安镇沙头社区的卫生服务站对面。咩都有工作室是一个与居民共创的艺术文化工作室，工作室致力于挖掘沙头社区的曲艺文化和社区生活的联系。」</p><p>工作室为所有来宾提供免费茶水，「散步路过的伙伴们可以进来工作室喝一杯茶，聊一聊天，分享一下大家在沙头社区的故事」。特殊成员<strong>海胆</strong>是工作室伙伴们在祠前广场捡到的流浪小狸花猫，也是「咩都有工作室的唯一一位本地成员」，「爱好是到处乱串，和友好的人类玩耍」。</p><div class="gallery pair"><figure><img src="assets/articles/a01/img_04.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a01/img_07.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a01/img_09.png" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a01/img_11.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">版画印制体验、《白蛇传·情》纪念版画、海胆与工作室茶水</p><h2>02 / 4 月 2 日，开业仪式</h2><p>「2024年4月2日星期二，咩都有工作室激情澎湃地迎来了成立以来的重要时刻——我们正式开业啦！」工作室成员兼主持人刘婷欣向大家简要介绍了工作室的构成以及目前开设的活动栏目，表达「进一步挖掘弘扬曲艺文化、为社区带来更多的乐趣与活力」的期许。</p><blockquote>「曲艺文化是沙头社区的重要品牌之一，通过美育共创的形式将广州美术学院与均安沙头社区联系在一起，可探索出一条将曲艺文化用更轻松的方式传播给下一代的全新路径。」<cite>——均安镇沙头社区妇联主任黄艳雯，开业仪式致辞</cite></blockquote><p>全场嘉宾共同参与了「简单但不失隆重」的剪彩仪式，仪式道具全手工制作。「『砰』地一声，彩带喷涌而出……这一刻，咩都有工作室与社区的关系在无言中更为密切地结合在了一起。」开业仪式上还准备了结合版画元素、纯手工制作的趣味签到板，以及版画帆布包印制抽奖。</p><div class="gallery pair"><figure><img src="assets/articles/a02/img_10.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a02/img_14.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a02/img_16.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a02/img_22.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">丝网花簇拥的演讲台、剪彩的瞬间、版画帆布包与合影</p><h2>03 / 免费玩的日常</h2><p>工作室根据沙头社区的元素制作了一系列视觉符号，供大家自由选择进行版画印制体验，也可以体验版画刻制；并不定期放映露天电影，暂定每周二和周五晚上 19:00 左右，「观影过程中提供免费茶水，位置有限，可自带板凳，观影结束后可获取由咩都有工作室自制的电影专属纪念版画」。近期放映《白蛇传·情》。</p><p>「咩都有工作室希望通过为期三个月的驻地实验，将目光聚焦于沙头社区的曲艺文化和社区生活。在进行深度社区生活体验的过程中与社区和居民产生更多有趣的互动，一起通过艺术创作讲述沙头社区的故事！」</p><p><span class="note">沙头时期成员：刘婷欣、魏蓝、何毅婷、毛泽恩，以及本地成员海胆。支持单位：广州美术学院、广州美术学院美术教育学院、均安镇沙头社区居民委员会、新造艺术研学。</span></p><div class="related"><h3>相关项目</h3><ul><li><a href="p02.html">亲子曲艺纸版画共创工作坊</a></li><li><a href="p03.html">《成为沙头村民的79天》展览</a></li></ul></div></main><footer><span>咩都有小组 · Omni-here Art Group</span><span><a href="admin.html" style="color:inherit;text-decoration:underline">后台编辑</a></span></footer><script>
 document.addEventListener('click',function(e){
- var im=e.target.closest('main figure img'); if(!im) return;
+ var btn=e.target.closest('#contact-btn');
+ var panel=document.getElementById('contact-panel');
+ if(btn&&panel){
+  e.preventDefault();e.stopPropagation();
+  var open=panel.classList.toggle('open');
+  btn.setAttribute('aria-expanded',open?'true':'false');
+  return;
+ }
+ if(panel&&panel.classList.contains('open')&&!e.target.closest('.contact-wrap')){
+  panel.classList.remove('open');
+  if(btn)btn.setAttribute('aria-expanded','false');
+ }
+ var im=e.target.closest('main figure img');
+ if(!im||im.closest('a'))return;
  var box=document.createElement('div');
  box.style.cssText='position:fixed;inset:0;background:rgba(18,16,14,.9);z-index:99;display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out';
  var big=document.createElement('img'); big.src=im.src;
  big.style.cssText='max-width:96%;max-height:94%;object-fit:contain;border-radius:4px';
  box.appendChild(big); box.onclick=function(){document.body.removeChild(box)};
  document.body.appendChild(box);
+});
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'){var p=document.getElementById('contact-panel');if(p)p.classList.remove('open');}
 });
 </script></body></html>
