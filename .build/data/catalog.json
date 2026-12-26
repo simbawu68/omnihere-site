@@ -31,5 +31,10 @@
   },
   "extra_sections": [],
   "extra_projects": [],
-  "i18n": {}
+  "i18n": {
+    "新美安：垂直村落的邻里印画": "San Mei On: Neighbourhood Prints in a Vertical Village"
+  },
+  "project_sections": {
+    "p05": 3
+  }
 }
