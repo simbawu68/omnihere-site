@@ -1,0 +1,32 @@
+{
+  "name": {
+    "zh": "咩都有艺术小组",
+    "en": "Omni-here Art Group"
+  },
+  "tagline": {
+    "zh": "一个流动于粤港澳大湾区的艺术小组",
+    "en": "A collective moving across the Greater Bay Area"
+  },
+  "nav": {
+    "index": {
+      "zh": "索引",
+      "en": "Index"
+    },
+    "about": {
+      "zh": "关于",
+      "en": "About"
+    },
+    "contact": {
+      "zh": "联系",
+      "en": "Contact"
+    }
+  },
+  "back": {
+    "zh": "返回索引",
+    "en": "Back to index"
+  },
+  "footer": {
+    "zh": "© 咩都有艺术小组",
+    "en": "© Omni-here Art Group"
+  }
+}
