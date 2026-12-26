@@ -1,164 +1,36 @@
 {
   "posts": {
-    "grand-opening.md": {
-      "title": "喜报:咩都有迎开张！",
-      "date": "2024-04-09",
+    "placeholder-01.md": {
+      "title": "占位文章 01",
+      "date": "2026-12-26",
       "tags": "",
       "lang": "zh",
       "order": 1,
-      "slug": "grand-opening"
+      "slug": "placeholder-01"
     },
-    "grand-opening.en.md": {
-      "title": "Good News: Omni-here Opens!",
-      "date": "2024-04-09",
+    "placeholder-01.en.md": {
+      "title": "Placeholder 01",
+      "date": "2026-12-26",
       "tags": "",
       "lang": "en",
       "order": 1,
-      "slug": "grand-opening"
+      "slug": "placeholder-01"
     },
-    "fermenting.md": {
-      "title": "是的，我在发酵。",
-      "date": "2026-08-17",
+    "placeholder-02.md": {
+      "title": "占位文章 02",
+      "date": "2026-12-26",
       "tags": "",
       "lang": "zh",
       "order": 2,
-      "slug": "fermenting"
+      "slug": "placeholder-02"
     },
-    "fermenting.en.md": {
-      "title": "Yes, I Am Fermenting.",
-      "date": "2026-08-17",
+    "placeholder-02.en.md": {
+      "title": "Placeholder 02",
+      "date": "2026-12-26",
       "tags": "",
       "lang": "en",
       "order": 2,
-      "slug": "fermenting"
-    },
-    "start-to-sour.md": {
-      "title": "如果有一天，我开始发酸｜2026地胆创作回顾03",
-      "date": "2026-12-06",
-      "tags": "",
-      "lang": "zh",
-      "order": 3,
-      "slug": "start-to-sour"
-    },
-    "start-to-sour.en.md": {
-      "title": "If One Day, I Start to Sour | Ditan 2026 Review 03",
-      "date": "2026-12-06",
-      "tags": "",
-      "lang": "en",
-      "order": 3,
-      "slug": "start-to-sour"
-    },
-    "butterfly-sign.md": {
-      "title": "创作手记｜拼哩啪啦，有蝶到！",
-      "date": "2026-09-28",
-      "tags": "",
-      "lang": "zh",
-      "order": 4,
-      "slug": "butterfly-sign"
-    },
-    "butterfly-sign.en.md": {
-      "title": "Creation Notes | Clatter-Clatter, a Butterfly Arrives!",
-      "date": "2026-09-28",
-      "tags": "",
-      "lang": "en",
-      "order": 4,
-      "slug": "butterfly-sign"
-    },
-    "drum-circle.md": {
-      "title": "田野回顾 | 我们曾在同一个鼓点里，交换过心跳。",
-      "date": "2025-08-29",
-      "tags": "",
-      "lang": "zh",
-      "order": 5,
-      "slug": "drum-circle"
-    },
-    "drum-circle.en.md": {
-      "title": "Field Review | We Once Traded Heartbeats in the Same Drumbeat.",
-      "date": "2025-08-29",
-      "tags": "",
-      "lang": "en",
-      "order": 5,
-      "slug": "drum-circle"
-    },
-    "workshop-03-mosaic.md": {
-      "title": "Workshop Vol.03｜拼哩啪啦，一起做了马赛克招牌!",
-      "date": "2025-08-19",
-      "tags": "",
-      "lang": "zh",
-      "order": 6,
-      "slug": "workshop-03-mosaic"
-    },
-    "workshop-03-mosaic.en.md": {
-      "title": "Workshop Vol.03 | Clatter-Clatter, We Made a Mosaic Sign Together!",
-      "date": "2025-08-19",
-      "tags": "",
-      "lang": "en",
-      "order": 6,
-      "slug": "workshop-03-mosaic"
-    },
-    "workshop-02-mosquito.md": {
-      "title": "Workshop Vol.02 | 建设一个蚊子的风景区",
-      "date": "2025-08-04",
-      "tags": "",
-      "lang": "zh",
-      "order": 7,
-      "slug": "workshop-02-mosquito"
-    },
-    "workshop-02-mosquito.en.md": {
-      "title": "Workshop Vol.02 | Building a Mosquito's Landscape",
-      "date": "2025-08-04",
-      "tags": "",
-      "lang": "en",
-      "order": 7,
-      "slug": "workshop-02-mosquito"
-    },
-    "workshop-01-fish.md": {
-      "title": "Workshop Vol.01 ｜和咩都有一起摸一条鱼",
-      "date": "2025-05-12",
-      "tags": "",
-      "lang": "zh",
-      "order": 8,
-      "slug": "workshop-01-fish"
-    },
-    "workshop-01-fish.en.md": {
-      "title": "Workshop Vol.01 | Touching a Fish with Omni-here",
-      "date": "2025-05-12",
-      "tags": "",
-      "lang": "en",
-      "order": 8,
-      "slug": "workshop-01-fish"
-    },
-    "shatou-spring.md": {
-      "title": "【工作坊回顾】和咩都有一起，在顺德沙头迎新春！",
-      "date": "2025-01-18",
-      "tags": "",
-      "lang": "zh",
-      "order": 9,
-      "slug": "shatou-spring"
-    },
-    "shatou-spring.en.md": {
-      "title": "Workshop Review | Welcoming Spring Together in Shatou, Shunde!",
-      "date": "2025-01-18",
-      "tags": "",
-      "lang": "en",
-      "order": 9,
-      "slug": "shatou-spring"
-    },
-    "paperboard-puppet.md": {
-      "title": "【工作坊回顾】亲子曲艺纸板画共创工作坊",
-      "date": "2024-04-12",
-      "tags": "",
-      "lang": "zh",
-      "order": 10,
-      "slug": "paperboard-puppet"
-    },
-    "paperboard-puppet.en.md": {
-      "title": "Workshop Review | Parent-Child Quyi Paperboard Printmaking Workshop",
-      "date": "2024-04-12",
-      "tags": "",
-      "lang": "en",
-      "order": 10,
-      "slug": "paperboard-puppet"
+      "slug": "placeholder-02"
     }
   }
 }
