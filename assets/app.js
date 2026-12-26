@@ -131,6 +131,9 @@
       var media = cover
         ? '<img src="' + esc(cover) + '" alt="' + esc(t(p.title)) + '">'
         : placeholder(p, i);
+      var editLink = isEdit()
+        ? '<span class="tile-edit-link" data-edit-post="' + i + '">编辑这篇 ↗</span>'
+        : '';
       return '<a class="tile" href="' + esc(route('#/post/' + p.slug)) + '">'
         + '<div class="tile-media"' + coverAttr + '>'
         + '<span class="tile-num">' + String(i + 1).padStart(2, '0') + '</span>'
@@ -140,7 +143,7 @@
         + '</div>'
         + '<div class="tile-info">'
         + '<div class="tile-title"' + ea('post.' + i + '.title.' + l) + '>' + esc(t(p.title)) + '</div>'
-        + '<div class="tile-date">' + esc(p.date) + ' · ' + esc(t(p.category)) + '</div>'
+        + '<div class="tile-date">' + esc(p.date) + ' · ' + esc(t(p.category)) + editLink + '</div>'
         + '</div>'
         + '</a>';
     }).join('');

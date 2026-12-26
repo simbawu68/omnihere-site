@@ -287,9 +287,18 @@ body.editing .tox-tbtn--enabled{background:var(--accent)!important}
 }
 .edit-actions button:hover{border-color:var(--fg)}
 
-/* 弹窗：封面选择器 / GitHub 设置 */
+/* 编辑态：首页宫格的「编辑这篇」入口 */
+.tile-edit-link{
+  float:right;color:var(--accent);font-weight:700;
+  border-bottom:1px solid currentColor;cursor:pointer;
+}
+.tile-edit-link:hover{color:var(--fg)}
+body.editing .tile-media[data-cover]:hover::after{content:"点击指定封面（编辑正文请看下方「编辑这篇」）"}
+
+/* 弹窗：封面选择器 / GitHub 设置（z-index 需高于 TinyMCE 内联工具条的 1300） */
+body.modal-open .tox.tox-tinymce-inline{visibility:hidden!important;pointer-events:none!important}
 .modal-back{
-  position:fixed;inset:0;z-index:120;
+  position:fixed;inset:0;z-index:1600;
   background:rgba(20,19,17,.62);
   display:flex;align-items:center;justify-content:center;padding:20px;
   font-family:var(--sans);

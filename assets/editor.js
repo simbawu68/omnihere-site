@@ -296,6 +296,25 @@
     loadTinyMCE(initEditors);
   }
 
+  // ---------- 弹窗统一开关 ----------
+  function showModal(html) {
+    document.getElementById('modal-root').innerHTML = html;
+    document.body.classList.add('modal-open');
+    if (window.tinymce) {
+      try {
+        var eds = window.tinymce.editors || [];
+        for (var i = 0; i < eds.length; i++) eds[i].blur();
+      } catch (e) {}
+    }
+  }
+
+  function closeModal() {
+    document.getElementById('modal-root').innerHTML = '';
+    document.body.classList.remove('modal-open');
+    pickerState = null;
+    window.__afterToken = null;
+  }
+
   // ---------- 封面选择器 ----------
   function openPicker(idx, mode) {
     var p = D.posts[idx];
@@ -306,35 +325,37 @@
 
   function renderPicker() {
     var st = pickerState, p = D.posts[st.idx];
-    var imgs = st.mode === 'all' ? APP.allImages() : APP.imagesOf(p);
-    var grid = imgs.map(function (src) {
+    if (!p) { closeModal(); return; }
+    var all = APP.allImages(), own = APP.imagesOf(p);
+    var imgs = st.mode === 'all' ? all : own;
+    var shown = imgs.slice(0, 120);
+    var grid = shown.map(function (src) {
       return '<div class="picker-item ' + (src === st.sel ? 'sel' : '') + '" data-pick-img="' + esc(src) + '">'
-        + '<img src="' + esc(src) + '" alt=""><span class="pi-name">' + esc(src.split('/').pop()) + '</span></div>';
+        + '<img src="' + esc(src) + '" alt="" loading="lazy"><span class="pi-name">' + esc(src.split('/').pop()) + '</span></div>';
     }).join('');
-    document.getElementById('modal-root').innerHTML = '<div class="modal-back" data-close-modal="1">'
-      + '<div class="modal" onclick="event.stopPropagation()">'
-      + '<div class="modal-head"><span>指定封面 · ' + esc(t(p.title) || p.slug) + '</span><button type="button" data-close-modal="1">×</button></div>'
+    showModal('<div class="modal-back" data-modal-back="1">'
+      + '<div class="modal">'
+      + '<div class="modal-head"><span>指定封面 · ' + esc(t(p.title) || p.slug) + '</span><button type="button" data-close-modal="1" title="关闭">×</button></div>'
       + '<div class="modal-body">'
       + '<div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">'
-      + '<button type="button" class="el-btn" data-pick-mode="post" style="padding:6px 12px;' + (st.mode === 'post' ? 'border-color:var(--accent);color:var(--accent)' : '') + '">本文图片 (' + APP.imagesOf(p).length + ')</button>'
-      + '<button type="button" class="el-btn" data-pick-mode="all" style="padding:6px 12px;' + (st.mode === 'all' ? 'border-color:var(--accent);color:var(--accent)' : '') + '">全站图片 (' + APP.allImages().length + ')</button>'
+      + '<button type="button" class="el-btn" data-pick-mode="post" style="padding:6px 12px;' + (st.mode === 'post' ? 'border-color:var(--accent);color:var(--accent)' : '') + '">本文图片 (' + own.length + ')</button>'
+      + '<button type="button" class="el-btn" data-pick-mode="all" style="padding:6px 12px;' + (st.mode === 'all' ? 'border-color:var(--accent);color:var(--accent)' : '') + '">全站图片 (' + all.length + ')</button>'
       + '<button type="button" class="el-btn" data-pick-upload="1" style="padding:6px 12px">↑ 上传新图</button>'
       + '</div>'
-      + (grid ? '<div class="picker-grid">' + grid + '</div>' : '<p style="color:var(--muted);font-size:12px">本文暂无图片，可切换「全站图片」或上传新图。</p>')
+      + (grid ? '<div class="picker-grid">' + grid + '</div>' + (imgs.length > shown.length ? '<p style="color:var(--muted);font-size:11px;margin-top:10px">仅显示前 ' + shown.length + ' 张，共 ' + imgs.length + ' 张</p>' : '')
+        : '<p style="color:var(--muted);font-size:12px">本文暂无图片，可切换「全站图片」或上传新图。</p>')
       + '</div>'
       + '<div class="modal-foot"><span>当前：' + (p.cover ? esc(p.cover) : '自动（正文首图）') + '</span>'
       + '<span style="display:flex;gap:8px"><button type="button" class="ghost" data-clear-cover="1">恢复自动</button>'
       + '<button type="button" data-close-modal="1">取消</button></span></div>'
-      + '</div></div>';
+      + '</div></div>');
   }
-
-  function closeModal() { document.getElementById('modal-root').innerHTML = ''; pickerState = null; }
 
   // ---------- GitHub Token 弹窗 ----------
   function openTokenModal(callback) {
-    document.getElementById('modal-root').innerHTML = '<div class="modal-back" data-close-modal="1">'
-      + '<div class="modal" style="max-width:540px" onclick="event.stopPropagation()">'
-      + '<div class="modal-head"><span>连接 GitHub 以保存发布</span><button type="button" data-close-modal="1">×</button></div>'
+    showModal('<div class="modal-back" data-modal-back="1">'
+      + '<div class="modal" style="max-width:540px">'
+      + '<div class="modal-head"><span>连接 GitHub 以保存发布</span><button type="button" data-close-modal="1" title="关闭">×</button></div>'
       + '<div class="modal-body">'
       + '<div class="token-note">静态站保存 = 把修改直接提交到 <code>' + REPO + '</code>，Cloudflare 自动更新线上。<br>'
       + '请在 GitHub → Settings → Developer settings → Personal access tokens 创建有 <code>Contents: Read and write</code> 权限的 Token，粘贴到下方。<br>'
@@ -342,7 +363,7 @@
       + '<div class="edit-field"><label>Personal Access Token</label><input type="password" id="gh-token-input" placeholder="ghp_... / github_pat_..." value="' + esc(getToken()) + '"></div>'
       + '</div>'
       + '<div class="modal-foot"><button type="button" class="ghost" data-close-modal="1">取消</button><button type="button" data-save-token="1">保存并继续</button></div>'
-      + '</div></div>';
+      + '</div></div>');
     window.__afterToken = callback;
   }
 
@@ -418,11 +439,24 @@
   // ---------- 事件委托 ----------
   function onClick(e) {
     if (!APP.isEdit()) return;
+    var t = e.target;
+    var modalRoot = document.getElementById('modal-root');
+    var modalOpen = modalRoot && modalRoot.firstChild;
+
+    // 弹窗打开时：只响应弹窗内部点击；点遮罩空白处关闭
+    if (modalOpen) {
+      if (!t.closest || !t.closest('.modal')) {
+        if (t.closest && t.closest('[data-modal-back]')) closeModal();
+        return;
+      }
+    }
+
     // 点击成品页上的可编辑文字时，阻止外层链接跳转，让 TinyMCE 正常接管
-    if (e.target.closest && e.target.closest('[data-edit]') && !e.target.closest('.tox')) { e.preventDefault(); return; }
-    var el = e.target.closest('[data-act],[data-pick],[data-move],[data-del],[data-picker],[data-pick-img],[data-pick-mode],[data-pick-upload],[data-clear-cover],[data-save-token],[data-close-modal],[data-cover]');
+    if (t.closest && t.closest('[data-edit]') && !t.closest('.tox')) { e.preventDefault(); return; }
+    var el = t.closest('[data-act],[data-pick],[data-edit-post],[data-move],[data-del],[data-picker],[data-pick-img],[data-pick-mode],[data-pick-upload],[data-clear-cover],[data-save-token],[data-close-modal],[data-modal-back],[data-cover]');
     if (!el) return;
     if (el.hasAttribute('data-close-modal')) { closeModal(); return; }
+    if (el.hasAttribute('data-modal-back')) { if (t === el) closeModal(); return; }
 
     var act = el.getAttribute('data-act');
     if (act === 'lang') { APP.setLang(el.getAttribute('data-lang')); return; }
@@ -447,7 +481,19 @@
       location.hash = '#/edit/post/' + slug;
       return;
     }
-    if (el.hasAttribute('data-pick')) { selectedIdx = +el.getAttribute('data-pick'); renderDrawer(); return; }
+    if (el.hasAttribute('data-pick')) {
+      selectedIdx = +el.getAttribute('data-pick');
+      renderDrawer();
+      location.hash = '#/edit/post/' + D.posts[selectedIdx].slug;
+      return;
+    }
+    if (el.hasAttribute('data-edit-post')) {
+      var ei = +el.getAttribute('data-edit-post');
+      e.preventDefault(); e.stopPropagation();
+      selectedIdx = ei;
+      location.hash = '#/edit/post/' + D.posts[ei].slug;
+      return;
+    }
     if (el.hasAttribute('data-move')) {
       var i = +el.getAttribute('data-move'), dir = +el.getAttribute('data-dir'), j = i + dir;
       if (j >= 0 && j < D.posts.length) {
@@ -480,9 +526,9 @@
     }
     if (el.hasAttribute('data-save-token')) {
       var v = document.getElementById('gh-token-input').value.trim();
+      var cb = window.__afterToken || null;
       setToken(v); closeModal(); syncStatus();
-      if (window.__afterToken) { var cb = window.__afterToken; window.__afterToken = null; cb(); }
-      else toast('Token 已保存到本机');
+      if (cb) cb(); else toast('Token 已保存到本机');
       return;
     }
     if (el.hasAttribute('data-cover')) {
@@ -505,7 +551,9 @@
   }
 
   function onKeydown(e) {
-    if (!APP.isEdit() || !(e.ctrlKey || e.metaKey)) return;
+    if (!APP.isEdit()) return;
+    if (e.key === 'Escape' && document.getElementById('modal-root').firstChild) { closeModal(); return; }
+    if (!(e.ctrlKey || e.metaKey)) return;
     var k = e.key.toLowerCase();
     if (k === 'z' && !e.shiftKey) {
       // 在 TinyMCE 编辑区内交给 TinyMCE 自己处理
@@ -520,8 +568,8 @@
 
   document.addEventListener('click', onClick);
   document.addEventListener('input', onInput);
+  document.addEventListener('change', onInput);
   document.addEventListener('keydown', onKeydown);
-  window.addEventListener('hashchange', function () { setTimeout(syncUI, 0); });
   window.addEventListener('beforeunload', function (e) {
     if (APP.isEdit() && isDirty()) { e.preventDefault(); e.returnValue = ''; }
   });
