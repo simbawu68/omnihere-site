@@ -465,6 +465,20 @@
    "desc_zh": "「奋进百千万，曲艺文化有传承」——2024 年 3 月 23 日，咩都有工作室入驻沙头后正式举办的第一场活动。",
    "desc_en": "\"Striving for the Hundred, Thousand and Ten Thousand Project, Passing On Opera Culture\" — on March 23, 2024, the first official event after Omni-here Studio moved into Shatou.",
    "thumb": "assets/articles/a03/img_11.jpg"
+  },
+  {
+   "id": "p25",
+   "page": "p25.html",
+   "section_id": 8,
+   "section_title_zh": "自动化测试板块",
+   "section_title_en": "Automated Test Section",
+   "card_date": "2026.12.27",
+   "sort_date": "2026-12-27",
+   "title_zh": "自动化测试项目",
+   "title_en": "Automated Test Project",
+   "desc_zh": "",
+   "desc_en": "",
+   "thumb": ""
   }
  ]
 }
