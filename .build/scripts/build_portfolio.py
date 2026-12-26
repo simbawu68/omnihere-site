@@ -163,6 +163,9 @@ td ul{margin:0;padding-left:18px}
 td li{margin:6px 0;line-height:1.75}
 footer{border-top:1px solid var(--line);margin-top:60px;padding:26px 0 10px;font-size:13px;color:var(--muted);
 display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.lang-sw{display:inline-flex;gap:6px;align-items:center;margin-left:4px;padding-left:12px;border-left:1px solid var(--line);font-size:13px;color:var(--muted)}
+.lang-sw span{color:var(--ink);font-weight:600}
+.lang-sw a:hover{color:var(--red)}
 .note{font-size:13px;color:var(--muted)}
 .src{font-size:12.5px;color:var(--muted);margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
 .src a{color:var(--teal)}
@@ -223,8 +226,10 @@ def build():
     lib = sorted(set(IMG_MAP.values()))
     with open(os.path.join(OUT, 'image-library.json'), 'w', encoding='utf-8') as f:
         json.dump(lib, f, ensure_ascii=False, indent=0)
+    import build_en
+    build_en.build(OUT)
     pages = [f for f in os.listdir(OUT) if f.endswith('.html') and f != 'admin.html' and f != '作品集梳理方案.html']
-    print('generated:', len(pages), 'pages in', OUT)
+    print('generated:', len(pages), 'zh pages + 32 en pages in', OUT)
 
 def apply_edits():
     edir = os.path.join(BUILD_DIR, 'data', 'edits')

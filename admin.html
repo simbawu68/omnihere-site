@@ -139,6 +139,19 @@ iframe{width:100%;height:100%;border:0;display:block}
     var id = 'p' + (i < 10 ? '0' + i : i);
     PAGES[2].items.push([id + '.html', '项目 ' + (i < 10 ? '0' + i : i) + '（' + id + '.html）']);
   }
+  var EN_PAGES = [
+    { group: '英文 EN · 总览', items: [['en/index.html', 'EN · Home 首页'], ['en/about.html', 'EN · People & CV 成员与简历']] },
+    { group: '英文 EN · 六条主线', items: [] },
+    { group: '英文 EN · 项目页面', items: [] }
+  ];
+  for (var j = 1; j <= 6; j++) {
+    EN_PAGES[1].items.push(['en/line-' + j + '.html', 'EN · Thread ' + j + '（line-' + j + '）']);
+  }
+  for (var k = 1; k <= 24; k++) {
+    var eid = 'p' + (k < 10 ? '0' + k : k);
+    EN_PAGES[2].items.push(['en/' + eid + '.html', 'EN · Project ' + (k < 10 ? '0' + k : k) + '（' + eid + '）']);
+  }
+  PAGES = PAGES.concat(EN_PAGES);
 
   var key = '';
   var currentFile = null;
@@ -265,7 +278,7 @@ iframe{width:100%;height:100%;border:0;display:block}
       var htmlText = await apiRaw('contents/' + file);
       originalDocHtml = htmlText;
       prepareEditor(htmlText, label);
-      $('open-live').href = file;
+      $('open-live').href = file === 'index.html' ? '/' : (file === 'en/index.html' ? '/en/' : '/' + file.replace(/\.html$/, ''));
       dirty = false;
       pendingUploads = [];
     } catch (e) {
@@ -465,6 +478,7 @@ iframe{width:100%;height:100%;border:0;display:block}
   }
 
   function insertImage(src, previewSrc) {
+    if (src.indexOf('assets/') === 0) src = '/' + src;
     var cap = prompt('图片说明（可留空）', '');
     if (cap === null) return; // cancelled
     var styleAttr = ' style="width:100%"';
@@ -513,8 +527,8 @@ iframe{width:100%;height:100%;border:0;display:block}
       var b64 = await fileToBase64(f);
       pendingUploads.push({ path: path, b64: b64 });
       var localUrl = URL.createObjectURL(f);
-      library.unshift(path);
-      insertImage(path, localUrl);
+      library.unshift('/' + path);
+      insertImage('/' + path, localUrl);
     }
     renderImgGrid();
     this.value = '';
@@ -555,8 +569,8 @@ iframe{width:100%;height:100%;border:0;display:block}
       });
       var t = $('doc-title').value.trim() || currentTitle;
       clone.querySelector('title').textContent = t;
-      var fullHtml = '<!DOCTYPE html>' + clone.outerHTML;
-      var mainHtml = cmain.innerHTML;
+      var fullHtml = ('<!DOCTYPE html>' + clone.outerHTML).replace(/src="assets\//g, 'src="/assets/');
+      var mainHtml = cmain.innerHTML.replace(/src="assets\//g, 'src="/assets/');
       var baseName = currentFile.replace(/\.html$/, '');
 
       // Merge new uploads into image-library.json

@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Creative Notes: Pin-li-pa-la, Butterflies Arrive! · Omni-here Art Group</title><style>
+:root{--paper:#f8f6f0;--card:#fffdf9;--ink:#211e1a;--muted:#6b655c;--line:#e6e0d5;
+--red:#c5452c;--red-soft:#faeae5;--teal:#1b767c;--teal-soft:#e5f2f1;--max:960px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+font:16px/1.9 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,video{max-width:100%;display:block}
+header{position:sticky;top:0;z-index:20;background:rgba(248,246,240,.94);backdrop-filter:blur(8px);
+border-bottom:1px solid var(--line)}
+.nav{max-width:var(--max);margin:0 auto;padding:0 26px;height:62px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:baseline;gap:10px;font-weight:700;font-size:19px;letter-spacing:.04em}
+.brand small{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.08em}
+.nav-links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+main{max-width:var(--max);margin:0 auto;padding:38px 26px 90px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:26px}
+.crumb a:hover{color:var(--red)}
+.kicker{display:inline-block;font-size:12px;letter-spacing:.12em;color:var(--red);font-weight:700;
+background:var(--red-soft);padding:4px 12px;border-radius:99px;margin-bottom:14px}
+.kicker.teal{color:var(--teal);background:var(--teal-soft)}
+h1{font-size:38px;line-height:1.32;margin:0 0 14px;letter-spacing:-.02em;font-weight:750}
+h2{font-size:23px;line-height:1.45;margin:44px 0 14px;padding-left:14px;border-left:4px solid var(--red)}
+h3{font-size:18px;margin:0 0 6px;line-height:1.45}
+.lead{font-size:18px;line-height:1.85;color:#3d3831;margin:0 0 24px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted);
+border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:22px 0 30px}
+.meta b{color:var(--ink);font-weight:600}
+.hero{margin:0 0 34px;border-radius:12px;overflow:hidden;background:#eee9df;box-shadow:0 12px 36px rgba(45,35,20,.08)}
+.hero img{width:100%;max-height:640px;object-fit:cover}
+figure{margin:26px 0}
+figure img{border-radius:8px;background:#eee9df;width:100%}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:center;line-height:1.6}
+.gallery{display:grid;gap:14px;margin:26px 0}
+.gallery.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gallery.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gallery figure{margin:0}
+.fig-note{font-size:13px;color:var(--muted);text-align:center;margin:-12px 0 26px}
+.wide{grid-column:1/-1}
+blockquote{margin:28px 0;padding:18px 24px;background:var(--card);border-left:4px solid var(--teal);
+border-radius:0 8px 8px 0;color:#3d3831;font-size:15.5px}
+blockquote cite{display:block;text-align:right;font-size:13px;color:var(--muted);font-style:normal;margin-top:8px}
+.video{margin:30px 0}
+.video video{width:100%;border-radius:8px;background:#1b1a18}
+.video.placeholder .ph-inner{aspect-ratio:16/9;border:1px dashed #c9c0b1;border-radius:8px;
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);background:#f2eee6}
+.ph-icon{font-size:26px;color:var(--red)}
+.video.placeholder small{font-size:12px}
+.proj-list{display:grid;gap:16px;margin:26px 0}
+.proj-card{display:grid;grid-template-columns:210px 1fr;background:var(--card);
+border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}
+.proj-card:hover{transform:translateY(-2px);border-color:#d8b5a8;box-shadow:0 10px 26px rgba(45,35,20,.07)}
+.proj-card figure{margin:0;height:100%}
+.proj-card img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.proj-card-body{padding:16px 20px}
+.proj-meta{font-size:12px;color:var(--muted);letter-spacing:.04em;margin-bottom:4px}
+.proj-card p{font-size:14px;color:var(--muted);margin:6px 0 10px;line-height:1.7}
+.more{font-size:13px;color:var(--red);font-weight:600}
+.line-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:26px 0}
+.line-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}
+.line-card:hover{transform:translateY(-2px);border-color:#d8b5a8;box-shadow:0 10px 26px rgba(45,35,20,.07)}
+.line-card figure{margin:0;height:190px;overflow:hidden}
+.line-card img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.line-card-body{padding:16px 20px}
+.line-card .num{font-size:12px;color:var(--red);font-weight:700;letter-spacing:.1em}
+.line-card p{font-size:14px;color:var(--muted);margin:6px 0 0}
+.related{margin:48px 0 0;padding:22px 24px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.related h3{margin:0 0 10px;font-size:15px;color:var(--muted)}
+.related ul{margin:0;padding-left:20px;font-size:14px}
+.related li{margin:4px 0}
+.related a{color:var(--teal)}
+.related a:hover{text-decoration:underline}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:26px;font-size:14px}
+.pager a{color:var(--red);font-weight:600}
+.members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}
+.member{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.member .top{display:flex;gap:16px;align-items:flex-start}
+.member .portrait{width:86px;height:86px;flex:none;border-radius:8px;overflow:hidden;background:#eee9df}
+.member .portrait img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.member h3{margin:0 0 2px;font-size:19px}
+.member .role{font-size:12px;color:var(--red);font-weight:600;line-height:1.5}
+.member p{font-size:14px;margin:10px 0 0;line-height:1.8}
+.member .nick{font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin-top:12px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+border-radius:10px;overflow:hidden;font-size:14px;margin:18px 0}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f0ebe0;font-weight:600;width:110px;white-space:nowrap}
+td ul{margin:0;padding-left:18px}
+td li{margin:6px 0;line-height:1.75}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:26px 0 10px;font-size:13px;color:var(--muted);
+display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.lang-sw{display:inline-flex;gap:6px;align-items:center;margin-left:4px;padding-left:12px;border-left:1px solid var(--line);font-size:13px;color:var(--muted)}
+.lang-sw span{color:var(--ink);font-weight:600}
+.lang-sw a:hover{color:var(--red)}
+.note{font-size:13px;color:var(--muted)}
+.src{font-size:12.5px;color:var(--muted);margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
+.src a{color:var(--teal)}
+@media(max-width:720px){
+ h1{font-size:29px}.nav-links{gap:14px}.line-list,.members,.gallery.pair,.gallery.trio{grid-template-columns:1fr}
+ .proj-card{grid-template-columns:1fr}.proj-card figure{height:190px}
+ .brand small{display:none}
+}
+</style></head><body><header><div class="nav"><a class="brand" href="/en/">Omni-here <small>OMNI-HERE ART GROUP</small></a><nav class="nav-links"><a href="/en/" id="nav-home">Home</a><a href="/en/line-1" id="nav-works" class="on">Works</a><a href="/en/about" id="nav-about">People &amp; CV</a><span class="lang-sw"><a href="/p23">中</a><span>/</span><span>EN</span></span></nav></div></header><main><div class="crumb"><a href="/en/">Home</a> / <a href="/en/line-6">Thread 6 · Pin-li-pa-la, Butterflies Arrive: Co-creating Habitat with Mosaics</a> / Creative Notes: Pin-li-pa-la, Butterflies Arrive!</div><div class="kicker">Project · P23</div><p>"September 19, a weekend turned into a single-day weekend because of holiday shift adjustments. Omni-here Art Group and Nature Unfolded held a habitat-building art workshop together at Guangzhou Zoo — and all of this goes back to a long, long time ago…" By lolo.</p><div class="meta"><span><b>Time</b> 2026.9.28</span><span><b>Author</b> Zhuang Qianle (lolo)</span><span><b>Format</b> Creative Notes</span></div><div class="hero"><figure><img src="/assets/articles/a32/img_21.png" loading="lazy" alt="Call-for-participants poster with a Common Mormon butterfly as key visual ©️lolo"><figcaption>Call-for-participants poster with a Common Mormon butterfly as key visual ©️lolo</figcaption></figure></div><h2>01 / A Sign Is Made to Be Seen by People</h2><p>"By chance this summer, we met our ancient relatives Nature Unfolded, and learned that they had a recent project — planting flowers and grass at Guangzhou Zoo for native butterflies to live in and feed on. Since ancient times, humans have farmed so humans can eat — that was only natural. But now, to feed our stomachs, non-human famines sweep across the globe… Yet in Guangzhou's expensive city center, there is a patch of land given over to butterflies."</p><p>"When I first met Nature Unfolded's founder Jiaci, he said they were recently preparing to make some signs for the garden. I thought, what a coincidence — when it comes to us down-and-out art folks, especially those trained in fine arts, from childhood on we've made countless hand-copied newsletters, blackboard newspapers, and posters; on the specific matter of making signs, we will never yield! Making signs is what we make our living by, the primal positive feedback of life. After scrapping in this track for years, I have only learned one thing: a sign is made to be seen by people."</p><p>"After visiting the Butterfly Garden in person, we found that compared with exquisite, hardcore science-education panels, what the Butterfly Garden needs more is 'eye-catchingness'! The existing Butterfly Garden is hidden inside the nature conservation zone of Guangzhou Zoo — everything there is a blanket of green, so it's easily overlooked as ordinary greenery. First of all, we have to let passersby know there are butterflies here. So after discussing it with Nature Unfolded, we decided: invite everyone to co-create a sign for the Butterfly Garden!"</p><div class="gallery pair"><figure><img src="/assets/articles/a32/img_04.png" loading="lazy" alt="Omni-here Art Group project image"></figure><figure><img src="/assets/articles/a32/img_05.png" loading="lazy" alt="Omni-here Art Group project image"></figure><figure><img src="/assets/articles/a32/img_06.png" loading="lazy" alt="Omni-here Art Group project image"></figure><figure><img src="/assets/articles/a32/img_07.png" loading="lazy" alt="Omni-here Art Group project image"></figure></div><p class="fig-note">The inconspicuous Butterfly Garden, initial proposal ©️Tingxin, and a model put together by Nature Unfolded's craftsman</p><h2>02 / Ecology First and Material Trade-offs</h2><p>"As for materials for the sign, we planned to use ceramic mosaics as our main medium. Mosaic tiles are a quintessential everyday good of the humid Lingnan region, found in homes and by roadsides everywhere — beautiful, practical, and full of local flavour. Mosaics have also appeared frequently in Omni-here Art Group's past works… Though we're no match for professional mosaic masters, we count as half-seasoned hands!"</p><p>"Ceramic mosaic as a material is itself quite eco-friendly among display panels. Not only is it very durable and moisture-proof, its main components are inorganic compounds like silicates — chemically very stable, with almost no impact on ambient air, water sources, or soil." But new questions followed: "Ceramic mosaics are extraordinarily heavy — how do we stand them up in a garden with no building facade? What kind of backing material can survive for them in a rainy, damp garden? And what kind of making process ensures the public can join happily and with ease, rather than turning into construction workers alongside us?"</p><blockquote>"After round after round of brainstorming… three butterfly doorplates finally entered the finalists' competition: the 'Box Butterfly,' which cannot fly yet has flowers for company; the 'Chair Butterfly' with classic Cantonese flavour, easy to move anywhere; and the 'Cage Butterfly' stuffed full of all kinds of little things and insects."</blockquote><div class="gallery trio"><figure><img src="/assets/articles/a32/img_16.png" loading="lazy" alt="Omni-here Art Group project image"></figure><figure><img src="/assets/articles/a32/img_17.png" loading="lazy" alt="Omni-here Art Group project image"></figure><figure><img src="/assets/articles/a32/img_18.png" loading="lazy" alt="Omni-here Art Group project image"></figure><figure><img src="/assets/articles/a32/img_20.png" loading="lazy" alt="Omni-here Art Group project image"></figure><figure><img src="/assets/articles/a32/img_42.jpg" loading="lazy" alt="Omni-here Art Group project image"></figure></div><p class="fig-note">Three doorplate proposals ©️lolo, the Common Mormon key visual, and Box Butterfly officially checked in</p><h2>03 / The Workshop and "Trial Stays"</h2><p>"We invited the grown-ups to help create the larger doorplates and text signs of higher difficulty, while kids each received a little butterfly of their very own to freestyle on — every butterfly an incarnation of someone's one-of-a-kind creativity!" "Once all the pretty butterflies made together were fresh out of the oven, everyone headed over to visit the Butterfly Garden to meet its insects and plants — and treated the butterflies to a 'trial stay' on the spot~"</p><p>"Last of all, after we finished reinforcing the doorplate one final time, it officially checked into the Butterfly Garden! That's right — the one that became Sign No. 1 of the Butterfly Garden was the 'Box Butterfly'!"</p><div class="gallery pair"><figure><img src="/assets/articles/a32/img_23.png" loading="lazy" alt="Omni-here Art Group project image"></figure><figure><img src="/assets/articles/a32/img_36.png" loading="lazy" alt="Omni-here Art Group project image"></figure><figure><img src="/assets/articles/a32/img_37.png" loading="lazy" alt="Omni-here Art Group project image"></figure><figure><img src="/assets/articles/a32/img_41.png" loading="lazy" alt="Omni-here Art Group project image"></figure></div><p class="fig-note">Making the big doorplate, sunlight passing through butterfly wings, and butterflies hung on "branches"</p><p>"And so Omni-here Art Group x Nature Unfolded's first eco-art workshop wrapped up to great success. Where will the next event be? Will there be new butterfly doorplates? Let's wait and see…"</p><div class="related"><h3>Related Projects &amp; Threads</h3><ul><li><a href="/en/line-6">Thread 6 · Pin-li-pa-la, Butterflies Arrive: Co-creating Habitat with Mosaics</a></li><li><a href="/en/p22">Butterfly Garden Mosaic Sign Workshop</a></li><li><a href="/en/p05">"Pin-li-pa-la" Mosaic Sign Workshop</a></li><li><a href="/en/line-6">Thread 6</a></li></ul></div><div class="src">Source texts: <a href="https://mp.weixin.qq.com/s/9fIxR2gwrONBs5BG-vldVA" target="_blank">https://mp.weixin.qq.com/s/9fIxR2gwrONBs5BG-vldVA</a></div></main><footer><span>Omni-here Art Group · Portfolio</span><span><a href="/admin" style="color:inherit;text-decoration:underline">Admin</a> · Compiled from WeChat official account posts · 2023—2026</span></footer><script>
+document.addEventListener('click',function(e){
+ var im=e.target.closest('main figure img'); if(!im) return;
+ var box=document.createElement('div');
+ box.style.cssText='position:fixed;inset:0;background:rgba(18,16,14,.9);z-index:99;display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out';
+ var big=document.createElement('img'); big.src=im.src;
+ big.style.cssText='max-width:96%;max-height:94%;object-fit:contain;border-radius:4px';
+ box.appendChild(big); box.onclick=function(){document.body.removeChild(box)};
+ document.body.appendChild(box);
+});
+</script></body></html>

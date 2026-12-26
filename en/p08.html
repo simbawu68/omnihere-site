@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Workshop Vol.02 "Building a Scenic Area for Mosquitoes" · Omni-here Art Group</title><style>
+:root{--paper:#f8f6f0;--card:#fffdf9;--ink:#211e1a;--muted:#6b655c;--line:#e6e0d5;
+--red:#c5452c;--red-soft:#faeae5;--teal:#1b767c;--teal-soft:#e5f2f1;--max:960px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+font:16px/1.9 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,video{max-width:100%;display:block}
+header{position:sticky;top:0;z-index:20;background:rgba(248,246,240,.94);backdrop-filter:blur(8px);
+border-bottom:1px solid var(--line)}
+.nav{max-width:var(--max);margin:0 auto;padding:0 26px;height:62px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:baseline;gap:10px;font-weight:700;font-size:19px;letter-spacing:.04em}
+.brand small{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.08em}
+.nav-links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+main{max-width:var(--max);margin:0 auto;padding:38px 26px 90px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:26px}
+.crumb a:hover{color:var(--red)}
+.kicker{display:inline-block;font-size:12px;letter-spacing:.12em;color:var(--red);font-weight:700;
+background:var(--red-soft);padding:4px 12px;border-radius:99px;margin-bottom:14px}
+.kicker.teal{color:var(--teal);background:var(--teal-soft)}
+h1{font-size:38px;line-height:1.32;margin:0 0 14px;letter-spacing:-.02em;font-weight:750}
+h2{font-size:23px;line-height:1.45;margin:44px 0 14px;padding-left:14px;border-left:4px solid var(--red)}
+h3{font-size:18px;margin:0 0 6px;line-height:1.45}
+.lead{font-size:18px;line-height:1.85;color:#3d3831;margin:0 0 24px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted);
+border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:22px 0 30px}
+.meta b{color:var(--ink);font-weight:600}
+.hero{margin:0 0 34px;border-radius:12px;overflow:hidden;background:#eee9df;box-shadow:0 12px 36px rgba(45,35,20,.08)}
+.hero img{width:100%;max-height:640px;object-fit:cover}
+figure{margin:26px 0}
+figure img{border-radius:8px;background:#eee9df;width:100%}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:center;line-height:1.6}
+.gallery{display:grid;gap:14px;margin:26px 0}
+.gallery.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gallery.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gallery figure{margin:0}
+.fig-note{font-size:13px;color:var(--muted);text-align:center;margin:-12px 0 26px}
+.wide{grid-column:1/-1}
+blockquote{margin:28px 0;padding:18px 24px;background:var(--card);border-left:4px solid var(--teal);
+border-radius:0 8px 8px 0;color:#3d3831;font-size:15.5px}
+blockquote cite{display:block;text-align:right;font-size:13px;color:var(--muted);font-style:normal;margin-top:8px}
+.video{margin:30px 0}
+.video video{width:100%;border-radius:8px;background:#1b1a18}
+.video.placeholder .ph-inner{aspect-ratio:16/9;border:1px dashed #c9c0b1;border-radius:8px;
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);background:#f2eee6}
+.ph-icon{font-size:26px;color:var(--red)}
+.video.placeholder small{font-size:12px}
+.proj-list{display:grid;gap:16px;margin:26px 0}
+.proj-card{display:grid;grid-template-columns:210px 1fr;background:var(--card);
+border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}
+.proj-card:hover{transform:translateY(-2px);border-color:#d8b5a8;box-shadow:0 10px 26px rgba(45,35,20,.07)}
+.proj-card figure{margin:0;height:100%}
+.proj-card img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.proj-card-body{padding:16px 20px}
+.proj-meta{font-size:12px;color:var(--muted);letter-spacing:.04em;margin-bottom:4px}
+.proj-card p{font-size:14px;color:var(--muted);margin:6px 0 10px;line-height:1.7}
+.more{font-size:13px;color:var(--red);font-weight:600}
+.line-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:26px 0}
+.line-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}
+.line-card:hover{transform:translateY(-2px);border-color:#d8b5a8;box-shadow:0 10px 26px rgba(45,35,20,.07)}
+.line-card figure{margin:0;height:190px;overflow:hidden}
+.line-card img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.line-card-body{padding:16px 20px}
+.line-card .num{font-size:12px;color:var(--red);font-weight:700;letter-spacing:.1em}
+.line-card p{font-size:14px;color:var(--muted);margin:6px 0 0}
+.related{margin:48px 0 0;padding:22px 24px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.related h3{margin:0 0 10px;font-size:15px;color:var(--muted)}
+.related ul{margin:0;padding-left:20px;font-size:14px}
+.related li{margin:4px 0}
+.related a{color:var(--teal)}
+.related a:hover{text-decoration:underline}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:26px;font-size:14px}
+.pager a{color:var(--red);font-weight:600}
+.members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}
+.member{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.member .top{display:flex;gap:16px;align-items:flex-start}
+.member .portrait{width:86px;height:86px;flex:none;border-radius:8px;overflow:hidden;background:#eee9df}
+.member .portrait img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.member h3{margin:0 0 2px;font-size:19px}
+.member .role{font-size:12px;color:var(--red);font-weight:600;line-height:1.5}
+.member p{font-size:14px;margin:10px 0 0;line-height:1.8}
+.member .nick{font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin-top:12px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+border-radius:10px;overflow:hidden;font-size:14px;margin:18px 0}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f0ebe0;font-weight:600;width:110px;white-space:nowrap}
+td ul{margin:0;padding-left:18px}
+td li{margin:6px 0;line-height:1.75}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:26px 0 10px;font-size:13px;color:var(--muted);
+display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.lang-sw{display:inline-flex;gap:6px;align-items:center;margin-left:4px;padding-left:12px;border-left:1px solid var(--line);font-size:13px;color:var(--muted)}
+.lang-sw span{color:var(--ink);font-weight:600}
+.lang-sw a:hover{color:var(--red)}
+.note{font-size:13px;color:var(--muted)}
+.src{font-size:12.5px;color:var(--muted);margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
+.src a{color:var(--teal)}
+@media(max-width:720px){
+ h1{font-size:29px}.nav-links{gap:14px}.line-list,.members,.gallery.pair,.gallery.trio{grid-template-columns:1fr}
+ .proj-card{grid-template-columns:1fr}.proj-card figure{height:190px}
+ .brand small{display:none}
+}
+</style></head><body><header><div class="nav"><a class="brand" href="/en/">Omni-here <small>OMNI-HERE ART GROUP</small></a><nav class="nav-links"><a href="/en/" id="nav-home">Home</a><a href="/en/line-1" id="nav-works" class="on">Works</a><a href="/en/about" id="nav-about">People &amp; CV</a><span class="lang-sw"><a href="/p08">中</a><span>/</span><span>EN</span></span></nav></div></header><main><div class="crumb"><a href="/en/">Home</a> / <a href="/en/line-2">Thread 2 · Zuotan: Beneath the Surface</a> / Workshop Vol.02 "Building a Scenic Area for Mosquitoes"</div><div class="kicker">Project · P08</div><p>"On May 24, 2025, Omni-here Art Group launched its second public workshop of the Zuotan residency at Ergao Dance · Nanfang Dance Hall: 'A Scenic Area for Mosquitoes — Custom Mosquito Nets for Zuotan.'"</p><div class="meta"><span><b>Time</b> 2025.5.24 14:00—17:00</span><span><b>Location</b> Ergao Dance · Nanfang Dance Hall (3500 Bookhouse, Zuotan Village) and outdoors</span><span><b>Concept &amp; Extensions</b> Zuotan Project Creative LAB 2024</span></div><div class="hero"><figure><img src="/assets/articles/a15/img_03.jpg" loading="lazy" alt="Poster of &quot;A Scenic Area for Mosquitoes — Custom Mosquito Nets for Zuotan&quot; workshop"><figcaption>Poster of "A Scenic Area for Mosquitoes — Custom Mosquito Nets for Zuotan" workshop</figcaption></figure></div><h2>01 / Starting from Construction Sites and Mosquito Buzz</h2><p>"Our residency in Zuotan was also a process of waging a daily hard battle against mosquitoes. Shunde in May and June had already turned humid and hot, and the mosquitoes grew ever bolder… Yet the actual effect of swatting at them was always minimal — mosquitoes can always dodge our movements fast in the dark. What are mosquitoes thinking? How do they perceive space?"</p><p>"One of our strongest impressions of Zuotan Village came from construction sites — construction is an inescapable everyday sight in Zuotan: sites are scattered all over the village, with one project following another. Here we watched road materials get replaced, building facades change, boardwalks go up, and riverside parking lots get built." "The roar of construction mingled with the buzz of mosquitoes in our ears, together shaping our sonic impression of Zuotan."</p><div class="gallery pair"><figure><img src="/assets/articles/a15/img_02.jpg" loading="lazy" alt="Omni-here Art Group project image"></figure><figure><img src="/assets/articles/a15/img_06.jpg" loading="lazy" alt="Omni-here Art Group project image"></figure></div><p class="fig-note">Boardwalk construction site along the West River; small posters pasted on the wall next to Nanfang Dance Hall</p><h2>02 / Preparation: Mosquito Nets, Silk-Reeling Mill, and Chats with Residents</h2><p>"There was a very direct trigger for our choice of mosquito nets: Zuotan had recently gained a small private factory customizing mosquito nets, and its A4 white-paper, black-font flyers were posted everywhere — we were immediately hooked." The group visited a mosquito-net customization workshop to ask Sister Hua about her craft. "Her eyes lit up the moment she talked about making mosquito nets, telling us plainly that it is her greatest hobby."</p><p>"We read the legend of the mosquito net's earliest origin: splitting hair into fine strands and weaving them into a mesh net. Hair, as an extension of the body and a non-living part atop a living organism, is shaped into a barrier protecting the human body, keeping other organisms out." Following this material thread, the group also found the ruins of Shunde's first mechanized silk-reeling mill from the late Qing dynasty — right beside a basketball court we had passed many times: "the original space of the mill had been bulldozed flat, the ground fully cemented over into a public fitness and children's play space."</p><div class="gallery pair"><figure><img src="/assets/articles/a15/img_08.jpg" loading="lazy" alt="Omni-here Art Group project image"></figure><figure><img src="/assets/articles/a15/img_10.jpg" loading="lazy" alt="Omni-here Art Group project image"></figure></div><p class="fig-note">At Sister Hua's small shop and the silk mill ruins: children playing on hanging fitness equipment</p><p>The group also talked with Zuotan residents about changes in riverside life. Captain A Hui said: "Zuotan's development has little industry — very few factories — so agriculture and tourism are bound to grow," and "this part of Zuotan used to be Longjiang's Siberia, a place nobody bothered to open up." Ceramic artist A De said: "some originally open spaces have turned into parking lots or had large art installations installed, and (the pace of life) has sped up," "it breaks a kind of quietness… things have become much more regulated now, with lots more rules." Teacher Hu of the Chinese painting studio said: "there's no especially grand scenery, but there are small views," and "there are also historical stories here — if someone could tell them when you arrive, that would be even better."</p><div class="gallery trio"><figure><img src="/assets/articles/a15/img_12.jpg" loading="lazy" alt="Omni-here Art Group project image"></figure><figure><img src="/assets/articles/a15/img_13.jpg" loading="lazy" alt="Omni-here Art Group project image"></figure><figure><img src="/assets/articles/a15/img_14.jpg" loading="lazy" alt="Omni-here Art Group project image"></figure></div><p class="fig-note">Captain A Hui, ceramic artist A De, and Teacher Hu of the Chinese painting studio</p><h2>03 / The Workshop Process</h2><p><strong>a. Talking About Scenery (Scenic Areas)</strong> — Watching video of residents discussing changes after tourism development in their hometown, "talking through how everyday living spaces transform into emphasized spaces for looking."<br><strong>b. Wandering and Site Selection</strong> — "Walking together inside and outside a scenic area under construction, noticing what is changing and what is about to change," and discussing "what kind of construction differs from violent, uniform top-down planning?"<br><strong>c. Looking Like a Mosquito</strong> — "Starting from a mosquito's perspective, attending to their ecological essentials when considering environmental questions, as well as the many things not strictly needed for survival," through movement games and sound exercises switching between "human perspective and mosquito perspective."<br><strong>d. Making a Mosquito Net</strong> — "Having completed the shift in identity and received mosquito passports issued by Omni-here, everyone began customizing a 'scenic area for mosquitoes' for an individual mosquito," using mosquito-net mesh, wire, and mixed materials to simulate the process of designating and building a scenic area.</p><div class="gallery trio"><figure><img src="/assets/articles/a15/img_16.jpg" loading="lazy" alt="Omni-here Art Group project image"></figure><figure><img src="/assets/articles/a15/img_18.jpg" loading="lazy" alt="Omni-here Art Group project image"></figure><figure><img src="/assets/articles/a15/img_22.jpg" loading="lazy" alt="Omni-here Art Group project image"></figure><figure><img src="/assets/articles/a15/img_24.jpg" loading="lazy" alt="Omni-here Art Group project image"></figure><figure><img src="/assets/articles/a15/img_32.jpg" loading="lazy" alt="Omni-here Art Group project image"></figure></div><p class="fig-note">Seated discussion, outdoor wandering, human–mosquito perspective movement games, mosquito passports, and net-making in progress</p><figure class="video"><video controls preload="metadata" playsinline src="/assets/videos/a15_v01.mp4"></video><figcaption>Bonus: click to hear a swarm of mosquitoes flying around your ears</figcaption></figure><h2>04 / Returning to the Mosquito Net Itself</h2><p>"From hair, to silk, and finally to nylon. Starting from myth, we glimpse through the changing materials of the mosquito net itself the ambiguous boundaries between body and material, and between life and production."</p><p>"When everyone becomes a mosquito, all the questions suddenly seem able to stop being quite so heavy and complicated." "In this workshop we continued the problem consciousness and collaborative method confirmed in our earlier 'Touch a Fish' workshop — setting aside categorical value judgments for a while, and first trying narrative fiction as a way to simulate concrete local problems… This time, we introduced a 'non-human perspective' to try to more thoroughly remove the positional bias carried by narrative personhood."</p><p><span class="note">The concept and extensions of this workshop come from "Zuotan Project Creative LAB 2024"; thanks to "Ergao Dance · Nanfang Dance Hall · Heding Zai Chuang" for supporting the group's residency.</span></p><div class="related"><h3>Related Projects &amp; Threads</h3><ul><li><a href="/en/line-2">Thread 2 · Zuotan: Beneath the Surface</a></li><li><a href="/en/p07">Workshop Vol.01 "Touch a Fish"</a></li><li><a href="/en/p09">Residency Exhibition "Beneath the Surface"</a></li><li><a href="/en/line-2">Thread 2</a></li></ul></div><div class="src">Source texts: <a href="https://mp.weixin.qq.com/s/Qw1WgaX7yLxQZ_WqveSCIQ" target="_blank">https://mp.weixin.qq.com/s/Qw1WgaX7yLxQZ_WqveSCIQ</a> · <a href="https://mp.weixin.qq.com/s/CE8p5xtcmQtn8oGSgCIbPg" target="_blank">https://mp.weixin.qq.com/s/CE8p5xtcmQtn8oGSgCIbPg</a></div></main><footer><span>Omni-here Art Group · Portfolio</span><span><a href="/admin" style="color:inherit;text-decoration:underline">Admin</a> · Compiled from WeChat official account posts · 2023—2026</span></footer><script>
+document.addEventListener('click',function(e){
+ var im=e.target.closest('main figure img'); if(!im) return;
+ var box=document.createElement('div');
+ box.style.cssText='position:fixed;inset:0;background:rgba(18,16,14,.9);z-index:99;display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out';
+ var big=document.createElement('img'); big.src=im.src;
+ big.style.cssText='max-width:96%;max-height:94%;object-fit:contain;border-radius:4px';
+ box.appendChild(big); box.onclick=function(){document.body.removeChild(box)};
+ document.body.appendChild(box);
+});
+</script></body></html>

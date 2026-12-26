@@ -572,7 +572,7 @@ def build(g):
         line_href = 'index.html' if P['line'][0] == 0 else 'line-%d.html' % P['line'][0]
         rel_items = ['<li><a href="%s">%s</a></li>' % (line_href, g['html'].escape(P['line'][1]))]
         for r in P['related']:
-            label = g['TITLES'].get(r, None)
+            label = g['TITLES'].get(r.replace('.html', ''), None)
             if not label:
                 m = re.match(r'line-(\d+)\.html', r)
                 label = '主线 %s' % m.group(1) if m else r
