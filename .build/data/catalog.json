@@ -52,7 +52,7 @@
   "extra_projects": [
     {
       "id": "p25",
-      "section_id": 8,
+      "section_id": 2,
       "date": "2026-12-27",
       "title_zh": "自动化测试项目",
       "title_en": "Automated Test Project",
@@ -70,10 +70,11 @@
     "/ 自动化测试板块": "/ Automated Test Section",
     "0 个": "0 projects",
     "自动化测试项目": "Automated Test Project",
-    "/ 自动化测试项目": "/ Automated Test Project"
+    "/ 自动化测试项目": "/ Automated Test Project",
+    "左滩：水面之下": "Zuotan: Beneath the Surface"
   },
   "project_sections": {
     "p05": 3,
-    "p25": 8
+    "p25": 2
   }
 }
