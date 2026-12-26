@@ -1,0 +1,63 @@
+{
+ "id": "a05",
+ "url": "https://mp.weixin.qq.com/s/0X1BpRt_qYVCcet5yExo8A",
+ "user_title": "咩都有在左滩！",
+ "user_date": "2025.1.17",
+ "title": "咩都有在左滩！",
+ "publish_time": "2025-01-17 00:01",
+ "nickname": "",
+ "desc": "",
+ "vids": [
+  ").concat(opt.vid, ",
+  " + vid + "
+ ],
+ "video_extra": [
+  "wx0clsqxat6lzly601"
+ ],
+ "items": [
+  {
+   "type": "text",
+   "text": ""
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/rS2FBElfugjlgiak3MziaEoTeQyicfzmORMI4zk5ribJWlzvzXpiaXYIDBbUvfxQiaIemJZUpcE9AQ0Iq4aUdKgw59WQ/0?wx_fmt=jpeg",
+   "alt": "",
+   "local": "assets/articles/a05/img_01.jpg",
+   "bytes": 60546
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/rS2FBElfugjlgiak3MziaEoTeQyicfzmORMFMWWqaoz237WgibiciaBJuCvwjbwt06icvaqOG3rtqoobYfQhhtncllo3A/640?wx_fmt=jpeg",
+   "alt": "",
+   "local": "assets/articles/a05/img_02.jpg",
+   "bytes": 1104220
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/rS2FBElfugjlgiak3MziaEoTeQyicfzmORM8AZ1zrU2kyMxOLYXJAjuMM9dEicLLKXLJ2ZkiahibE0ibebibh4YPq7d8BQ/640?wx_fmt=jpeg",
+   "alt": "",
+   "local": "assets/articles/a05/img_03.jpg",
+   "bytes": 474959
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_gif/rS2FBElfugjlgiak3MziaEoTeQyicfzmORMX7SWST9KA3IwTQ5EmfjhM6iczEfiaubMza3RoJThQbkaA537jXWFDpdw/640?wx_fmt=gif",
+   "alt": "",
+   "local": "assets/articles/a05/img_04.gif",
+   "bytes": 3378
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/rS2FBElfugjlgiak3MziaEoTeQyicfzmORMowicKjLGUsKEje5chEF9ibmA4FeKcHq2aUvrl1tFtF0jfibPIPrSZq84Q/640?wx_fmt=jpeg",
+   "alt": "",
+   "local": "assets/articles/a05/img_05.jpg",
+   "bytes": 68167
+  }
+ ],
+ "image_count": 5,
+ "text_length": 0,
+ "item_show_type": "0",
+ "signature": "咩都有小组（Omni-here Art Group）是2023年12月于广州组建起的独立艺术团体，成员来自视觉艺术、舞蹈编导等领域。研究辐射大湾区周边，日常在一种地方视角下探索时代变迁中社区/共同体的生成方式以及个人世界观的相遇与碰撞。",
+ "source": "cgiDataNew"
+}

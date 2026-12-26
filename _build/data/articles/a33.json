@@ -1,0 +1,574 @@
+{
+ "id": "a33",
+ "url": "https://mp.weixin.qq.com/s/FFFKJCKAi10OX_d5pJoMPA",
+ "user_title": "杭州，是的我们来发酵啦！",
+ "user_date": "2026.10.19",
+ "title": "杭州，是的我们来发酵啦！",
+ "publish_time": "2026-10-19 20:10",
+ "nickname": "",
+ "desc": "",
+ "vids": [
+  ").concat(opt.vid, ",
+  " + vid + "
+ ],
+ "video_extra": [
+  "wx0clsqxat6lzly601"
+ ],
+ "items": [
+  {
+   "type": "text",
+   "text": "我们是 「咩都有小组」(Omni-here Art Group) ，一个流动于粤港澳大湾区的艺术小组。我们的日常，是在珠三角一带的具体生活中，琢磨“社区”怎么自然而然地长出来，人们又是怎么在“一起玩”中做朋友的。"
+  },
+  {
+   "type": "text",
+   "text": "咩都有小组发酵项目来到天目里候场社区戏剧节，三场Workshop和一场Lecture Performance，来玩！"
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/sz_mmbiz_gif/bVVbticibVtUCHZEFIuJwKxFEBeYybXAIo1229BQicLCSbmWfAOqKMIibz0RyVqxpontLWIKDaCx8CLmria6MYJwHQwicyRico0FaXTQp1khqibZNvA/640?wx_fmt=gif&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_01.gif",
+   "bytes": 170579
+  },
+  {
+   "type": "text",
+   "text": "酿酒/身体工作坊"
+  },
+  {
+   "type": "text",
+   "text": "酿造缝隙之间：让唠嗑回到身体之中"
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/bVVbticibVtUAxrHst7bCrV0N3taDct2K13YQQuI1eowesVXJticxA4Zn8cTCcolM2ialxshnFpoDUVjDheCzia7U8d0OhBPS4LX8yKYtZYib0Dick/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_02.jpg",
+   "bytes": 113464
+  },
+  {
+   "type": "text",
+   "text": "《酿造缝隙之间：让唠嗑回到工作之中》"
+  },
+  {
+   "type": "text",
+   "text": "还记得以前的人们，在一起动手时的谈天说地吗？"
+  },
+  {
+   "type": "text",
+   "text": "这次，我们将一起完成一批啤酒的酿造，"
+  },
+  {
+   "type": "text",
+   "text": "并在酿造间隙，聊聊“啤酒”这一当下流行的美味——"
+  },
+  {
+   "type": "text",
+   "text": "探寻工业酿造之外，我们记得的味道、以及那些需要等待才能完成的食物。"
+  },
+  {
+   "type": "text",
+   "text": "在啤酒花的香气中，"
+  },
+  {
+   "type": "text",
+   "text": "我们还将调动起自己的味觉、嗅觉与记忆，找寻过往记忆中的发酵经验，"
+  },
+  {
+   "type": "text",
+   "text": "与现场相遇的伙伴们共创记忆中的“发酵地图”。"
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/bVVbticibVtUBk9fLPrcBPdiaMGKFFuPrvVciah6XvEUicYicpld2rW0K18eibII7mJMWSaWhbsbrLgOHXrkrUpTQNPUicUseQkNic4jj5X9590iaLr70/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_03.jpg",
+   "bytes": 208259
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/bVVbticibVtUD2QpawhJIYTC18GRGib3ib3ibfjW1CmQ2ye22hEDKzRRyqEU5Tj3bD6H9nybIWibs6uK5fdiblnGkwDrPBOpthVwxCmSkJUOd6yf2U/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_04.jpg",
+   "bytes": 289959
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/bVVbticibVtUBK19ExpEHtbZ8A0JkGWF8S8XDofaYVMaGVfxLa5iaJgKKbAgDVnD1osmVcygvyFVfMk8V2j1elvG3lU66vPnrT7omn5SXVLdqY/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_05.jpg",
+   "bytes": 157245
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/bVVbticibVtUBHSvD96enVKA5u8Bx41iawR2lH8ia6qYlA7AOsL80sjXdq3AniccZIhibezaKzjqatjz3QREP3NicdbWwS2ptV1xNAqqxs9gYyIQws/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_06.jpg",
+   "bytes": 64084
+  },
+  {
+   "type": "text",
+   "text": "时间：10月20日（二）13:00-18:00"
+  },
+  {
+   "type": "text",
+   "text": "地点：杭州·天目里·乌厩"
+  },
+  {
+   "type": "text",
+   "text": "主创：咩都有小组"
+  },
+  {
+   "type": "text",
+   "text": "酿造伙伴：俞洲、史长昊"
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_gif/bVVbticibVtUB2B481CEJCaFVxl9ChC4lvFsxE2Bh6ObYSQtCVTrybGgHCYHxRDeoJZibz0zWz9licQmz71vH9Rl3kibue53rUX2icO1dhknicdbhc/640?wx_fmt=gif&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_07.gif",
+   "bytes": 170579
+  },
+  {
+   "type": "text",
+   "text": "胡闹品酒工作坊"
+  },
+  {
+   "type": "text",
+   "text": "啤酒裁判速成：这不是一个培训班"
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/bVVbticibVtUCyZ3S4KtEksOblbZnz0LwicbhQCAEnNxr2UfXdSBjJHtT1XLCAzZDxy6H3c773g0m9YBhtotia6libibpHvaTKE6bNbmrQ7iaMv0sI/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_08.jpg",
+   "bytes": 108359
+  },
+  {
+   "type": "text",
+   "text": "《啤酒裁判速成：这不是一个培训班》"
+  },
+  {
+   "type": "text",
+   "text": "原来啤酒也可以细品？"
+  },
+  {
+   "type": "text",
+   "text": "如果一杯啤酒需要被打分，我们究竟凭什么判断它好不好？"
+  },
+  {
+   "type": "text",
+   "text": "这次！我们来到天目里社区戏剧节，请来了拥有硬核履历的国家级啤酒裁判，带你一节课速成，直通专业考试现场！"
+  },
+  {
+   "type": "text",
+   "text": "什么，你说为什么我们开始扭动、绘画、和舞蹈？"
+  },
+  {
+   "type": "text",
+   "text": "就像个人的体验无法完美转译，味觉和嗅觉中也有“无法评分”的测试……"
+  },
+  {
+   "type": "text",
+   "text": "话不多说，一起来尝试成为一名不太可靠的啤酒裁判吧！"
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/bVVbticibVtUDSlo7JSicZ8heibVteOfoJ9cWYZAcuQ40R4ia5oFgDMKSFxnt8b4UGbISVv3hYhwTIHVzvTJg43dtQ9omMvGDibe48xQMKd6IYTxk/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_09.jpg",
+   "bytes": 105117
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/bVVbticibVtUBjYWTtCGj6oyXBn6J7C9owbMXXrnLQJMCaIfGThe1EibicpSVfaZGVMl8q3PwK3gnsj0ecGz4ibEHMnJmSkeAVs01NVl9X2D90ts/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_10.jpg",
+   "bytes": 61075
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/bVVbticibVtUD0C9UrZPtHNbc8eerdNpMvyIpsHuoK7pXZUnUDJKWxrt06mkt3UjJX8oXAkNTULJzLOVF4NgJNWLRYU3fcjegOhR8OXaIXFbo/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_11.jpg",
+   "bytes": 237639
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/bVVbticibVtUCqe4qXIicT7ic8OicHiakLdibPticfibJQicJcmPT0raRViaBCQRXqhJThNSAZj5Wq2OHNictcyrLrp2ibvTVFEXYiahEV9yusMwYhwziaicupw/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_12.jpg",
+   "bytes": 359713
+  },
+  {
+   "type": "text",
+   "text": "时间：10月21日（三）14:00-16:00"
+  },
+  {
+   "type": "text",
+   "text": "地点：杭州·天目里·乌厩"
+  },
+  {
+   "type": "text",
+   "text": "主创：咩都有小组"
+  },
+  {
+   "type": "text",
+   "text": "适合：热爱啤酒、对啤酒/啤酒裁判/身体工作坊感到好奇的伙伴"
+  },
+  {
+   "type": "text",
+   "text": "专业导师：吴帅霖"
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/sz_mmbiz_gif/bVVbticibVtUA59xEricw80gXk8MNsPQIKlIMZticSG71kj3z37z16lU4jcQibCLLF7okWzR2GNHoibKUBor9gZHU7dvbZhRLHCklWoFquOH6UPuw/640?wx_fmt=gif&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_13.gif",
+   "bytes": 170579
+  },
+  {
+   "type": "text",
+   "text": "发酵/戏剧工作坊"
+  },
+  {
+   "type": "text",
+   "text": "宇宙发酵指北：微生物探险之旅"
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/bVVbticibVtUCMiagLGnONEZKS7edQYQMUt4Eia9pvRIvU8tOludD849JAUU4XoKOzSGQ5mFB7HPdpI1th4alqialibej1xOBJukgVUTtPcjuI5us/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_14.jpg",
+   "bytes": 118691
+  },
+  {
+   "type": "text",
+   "text": "《宇宙发酵指北：微生物探险之旅》"
+  },
+  {
+   "type": "text",
+   "text": "如果一罐泡菜不只是食物，还是一颗正在发酵的星球？"
+  },
+  {
+   "type": "text",
+   "text": "在制作泡菜的同时，我们将改变观察世界的尺度，"
+  },
+  {
+   "type": "text",
+   "text": "从人的身体进入微生物、食物与环境共同构成的“发酵”宇宙。"
+  },
+  {
+   "type": "text",
+   "text": "我们会成为微生物，遇见陌生的生命，制定属于自己的生存规则，也在制作与等待中感受时间、温度和环境留下的痕迹。"
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/bVVbticibVtUD3wnQrViaH6gDIkfRkXF6l3XLjrCO2lLSYjaNpkVch10cIa7AIT9SX4aVdNO855nxj0VSjVXJaF8ULfkouwnSHibibORg1spS6nA/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_15.jpg",
+   "bytes": 123547
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/bVVbticibVtUDqUHY1mQljwl17gASdwSgfdUKCkTo3picDABstY0GgM32bICfunPtu6ky7SMlGUahib3494eNpk4twuchj2lnBtwianUYuKLRqSM/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_16.jpg",
+   "bytes": 92513
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/bVVbticibVtUAfkoNZibjUGeUJpfuVgiaicQMVGrDMzc0GZwNfgxmuGxNKP2kiajgJib7uia4mBMjoz2lNz03XOeqG2zzvW90VQPnJmjvpWQAvJuq04/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_17.jpg",
+   "bytes": 50033
+  },
+  {
+   "type": "text",
+   "text": "工作坊时间：10月24日（六）13:00-16:00"
+  },
+  {
+   "type": "text",
+   "text": "工作坊地点：杭州·天目里·候场（12号楼5楼）"
+  },
+  {
+   "type": "text",
+   "text": "主创：咩都有小组"
+  },
+  {
+   "type": "text",
+   "text": "适合：喜欢动手、活动身体的伙伴"
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_gif/bVVbticibVtUC3sqOOKRxVPOrYibKNHkIfyjq0s2grLxrV1PiaExG2cfNZBOVF6yzu7icbSgE5SuibjDWJ4KKv2T3enGnHMoIDfln8CdCCR9Vtib8o/640?wx_fmt=gif&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_18.gif",
+   "bytes": 170579
+  },
+  {
+   "type": "text",
+   "text": "讲座式表演（lecture performance）"
+  },
+  {
+   "type": "text",
+   "text": "《是的，我在（杭州）发酵》"
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/bVVbticibVtUBUGkVfKnvb53m3sxUyiaUScmFZe7vwzGwMSoS2cOuXns7Nmcd2HBHBiaOclchf7WMeW3fbOX3A7mv558fUN7AfkNqZLv4xUubpU/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_19.jpg",
+   "bytes": 125829
+  },
+  {
+   "type": "text",
+   "text": "《是的，我在（杭州）发酵》"
+  },
+  {
+   "type": "text",
+   "text": "《是的，我在发酵》中，咩都有小组以舞蹈、影像和装置展开对发酵的讨论。人如同一个容器，在交往和相处中不断将自己填充，我们接收来自家庭、他人和环境的经验，在身体内部缓慢转化。主创们也在菌种与养护经验的互换中找到一种分享与连接的力量。"
+  },
+  {
+   "type": "text",
+   "text": "发酵不仅是一种技术，也是一种状态，它意味着等待、照料和共同经历变化。当我们准备好分享的时候，这场发酵便真正开始了。表演从腊肉（cured meat）中“cure”包含的“腌制”与“疗愈”双重含义出发，回应当下关于时间、身体和关系的经验，并邀请观众共同经历一次缓慢生长的发酵过程。"
+  },
+  {
+   "type": "text",
+   "text": "时间："
+  },
+  {
+   "type": "text",
+   "text": "10月25日（日）20:00-21:30"
+  },
+  {
+   "type": "text",
+   "text": "地点："
+  },
+  {
+   "type": "text",
+   "text": "杭州·天目里·乌厩"
+  },
+  {
+   "type": "text",
+   "text": "演出时长："
+  },
+  {
+   "type": "text",
+   "text": "约60分钟"
+  },
+  {
+   "type": "text",
+   "text": "创作团体：咩都有小组"
+  },
+  {
+   "type": "text",
+   "text": "导演/表演：李润坚"
+  },
+  {
+   "type": "text",
+   "text": "戏剧构作/装置设计：魏蓝"
+  },
+  {
+   "type": "text",
+   "text": "项目策划：庄千乐"
+  },
+  {
+   "type": "text",
+   "text": "学术支持：吴帅霖"
+  },
+  {
+   "type": "text",
+   "text": "动画设计：何毅婷"
+  },
+  {
+   "type": "text",
+   "text": "原创音乐：余姚瑶"
+  },
+  {
+   "type": "text",
+   "text": "驻留及委约机构：夏南Lab"
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/bVVbticibVtUCiajCe04dUuNQ9klMIC7zCIEMZBGNwjbFOEZhzj6mm2TIlVS9lL1DlJbTxjNZQZWGxWoj4VfyIz6tKicNH2UWEEn2EUSVaSBQZg/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_20.jpg",
+   "bytes": 6753
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/bVVbticibVtUA87bMcGoICORGQgazliaQlTBbPgYhUqCJZdG5Yyr7LpKLiahobTgqPCXLlwR0WMQcdFkl4E0jPGMkTg3IWyN0Y7qngjFXlGib3KY/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_21.jpg",
+   "bytes": 51691
+  },
+  {
+   "type": "text",
+   "text": "今年1月，咩都有小组正式开启“是的，我在发酵”创作与研究计划，围绕发酵食物展开长期的集体研究与共同创作。"
+  },
+  {
+   "type": "text",
+   "text": "我们拜访诸位“民间发酵大师”，走进他们的厨房，向他们请教学习家庭发酵技术及身体经验的同时也听到了许多和这些发酵食物密不可分的个人记忆。"
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_png/bVVbticibVtUDSll44NEpiaibdf7bKocjamahmM5JTfGt9bvzGOBAgDroNiamvGjvvDgblWcg7DdbsmY0ymHAjIHN2JN7EiahS2iceSSbjrW4SletY/640?wx_fmt=png&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_22.png",
+   "bytes": 1086731
+  },
+  {
+   "type": "text",
+   "text": "和发酵实践者们"
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/sz_mmbiz_png/bVVbticibVtUAnHU0FmgMibOJLXwBIVWpx10NicW31zTicDFqoqsJa24EYfgjdS3licZY0dpz23ZbzIlcLclvgXHfKaibXRARVJgy57l67p8vO3VhY/640?wx_fmt=png&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_23.png",
+   "bytes": 1586640
+  },
+  {
+   "type": "text",
+   "text": "寻访发酵食物"
+  },
+  {
+   "type": "text",
+   "text": "8月，小组在当代表演作品《是的，我在发酵》在千灯湖青年戏剧节首演，在作品的阶段性呈现中以舞蹈、影像和装置展开对发酵的讨论，并邀请观众共同经历一次缓慢生长的发酵过程。"
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/bVVbticibVtUAtZcxibGMZGsZRS2sSM9QveZtSa6xaoiajqpu6YSV1FGyO67Oiarp1DqdWAPs4WGB5ia8n8KM4bcYH0ToB69E5FbIBDjNdgw0RpYQ/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_24.jpg",
+   "bytes": 113977
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/bVVbticibVtUCtv15dLxkCOvhiaZngtJv52r4NTpBfcRIqIibia0ZsrqX6m6icXj7aqpPZ2Ma6KzIG0j11ZkFOW2fFdHhDLT7yF7hcmzAKjOlZYOM/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_25.jpg",
+   "bytes": 73739
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/bVVbticibVtUArkGH9AewFtIP6Bibsd8MibibLKhVPqxCnVhagp5FgLmyfHKYb2yzLVJfM4sYZnh7S1eWH1v8RZv7p6hwRQDQHj9iatmsDpnhmax0/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_26.jpg",
+   "bytes": 59666
+  },
+  {
+   "type": "text",
+   "text": "表演剧照©️夏冬"
+  },
+  {
+   "type": "text",
+   "text": "国家级啤酒裁判坐镇，我们在戏剧节现场酿上了一桶限定精酿！"
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/bVVbticibVtUCnaL9sVkYvbAX1wKSXXkLIT4wj59BfLe5KmQZNQVA1LpPGZlryJIl5UbONO86bK2rWjTCyAXmviaPiaqHZicCjEcicQoTrkEEgibVM/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_27.jpg",
+   "bytes": 103360
+  },
+  {
+   "type": "text",
+   "text": "戏剧节特别酿造"
+  },
+  {
+   "type": "text",
+   "text": "发酵一直在继续！"
+  },
+  {
+   "type": "text",
+   "text": "艺术团体｜咩都有小组"
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/bVVbticibVtUCVaaXDxufXXFbVngI3zOnN3U9r6Vriac2zXluqMyibIcPLFetcsPrtsn0yCCxrIic3JyczJDBWG8FYQw7hmJI1icT6b9UBChwLjzw/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_28.jpg",
+   "bytes": 37390
+  },
+  {
+   "type": "text",
+   "text": "咩都有小组（Omni-here Art Group）2023年于广州组建起，是一个由不同专业背景成员组成的独立艺术团体，成员来自视觉艺术、舞蹈编导、美术史、人文地理等领域。小组日常关注以大湾区为圆心，研究辐射周边地区，试图在一种地方视角的具体生活中探索中国南方时代变迁中社区/共同体（community） 的生成方式以及日常劳作与集体娱乐行为中个人世界观的相遇及碰撞，并用当代表演、视觉传达、影像/装置和文本写作的方式进行叙述。"
+  },
+  {
+   "type": "text",
+   "text": "在创作过程中，小组关注关系和作品的同步生成，希望通过共同生活、长期观察、身体实践和不同媒介之间的合作来回应具体的人、地方和现实处境。"
+  },
+  {
+   "type": "text",
+   "text": "如果你也喜欢发酵，并有自己的见解（不是"
+  },
+  {
+   "type": "text",
+   "text": "欢迎加入“酵友群”！咩都有小组后续更多活动将会于此和大家交流～"
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/bVVbticibVtUBNN33gBCjz0g7Tic5ldibNXoLSBbuImRCu8DS1apUfv343xRuicXTsQKPKzP8VT7ADKD6Yo6dS7FR3eTmMRWfEDSwMwGaOhRS8cA/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_29.jpg",
+   "bytes": 129245
+  },
+  {
+   "type": "text",
+   "text": "请来⬆️"
+  },
+  {
+   "type": "text",
+   "text": "发酵伙伴 ｜孖田酿造"
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/bVVbticibVtUBMgL1RfduetJTABg1qYDicO6HfpI9vAiaESgbzCiaYa14ZV5xibffWzjA4drCmFsXLFXKia9ibLgMovGrljFVommxYj1Xgd7cL5zEX4/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_30.jpg",
+   "bytes": 46351
+  },
+  {
+   "type": "text",
+   "text": "孖田酿造是广州本土酿造分享的家酿啤酒虚拟厂牌，由国家级啤酒裁判担任键盘酿酒师，旨在分享精酿啤酒文化、家酿活动，及资深品评笔记"
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/bVVbticibVtUAL74tZYGb79NKtC6xGicuvEhZFszj3Wk5PHwJjUKZTe3uUucI7PvzYRM6lVEk25g5kuUNU0hbqibSn3Tylh9QyDsUsPC5rcpjPg/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_31.jpg",
+   "bytes": 162035
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/bVVbticibVtUAausdF7MiaJaTfgfUcDr5JsDKibj5s4c79jicekibqqBHNsgICQ5Q3J2bhLGrOqib2jbTnM8qLXia10gbEcTbotKKXnhccjibvTPmrCc/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_32.jpg",
+   "bytes": 212810
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/bVVbticibVtUD2HvS26lnMJob9amN7NQfaEoIMy3N6WgVWTibaf5ibvkLGRAgfpKVRpMhSicXdNQGM42IQ9WhYNbNL66F9zpTXWJPQFvfKYxibAt4/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_33.jpg",
+   "bytes": 685336
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/bVVbticibVtUAeOtQrkDn7WsmuKW0UK6NzicX4OaThhPzmA1c6ZbQ44yxSTxjgqgfzY5mPCv9BBBAnkvKZssJKHtIlt7OjziaD8ib8viaFCdjto78/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_34.jpg",
+   "bytes": 636406
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/bVVbticibVtUAZdxvCGtNJ2jVdK2ia8XhTrPYZ0F0ktKHIhBRrKBtDR5vaWjbhgrMXJO0gDwamEMePeH08ficFIJNamlYwhr0KXEMDlicOxTHmN8/640?wx_fmt=jpeg&from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a33/img_35.jpg",
+   "bytes": 63382
+  }
+ ],
+ "image_count": 35,
+ "text_length": 2050
+}

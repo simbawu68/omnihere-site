@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>是的，我在发酵 · 咩都有小组作品集</title><style>
+:root{--paper:#f8f6f0;--card:#fffdf9;--ink:#211e1a;--muted:#6b655c;--line:#e6e0d5;
+--red:#c5452c;--red-soft:#faeae5;--teal:#1b767c;--teal-soft:#e5f2f1;--max:960px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+font:16px/1.9 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,video{max-width:100%;display:block}
+header{position:sticky;top:0;z-index:20;background:rgba(248,246,240,.94);backdrop-filter:blur(8px);
+border-bottom:1px solid var(--line)}
+.nav{max-width:var(--max);margin:0 auto;padding:0 26px;height:62px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:baseline;gap:10px;font-weight:700;font-size:19px;letter-spacing:.04em}
+.brand small{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.08em}
+.nav-links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+main{max-width:var(--max);margin:0 auto;padding:38px 26px 90px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:26px}
+.crumb a:hover{color:var(--red)}
+.kicker{display:inline-block;font-size:12px;letter-spacing:.12em;color:var(--red);font-weight:700;
+background:var(--red-soft);padding:4px 12px;border-radius:99px;margin-bottom:14px}
+.kicker.teal{color:var(--teal);background:var(--teal-soft)}
+h1{font-size:38px;line-height:1.32;margin:0 0 14px;letter-spacing:-.02em;font-weight:750}
+h2{font-size:23px;line-height:1.45;margin:44px 0 14px;padding-left:14px;border-left:4px solid var(--red)}
+h3{font-size:18px;margin:0 0 6px;line-height:1.45}
+.lead{font-size:18px;line-height:1.85;color:#3d3831;margin:0 0 24px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted);
+border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:22px 0 30px}
+.meta b{color:var(--ink);font-weight:600}
+.hero{margin:0 0 34px;border-radius:12px;overflow:hidden;background:#eee9df;box-shadow:0 12px 36px rgba(45,35,20,.08)}
+.hero img{width:100%;max-height:640px;object-fit:cover}
+figure{margin:26px 0}
+figure img{border-radius:8px;background:#eee9df;width:100%}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:center;line-height:1.6}
+.gallery{display:grid;gap:14px;margin:26px 0}
+.gallery.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gallery.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gallery figure{margin:0}
+.fig-note{font-size:13px;color:var(--muted);text-align:center;margin:-12px 0 26px}
+.wide{grid-column:1/-1}
+blockquote{margin:28px 0;padding:18px 24px;background:var(--card);border-left:4px solid var(--teal);
+border-radius:0 8px 8px 0;color:#3d3831;font-size:15.5px}
+blockquote cite{display:block;text-align:right;font-size:13px;color:var(--muted);font-style:normal;margin-top:8px}
+.video{margin:30px 0}
+.video video{width:100%;border-radius:8px;background:#1b1a18}
+.video.placeholder .ph-inner{aspect-ratio:16/9;border:1px dashed #c9c0b1;border-radius:8px;
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);background:#f2eee6}
+.ph-icon{font-size:26px;color:var(--red)}
+.video.placeholder small{font-size:12px}
+.proj-list{display:grid;gap:16px;margin:26px 0}
+.proj-card{display:grid;grid-template-columns:210px 1fr;background:var(--card);
+border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}
+.proj-card:hover{transform:translateY(-2px);border-color:#d8b5a8;box-shadow:0 10px 26px rgba(45,35,20,.07)}
+.proj-card figure{margin:0;height:100%}
+.proj-card img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.proj-card-body{padding:16px 20px}
+.proj-meta{font-size:12px;color:var(--muted);letter-spacing:.04em;margin-bottom:4px}
+.proj-card p{font-size:14px;color:var(--muted);margin:6px 0 10px;line-height:1.7}
+.more{font-size:13px;color:var(--red);font-weight:600}
+.line-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:26px 0}
+.line-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}
+.line-card:hover{transform:translateY(-2px);border-color:#d8b5a8;box-shadow:0 10px 26px rgba(45,35,20,.07)}
+.line-card figure{margin:0;height:190px;overflow:hidden}
+.line-card img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.line-card-body{padding:16px 20px}
+.line-card .num{font-size:12px;color:var(--red);font-weight:700;letter-spacing:.1em}
+.line-card p{font-size:14px;color:var(--muted);margin:6px 0 0}
+.related{margin:48px 0 0;padding:22px 24px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.related h3{margin:0 0 10px;font-size:15px;color:var(--muted)}
+.related ul{margin:0;padding-left:20px;font-size:14px}
+.related li{margin:4px 0}
+.related a{color:var(--teal)}
+.related a:hover{text-decoration:underline}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:26px;font-size:14px}
+.pager a{color:var(--red);font-weight:600}
+.members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}
+.member{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.member .top{display:flex;gap:16px;align-items:flex-start}
+.member .portrait{width:86px;height:86px;flex:none;border-radius:8px;overflow:hidden;background:#eee9df}
+.member .portrait img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.member h3{margin:0 0 2px;font-size:19px}
+.member .role{font-size:12px;color:var(--red);font-weight:600;line-height:1.5}
+.member p{font-size:14px;margin:10px 0 0;line-height:1.8}
+.member .nick{font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin-top:12px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+border-radius:10px;overflow:hidden;font-size:14px;margin:18px 0}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f0ebe0;font-weight:600;width:110px;white-space:nowrap}
+td ul{margin:0;padding-left:18px}
+td li{margin:6px 0;line-height:1.75}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:26px 0 10px;font-size:13px;color:var(--muted);
+display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.note{font-size:13px;color:var(--muted)}
+.src{font-size:12.5px;color:var(--muted);margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
+.src a{color:var(--teal)}
+@media(max-width:720px){
+ h1{font-size:29px}.nav-links{gap:14px}.line-list,.members,.gallery.pair,.gallery.trio{grid-template-columns:1fr}
+ .proj-card{grid-template-columns:1fr}.proj-card figure{height:190px}
+ .brand small{display:none}
+}
+</style></head><body><header><div class="nav"><a class="brand" href="index.html">咩都有 <small>OMNI-HERE ART GROUP</small></a><nav class="nav-links"><a href="index.html" id="nav-home">首页</a><a href="line-1.html" id="nav-works" class="on">作品主线</a><a href="about.html" id="nav-about">成员与简历</a></nav></div></header><main><div class="crumb"><a href="index.html">首页</a> / 主线 4 · 是的，我在发酵</div><div class="kicker">总述 · 主线 4</div><p>2026 年，小组以舞蹈、影像和装置展开一段关于「发酵」的旅程：走进厨房向「民间发酵大师」拜师，把身体想象成一个容器，思考人与他人、人与环境之间相处及建立关系的方式。</p><div class="meta"><span><b>时间</b> 2026.1—12</span><span><b>地点</b> 广州 · 佛山南海夏漖粮园 · 杭州天目里</span><span><b>关键词</b> 发酵 · 身体作为容器 · 照料与非人时间 · 异方酿</span><span><b>项目</b> 7 个</span></div><div class="hero"><figure><img src="assets/articles/a28/img_02.jpg" loading="lazy" alt="当代表演《是的，我在发酵》海报"><figcaption>当代表演《是的，我在发酵》海报</figcaption></figure></div><h2>01 / 人如同一个容器</h2><p>「人如同一个容器，在交往和相处中不断将自己填充，我们接收来自家庭、他人和环境的经验，在身体内部缓慢转化。在这个过程中，我们也在菌种与养护经验的互换中找到一种分享与连接的力量。」</p><p>「发酵不仅是一种技术，也是一种状态，它意味着等待、照料和共同经历变化。当我们准备好分享的时候，这场发酵便真正开始了。」表演从腊肉（cured meat）中「cure」包含的「腌制」与「疗愈」双重含义出发，回应当下关于时间、身体和关系的经验。</p><h2>02 / 从厨房到剧场，再到更多场所</h2><p>「我们四处吃着发酵食物，和诸位『发酵实践者』聊着他们如何和这些难以被看见的微生物相处。」小组走进一间间厨房，拜「民间发酵大师」为师，把那些「未必能从嘴上说出来的发酵知识」集合成一种身体档案；随后以当代表演《是的，我在发酵》、气候体验工作坊「宇宙发酵指北」、杭州天目里三场工作坊与讲座式表演，把发酵变成共同经历的过程。</p><p>「异方酿」则把酿造搬进剧场后台、商场等本不属于酿酒的地方：「场所不是背景：当地的温度、空气、人情、风物，都或许会转译进入那一批酒。一地一批次，记录此时此地的发酵。」</p><div class="related"><h3>这条主线下的项目</h3><div class="proj-list"><a class="proj-card" href="p13.html"><figure><img src="assets/articles/a24/img_01.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><div class="proj-card-body"><div class="proj-meta">2026.2.15 / 3.25</div><h3>计划启动与首支预告</h3><p>「咩都有外星人降临地球！」与《是的，我在发酵》首支预告片</p><span class="more">进入项目 →</span></div></a><a class="proj-card" href="p14.html"><figure><img src="assets/articles/a26/img_01.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><div class="proj-card-body"><div class="proj-meta">2026.7.6—</div><h3>「谁是民间发酵大师」招募与厨房拜访</h3><p>敲开厨房的门，做一日学徒，把身体记忆集合成档案</p><span class="more">进入项目 →</span></div></a><a class="proj-card" href="p15.html"><figure><img src="assets/articles/a28/img_02.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><div class="proj-card-body"><div class="proj-meta">2026.8.29 / 8.30</div><h3>当代表演《是的，我在发酵》</h3><p>千灯湖青年戏剧节，以舞蹈、影像和装置展开对发酵的讨论</p><span class="more">进入项目 →</span></div></a><a class="proj-card" href="p16.html"><figure><img src="assets/articles/a31/img_01.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><div class="proj-card-body"><div class="proj-meta">2026.9.19</div><h3>「宇宙发酵指北」气候体验工作坊</h3><p>做泡菜、菌种分享、游戏、身体剧场与创意写作</p><span class="more">进入项目 →</span></div></a><a class="proj-card" href="p17.html"><figure><img src="assets/articles/a33/img_19.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><div class="proj-card-body"><div class="proj-meta">2026.10.20—25</div><h3>杭州·天目里候场社区戏剧节</h3><p>三场工作坊与一场讲座式表演《是的，我在（杭州）发酵》</p><span class="more">进入项目 →</span></div></a><a class="proj-card" href="p18.html"><figure><img src="assets/articles/a34/img_01.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><div class="proj-card-body"><div class="proj-meta">2026.11</div><h3>「异方酿」酿造计划</h3><p>第一批次：剧场；第二批次：商场——一地一批次，记录此时此地的发酵</p><span class="more">进入项目 →</span></div></a><a class="proj-card" href="p19.html"><figure><img src="assets/articles/a36/img_01.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><div class="proj-card-body"><div class="proj-meta">2026.12.6</div><h3>地胆社采访回顾</h3><p>《如果有一天，我开始发酸｜2026地胆创作回顾03》</p><span class="more">进入项目 →</span></div></a></div></div><div class="related"><h3>相关主线</h3><ul><li><a href="line-5.html">主线五 · 玩乐作为方法</a></li><li><a href="line-1.html">主线一 · 沙头：成为沙头村民的79天</a></li><li><a href="index.html">返回首页 · 全部主线</a></li></ul></div></main><footer><span>咩都有小组 · Omni-here Art Group · 作品集（中文审看稿）</span><span><a href="admin.html" style="color:inherit;text-decoration:underline">后台编辑</a> · 基于公众号推文整理 · 2023—2026</span></footer><script>
+document.addEventListener('click',function(e){
+ var im=e.target.closest('main figure img'); if(!im) return;
+ var box=document.createElement('div');
+ box.style.cssText='position:fixed;inset:0;background:rgba(18,16,14,.9);z-index:99;display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out';
+ var big=document.createElement('img'); big.src=im.src;
+ big.style.cssText='max-width:96%;max-height:94%;object-fit:contain;border-radius:4px';
+ box.appendChild(big); box.onclick=function(){document.body.removeChild(box)};
+ document.body.appendChild(box);
+});
+</script></body></html>

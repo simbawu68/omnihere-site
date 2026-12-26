@@ -1,0 +1,39 @@
+{
+ "id": "a07",
+ "url": "https://mp.weixin.qq.com/s/O1gnfMpU4lJNoiqauEm5_Q",
+ "user_title": "和咩都有一起，在沙头迎新春！",
+ "user_date": "2025.1.15",
+ "title": "和咩都有一起，在沙头迎新春！",
+ "publish_time": "",
+ "nickname": "",
+ "desc": "",
+ "vids": [
+  ").concat(opt.vid, "
+ ],
+ "video_extra": [],
+ "items": [
+  {
+   "type": "text",
+   "text": "🙌咩都有沙头版画工作坊招募啦‼️\n 《我在沙头迎新春——年历版画主题工作坊》\n⏰活动时间：\n2025年1 月 15 日 14：30-16:00\n🌟地点：佛山顺德均安沙头博斋书屋（社区卫生服务站附近）\n🧑‍🎨招募人数：限 12人，7 岁以上的孩子、成年人、长者均可参加\n🔴工作坊介绍：\n作为沙头社区的一份子， 想必许多与社区相关的记忆藏在脑海深处！\n这次咩都有小组发起的工作坊将带领大家一同分享彼此记忆中沙头。我们将以吹塑版画的形式作为载体，在新春到来之际将社区记忆与新春元素结合起来，共迎2025 年的到来！版画工作坊的最终成品是一份独一无二的创意年历，一起报名参与吧！\n[福][福][福]"
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/rS2FBElfugjDWoUr2OINia6tof04D7KdgIVUlTlws8Fjh8TerZSsuOFtnmia6PdiaypO2wlZVnicc6Zf3nXiaFX6xZA/0?wx_fmt=jpeg",
+   "alt": "",
+   "local": "assets/articles/a07/img_01.jpg",
+   "bytes": 98673
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/rS2FBElfugjDWoUr2OINia6tof04D7KdgW0PDslrWbaiaPRPSdia6EUhFA9AVEB8nMOv3EjFwQibggTicIT4iauLKJMg/0?wx_fmt=jpeg&amp;from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a07/img_02.jpg",
+   "bytes": 221433
+  }
+ ],
+ "image_count": 2,
+ "text_length": 295,
+ "item_show_type": "8",
+ "signature": "咩都有小组（Omni-here Art Group）是2023年12月于广州组建起的独立艺术团体，成员来自视觉艺术、舞蹈编导等领域。研究辐射大湾区周边，日常在一种地方视角下探索时代变迁中社区/共同体的生成方式以及个人世界观的相遇与碰撞。",
+ "source": "cgiDataNew"
+}

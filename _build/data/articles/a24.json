@@ -1,0 +1,63 @@
+{
+ "id": "a24",
+ "url": "https://mp.weixin.qq.com/s/ekyS_0--iFqqfIUh8xC8nw",
+ "user_title": "咩都有2026创作计划正式发酵！",
+ "user_date": "2026.3.25",
+ "title": "咩都有2026创作计划正式发酵！",
+ "publish_time": "",
+ "nickname": "",
+ "desc": "",
+ "vids": [
+  ").concat(opt.vid, "
+ ],
+ "video_extra": [
+  "eoChannelRation"
+ ],
+ "items": [
+  {
+   "type": "text",
+   "text": "呼吸，膨胀，异变\n行动堆积在在密封的时间里\n是的，我在发酵。\n看完呼啸山庄的我们\n即刻上演和美味腊肉的爱欲癫狂！\n*咩都有2026新作《是的，我在发酵》首支预告，腊条x煎锅震撼出演"
+  },
+  {
+   "type": "img",
+   "src": "http://mmbiz.qpic.cn/mmbiz_jpg/bVVbticibVtUDBtW7hKS0TXjKmRQFqbwPnKfeWAeSf9piacz8NvBYK2Zfl2xVyibX0OicuVWcMsq15YR9yYibEBcYpdJicpNBUnmhzRSzMIxglndT4/0?wx_fmt=jpeg",
+   "alt": "",
+   "local": "assets/articles/a24/img_01.jpg",
+   "bytes": 196330
+  }
+ ],
+ "image_count": 1,
+ "text_length": 90,
+ "item_show_type": "5",
+ "signature": "咩都有小组（Omni-here Art Group）是2023年12月于广州组建起的独立艺术团体，成员来自视觉艺术、舞蹈编导等领域。研究辐射大湾区周边，日常在一种地方视角下探索时代变迁中社区/共同体的生成方式以及个人世界观的相遇与碰撞。",
+ "source": "cgiDataNew",
+ "videos": {
+  "mp4": [
+   {
+    "url": "https://mpvideo.qpic.cn/0bc3qibccaacxyangrgby5uvfawdegbaeiia.f10002.mp4?dis_k=d8173508d0ef00125332cc6a41bcf0b5&dis_t=1798272244&play_scene=10120&auth_info=Mdfkt8VvClsVrLW3hnx0cjdNaWkSZRpTeDpOUkpzcz8OMxkRYgp7PjtFHjdhRWxmNkppJiMcQkorZBoDX3FqNQ==&auth_key=c2d7f4c1934ada5b82a2504f6e790861",
+    "local": "assets/videos/a24_v01.mp4",
+    "size": 13577912,
+    "error": null
+   },
+   {
+    "url": "https://mpvideo.qpic.cn/0bc3qibccaacxyangrgby5uvfawdegbaeiia.f10004.mp4?dis_k=7a1685b11336c187e6c163a9c279b4fb&dis_t=1798272244&play_scene=10120&auth_info=ZIusiO1vXwERqLHg1SV0czxNO2BHZkwDKztHVxp2IzxbY05JNQkuZD9BGmAyHGxnPUo7L3YfFBp4ZRMGD3Q6Ng==&auth_key=9e440a10583092a7d888b5fbc9bf652c",
+    "local": "assets/videos/a24_v02.mp4",
+    "size": 3941761,
+    "error": null
+   },
+   {
+    "url": "https://mpvideo.qpic.cn/0bc3qibccaacxyangrgby5uvfawdegbaeiia.f10102.mp4?dis_k=dc3009d6d90e5d68f834ba4f4e9d26ed&dis_t=1798272244&play_scene=10120&auth_info=MOSLwYg7UVxBqrLmhid2dTRBPWcSbE9QfW5JWBl4czkPMRsWYl4gOW9DGWZhHm5hNUY9KCMVF0kuMB0JDHpqMw==&auth_key=cfe39aa20bbe414910141f4bed7ba9f4",
+    "local": "assets/videos/a24_v03.mp4",
+    "size": 5431323,
+    "error": null
+   },
+   {
+    "url": "https://mpvideo.qpic.cn/0bc3qibccaacxyangrgby5uvfawdegbaeiia.f10104.mp4?dis_k=004ef9d6b685baa6f92e7f8f31bd60e4&dis_t=1798272244&play_scene=10120&auth_info=C667iyZZWheq5+fWdHVxYR5gNUA3SQ19aB4BSSZ5PwhnSUgwCCg/OUNMZzFNbWVgGWB6cU4RFC42SlBcJGA1&auth_key=0ca19d211b0b9f9cacfa8a81a1e2941d",
+    "local": "assets/videos/a24_v04.mp4",
+    "size": 1608684,
+    "error": null
+   }
+  ],
+  "channels": []
+ }
+}

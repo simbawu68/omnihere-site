@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Workshop Vol.01「摸一条鱼」 · 咩都有小组作品集</title><style>
+:root{--paper:#f8f6f0;--card:#fffdf9;--ink:#211e1a;--muted:#6b655c;--line:#e6e0d5;
+--red:#c5452c;--red-soft:#faeae5;--teal:#1b767c;--teal-soft:#e5f2f1;--max:960px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+font:16px/1.9 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,video{max-width:100%;display:block}
+header{position:sticky;top:0;z-index:20;background:rgba(248,246,240,.94);backdrop-filter:blur(8px);
+border-bottom:1px solid var(--line)}
+.nav{max-width:var(--max);margin:0 auto;padding:0 26px;height:62px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:baseline;gap:10px;font-weight:700;font-size:19px;letter-spacing:.04em}
+.brand small{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.08em}
+.nav-links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+main{max-width:var(--max);margin:0 auto;padding:38px 26px 90px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:26px}
+.crumb a:hover{color:var(--red)}
+.kicker{display:inline-block;font-size:12px;letter-spacing:.12em;color:var(--red);font-weight:700;
+background:var(--red-soft);padding:4px 12px;border-radius:99px;margin-bottom:14px}
+.kicker.teal{color:var(--teal);background:var(--teal-soft)}
+h1{font-size:38px;line-height:1.32;margin:0 0 14px;letter-spacing:-.02em;font-weight:750}
+h2{font-size:23px;line-height:1.45;margin:44px 0 14px;padding-left:14px;border-left:4px solid var(--red)}
+h3{font-size:18px;margin:0 0 6px;line-height:1.45}
+.lead{font-size:18px;line-height:1.85;color:#3d3831;margin:0 0 24px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted);
+border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:22px 0 30px}
+.meta b{color:var(--ink);font-weight:600}
+.hero{margin:0 0 34px;border-radius:12px;overflow:hidden;background:#eee9df;box-shadow:0 12px 36px rgba(45,35,20,.08)}
+.hero img{width:100%;max-height:640px;object-fit:cover}
+figure{margin:26px 0}
+figure img{border-radius:8px;background:#eee9df;width:100%}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:center;line-height:1.6}
+.gallery{display:grid;gap:14px;margin:26px 0}
+.gallery.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gallery.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gallery figure{margin:0}
+.fig-note{font-size:13px;color:var(--muted);text-align:center;margin:-12px 0 26px}
+.wide{grid-column:1/-1}
+blockquote{margin:28px 0;padding:18px 24px;background:var(--card);border-left:4px solid var(--teal);
+border-radius:0 8px 8px 0;color:#3d3831;font-size:15.5px}
+blockquote cite{display:block;text-align:right;font-size:13px;color:var(--muted);font-style:normal;margin-top:8px}
+.video{margin:30px 0}
+.video video{width:100%;border-radius:8px;background:#1b1a18}
+.video.placeholder .ph-inner{aspect-ratio:16/9;border:1px dashed #c9c0b1;border-radius:8px;
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);background:#f2eee6}
+.ph-icon{font-size:26px;color:var(--red)}
+.video.placeholder small{font-size:12px}
+.proj-list{display:grid;gap:16px;margin:26px 0}
+.proj-card{display:grid;grid-template-columns:210px 1fr;background:var(--card);
+border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}
+.proj-card:hover{transform:translateY(-2px);border-color:#d8b5a8;box-shadow:0 10px 26px rgba(45,35,20,.07)}
+.proj-card figure{margin:0;height:100%}
+.proj-card img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.proj-card-body{padding:16px 20px}
+.proj-meta{font-size:12px;color:var(--muted);letter-spacing:.04em;margin-bottom:4px}
+.proj-card p{font-size:14px;color:var(--muted);margin:6px 0 10px;line-height:1.7}
+.more{font-size:13px;color:var(--red);font-weight:600}
+.line-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:26px 0}
+.line-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}
+.line-card:hover{transform:translateY(-2px);border-color:#d8b5a8;box-shadow:0 10px 26px rgba(45,35,20,.07)}
+.line-card figure{margin:0;height:190px;overflow:hidden}
+.line-card img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.line-card-body{padding:16px 20px}
+.line-card .num{font-size:12px;color:var(--red);font-weight:700;letter-spacing:.1em}
+.line-card p{font-size:14px;color:var(--muted);margin:6px 0 0}
+.related{margin:48px 0 0;padding:22px 24px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.related h3{margin:0 0 10px;font-size:15px;color:var(--muted)}
+.related ul{margin:0;padding-left:20px;font-size:14px}
+.related li{margin:4px 0}
+.related a{color:var(--teal)}
+.related a:hover{text-decoration:underline}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:26px;font-size:14px}
+.pager a{color:var(--red);font-weight:600}
+.members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}
+.member{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.member .top{display:flex;gap:16px;align-items:flex-start}
+.member .portrait{width:86px;height:86px;flex:none;border-radius:8px;overflow:hidden;background:#eee9df}
+.member .portrait img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.member h3{margin:0 0 2px;font-size:19px}
+.member .role{font-size:12px;color:var(--red);font-weight:600;line-height:1.5}
+.member p{font-size:14px;margin:10px 0 0;line-height:1.8}
+.member .nick{font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin-top:12px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+border-radius:10px;overflow:hidden;font-size:14px;margin:18px 0}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f0ebe0;font-weight:600;width:110px;white-space:nowrap}
+td ul{margin:0;padding-left:18px}
+td li{margin:6px 0;line-height:1.75}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:26px 0 10px;font-size:13px;color:var(--muted);
+display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.note{font-size:13px;color:var(--muted)}
+.src{font-size:12.5px;color:var(--muted);margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
+.src a{color:var(--teal)}
+@media(max-width:720px){
+ h1{font-size:29px}.nav-links{gap:14px}.line-list,.members,.gallery.pair,.gallery.trio{grid-template-columns:1fr}
+ .proj-card{grid-template-columns:1fr}.proj-card figure{height:190px}
+ .brand small{display:none}
+}
+</style></head><body><header><div class="nav"><a class="brand" href="index.html">咩都有 <small>OMNI-HERE ART GROUP</small></a><nav class="nav-links"><a href="index.html" id="nav-home">首页</a><a href="line-1.html" id="nav-works" class="on">作品主线</a><a href="about.html" id="nav-about">成员与简历</a></nav></div></header><main><div class="crumb"><a href="index.html">首页</a> / <a href="line-2.html">主线二 · 左滩：水面之下</a> / Workshop Vol.01「摸一条鱼」</div><div class="kicker">具体项目 · P07</div><p>「2025年5月5日，咩都有小组在二高表演·南方舞馆发起了左滩驻地期间的第一次公开工作坊。既然是咩都有的工作坊，那必然要做到『乜都有』（什么都有）！我们为这次工作坊起名叫『摸一条鱼』。」</p><div class="meta"><span><b>时间</b> 2025.5.5 14:00—17:00</span><span><b>地点</b> 二高表演·南方舞馆（左滩村3500书屋）以及西江边</span><span><b>概念及延伸</b> 左滩计划Creative LAB 2024</span></div><div class="hero"><figure><img src="assets/articles/a09/img_02.jpg" loading="lazy" alt="「摸一条鱼」工作坊海报"><figcaption>「摸一条鱼」工作坊海报</figcaption></figure></div><h2>01 / 什么是「摸鱼」</h2><p>「『摸鱼』源于成语浑水摸鱼，指把水搅混然后趁机捞取好处，在当下的中文互联网中被引申为在压力中暂时抽离，即时抓住一段不稳定的休闲机会。我们则用『摸鱼』来指代在驻地期间以轻松的方式主动从含混记忆与错位交织的事件印象中捕获叙事空间的行为。」</p><p>「左滩村伴水而建，居住在水边的人和水中生物/水本身有一种已成为习惯的相处方式——在日常生活中理解水的逻辑、顺应水的脾气。水能给予，也能掠夺。平静的水面藏着许多暗流，江边的居民把一楼的空间空置起来，留给在未来某一天可能突然到来的洪水。」</p><p>「而咩都有和驻地地方的相处方式也是一种近乎摸鱼的策略——减弱自己的功利性，真正生活在地方的日常当中。Move with the flow, then fish in muddy water, no matter what we will get.」</p><div class="gallery pair"><figure><img src="assets/articles/a09/img_04.png" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a09/img_06.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">江边一楼留给洪水空置的空间、最近在六点起床划龙舟的咩都有</p><h2>02 / 工作坊的四个环节</h2><p><strong>a. 江边游荡</strong>｜「在旧蚕房集合起来，以贴在身上的蚊子为令！」走出去，伴着或真或假的故事游荡在西江边；「闭上眼睛，在浮台的起伏中穿过有鱼腥味的浮筒和渔网」，看一看渔船、摸一摸鱼箱，寻觅散落江边的水族馆碎片，「紧握文革时期发电站混凝土扶手的粗粝表面，在手心留下印记」，「轻轻迈下九十年代大洪水水平面的刻痕」。</p><div class="gallery pair"><figure><img src="assets/articles/a09/img_22.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a09/img_23.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a09/img_33.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a09/img_35.png" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">江边游荡、浮台、混凝土扶手与大洪水刻痕</p><p><strong>b. 肢体觉知</strong>｜「行走到筋疲力尽之时，回到室内，大家一同躺倒在黑色地胶上……让自己暂时成为一半扎在水流和淤泥里、一半暴露在空气中的，恒常不变的石头。想象它的日常和它的视角。」渐渐从凝固中苏醒，「从微小的肢体位移开始，立起身，成为一只横行的螃蟹」；两位参与者套上鱼尾，成为「心怀不甘的鱼生用鱼」。</p><div class="gallery pair"><figure><img src="assets/articles/a09/img_36.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a09/img_39.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">躺倒在黑色地胶上、套上鱼尾的参与者</p><p><strong>c. 共同写作</strong>｜大家将沿着江行走过程中关注到的物以八个名词的形式记录，并把觉察的明晰程度量化为百分比，「大家根据每个人摸到的这八条『鱼』共同写作着十个故事」。「在故事中，苍蝇围着羊的尸体跳起《春之祭》、村委会开会决议是否要将有着悲悯眼神的大鲶鱼做成鱼生、因粉色肤色不受待见的螃蟹努力打洞为自己的未来做着打算……」</p><p><strong>d. 拼马赛克</strong>｜「随时间的流变，我们对于物和事件的『感知』也早已不同于初始的印象——这就像一种在水下的观看。」「马赛克小瓷砖常见于顺德的居民建筑，塑造着乡村的视觉景观。」大家借助马赛克工艺将游荡中捕获的并不过分清晰的元素拼贴出来，「做出像素可视的转化」。</p><div class="gallery pair"><figure><img src="assets/articles/a09/img_43.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a09/img_55.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a09/img_65.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a09/img_71.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">记录卡片、共同写作的故事、马赛克拼贴现场</p><figure class="video"><video controls preload="metadata" playsinline src="assets/videos/a09_v01.mp4"></video><figcaption>彩蛋：工作坊参与者马赛克作品做成的动态海报</figcaption></figure><h2>03 / 尾声</h2><p>「在水的包裹中，大家摸出了自己的那一条鱼——用文字和像素图像讲出了自己对江的体悟和想象。这种想象的内容本身固然精彩，但更为关键的是进行着这些想象的人。」</p><p>「在咩都有小组进行艺术驻地的工作中，我们持续进行着口述史的收集，关注宏大历史下具体的个人。在这个过程中我们时常意识到，故事是怎样的这个问题似乎可以暂且搁置，讲述故事的人及他们真实的生活远走在这些故事之前。」</p><div class="gallery pair"><figure><img src="assets/articles/a09/img_77.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">工作坊大合照</p><p><span class="note">本次工作坊概念及延伸来自「左滩计划Creative LAB 2024」；感谢「二高表演·南方舞馆·和地在创」对小组驻地提供的支持。</span></p><div class="related"><h3>相关项目与主线</h3><ul><li><a href="line-2.html">主线二 · 左滩：水面之下</a></li><li><a href="p06.html">p06.html</a></li><li><a href="p08.html">p08.html</a></li><li><a href="p09.html">p09.html</a></li><li><a href="line-2.html">主线 2</a></li></ul></div><div class="src">原文出处：<a href="https://mp.weixin.qq.com/s/EkytJ4A1Z95P9rcejk8kVQ" target="_blank">https://mp.weixin.qq.com/s/EkytJ4A1Z95P9rcejk8kVQ</a> · <a href="https://mp.weixin.qq.com/s/DpASkVRMc8r1Vy3Ioq1njQ" target="_blank">https://mp.weixin.qq.com/s/DpASkVRMc8r1Vy3Ioq1njQ</a></div></main><footer><span>咩都有小组 · Omni-here Art Group · 作品集（中文审看稿）</span><span><a href="admin.html" style="color:inherit;text-decoration:underline">后台编辑</a> · 基于公众号推文整理 · 2023—2026</span></footer><script>
+document.addEventListener('click',function(e){
+ var im=e.target.closest('main figure img'); if(!im) return;
+ var box=document.createElement('div');
+ box.style.cssText='position:fixed;inset:0;background:rgba(18,16,14,.9);z-index:99;display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out';
+ var big=document.createElement('img'); big.src=im.src;
+ big.style.cssText='max-width:96%;max-height:94%;object-fit:contain;border-radius:4px';
+ box.appendChild(big); box.onclick=function(){document.body.removeChild(box)};
+ document.body.appendChild(box);
+});
+</script></body></html>

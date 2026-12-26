@@ -1,0 +1,39 @@
+{
+ "id": "a10",
+ "url": "https://mp.weixin.qq.com/s/IIBKBwnNHidjNYCIUBehcA",
+ "user_title": "广州美术学院分享：身体参与与日常玩乐——咩都有小组的驻地工作方法分享",
+ "user_date": "2025.5.21",
+ "title": "广州美术学院分享：身体参与与日常玩乐——咩都有小组的驻地工作方法分享",
+ "publish_time": "",
+ "nickname": "",
+ "desc": "",
+ "vids": [
+  ").concat(opt.vid, "
+ ],
+ "video_extra": [],
+ "items": [
+  {
+   "type": "text",
+   "text": "明天早上8:45-11:45，我们会在广美大学城校区D栋3楼报告厅做一个分享会，现场还会有身体实践的工作坊，欢迎大家穿着舒适的衣服来找我们玩🥳"
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/rS2FBElfugg8N6knPYUnBv4dwRozaDics5iaK3vlroPVVLB76saWojDs7zhkyEqcDgUAgFbjvq0gnVqYeG30agIQ/0?wx_fmt=jpeg",
+   "alt": "",
+   "local": "assets/articles/a10/img_01.jpg",
+   "bytes": 71129
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/rS2FBElfugg8N6knPYUnBv4dwRozaDics4v72ibpMg3guYHnbPeJkOLpMCe2BoKOAbYj7Y4l6TLhVZu9JZYvFgWA/0?wx_fmt=jpeg&amp;from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a10/img_02.jpg",
+   "bytes": 445980
+  }
+ ],
+ "image_count": 2,
+ "text_length": 71,
+ "item_show_type": "8",
+ "signature": "咩都有小组（Omni-here Art Group）是2023年12月于广州组建起的独立艺术团体，成员来自视觉艺术、舞蹈编导等领域。研究辐射大湾区周边，日常在一种地方视角下探索时代变迁中社区/共同体的生成方式以及个人世界观的相遇与碰撞。",
+ "source": "cgiDataNew"
+}

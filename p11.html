@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>「左邻右里印张画」版画聚会 · 咩都有小组作品集</title><style>
+:root{--paper:#f8f6f0;--card:#fffdf9;--ink:#211e1a;--muted:#6b655c;--line:#e6e0d5;
+--red:#c5452c;--red-soft:#faeae5;--teal:#1b767c;--teal-soft:#e5f2f1;--max:960px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+font:16px/1.9 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,video{max-width:100%;display:block}
+header{position:sticky;top:0;z-index:20;background:rgba(248,246,240,.94);backdrop-filter:blur(8px);
+border-bottom:1px solid var(--line)}
+.nav{max-width:var(--max);margin:0 auto;padding:0 26px;height:62px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:baseline;gap:10px;font-weight:700;font-size:19px;letter-spacing:.04em}
+.brand small{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.08em}
+.nav-links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+.nav-links a:hover,.nav-links a.on{color:var(--red)}
+main{max-width:var(--max);margin:0 auto;padding:38px 26px 90px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:26px}
+.crumb a:hover{color:var(--red)}
+.kicker{display:inline-block;font-size:12px;letter-spacing:.12em;color:var(--red);font-weight:700;
+background:var(--red-soft);padding:4px 12px;border-radius:99px;margin-bottom:14px}
+.kicker.teal{color:var(--teal);background:var(--teal-soft)}
+h1{font-size:38px;line-height:1.32;margin:0 0 14px;letter-spacing:-.02em;font-weight:750}
+h2{font-size:23px;line-height:1.45;margin:44px 0 14px;padding-left:14px;border-left:4px solid var(--red)}
+h3{font-size:18px;margin:0 0 6px;line-height:1.45}
+.lead{font-size:18px;line-height:1.85;color:#3d3831;margin:0 0 24px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted);
+border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:22px 0 30px}
+.meta b{color:var(--ink);font-weight:600}
+.hero{margin:0 0 34px;border-radius:12px;overflow:hidden;background:#eee9df;box-shadow:0 12px 36px rgba(45,35,20,.08)}
+.hero img{width:100%;max-height:640px;object-fit:cover}
+figure{margin:26px 0}
+figure img{border-radius:8px;background:#eee9df;width:100%}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:center;line-height:1.6}
+.gallery{display:grid;gap:14px;margin:26px 0}
+.gallery.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gallery.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gallery figure{margin:0}
+.fig-note{font-size:13px;color:var(--muted);text-align:center;margin:-12px 0 26px}
+.wide{grid-column:1/-1}
+blockquote{margin:28px 0;padding:18px 24px;background:var(--card);border-left:4px solid var(--teal);
+border-radius:0 8px 8px 0;color:#3d3831;font-size:15.5px}
+blockquote cite{display:block;text-align:right;font-size:13px;color:var(--muted);font-style:normal;margin-top:8px}
+.video{margin:30px 0}
+.video video{width:100%;border-radius:8px;background:#1b1a18}
+.video.placeholder .ph-inner{aspect-ratio:16/9;border:1px dashed #c9c0b1;border-radius:8px;
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);background:#f2eee6}
+.ph-icon{font-size:26px;color:var(--red)}
+.video.placeholder small{font-size:12px}
+.proj-list{display:grid;gap:16px;margin:26px 0}
+.proj-card{display:grid;grid-template-columns:210px 1fr;background:var(--card);
+border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}
+.proj-card:hover{transform:translateY(-2px);border-color:#d8b5a8;box-shadow:0 10px 26px rgba(45,35,20,.07)}
+.proj-card figure{margin:0;height:100%}
+.proj-card img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.proj-card-body{padding:16px 20px}
+.proj-meta{font-size:12px;color:var(--muted);letter-spacing:.04em;margin-bottom:4px}
+.proj-card p{font-size:14px;color:var(--muted);margin:6px 0 10px;line-height:1.7}
+.more{font-size:13px;color:var(--red);font-weight:600}
+.line-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:26px 0}
+.line-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}
+.line-card:hover{transform:translateY(-2px);border-color:#d8b5a8;box-shadow:0 10px 26px rgba(45,35,20,.07)}
+.line-card figure{margin:0;height:190px;overflow:hidden}
+.line-card img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.line-card-body{padding:16px 20px}
+.line-card .num{font-size:12px;color:var(--red);font-weight:700;letter-spacing:.1em}
+.line-card p{font-size:14px;color:var(--muted);margin:6px 0 0}
+.related{margin:48px 0 0;padding:22px 24px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.related h3{margin:0 0 10px;font-size:15px;color:var(--muted)}
+.related ul{margin:0;padding-left:20px;font-size:14px}
+.related li{margin:4px 0}
+.related a{color:var(--teal)}
+.related a:hover{text-decoration:underline}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:26px;font-size:14px}
+.pager a{color:var(--red);font-weight:600}
+.members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}
+.member{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.member .top{display:flex;gap:16px;align-items:flex-start}
+.member .portrait{width:86px;height:86px;flex:none;border-radius:8px;overflow:hidden;background:#eee9df}
+.member .portrait img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.member h3{margin:0 0 2px;font-size:19px}
+.member .role{font-size:12px;color:var(--red);font-weight:600;line-height:1.5}
+.member p{font-size:14px;margin:10px 0 0;line-height:1.8}
+.member .nick{font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin-top:12px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+border-radius:10px;overflow:hidden;font-size:14px;margin:18px 0}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f0ebe0;font-weight:600;width:110px;white-space:nowrap}
+td ul{margin:0;padding-left:18px}
+td li{margin:6px 0;line-height:1.75}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:26px 0 10px;font-size:13px;color:var(--muted);
+display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.note{font-size:13px;color:var(--muted)}
+.src{font-size:12.5px;color:var(--muted);margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
+.src a{color:var(--teal)}
+@media(max-width:720px){
+ h1{font-size:29px}.nav-links{gap:14px}.line-list,.members,.gallery.pair,.gallery.trio{grid-template-columns:1fr}
+ .proj-card{grid-template-columns:1fr}.proj-card figure{height:190px}
+ .brand small{display:none}
+}
+</style></head><body><header><div class="nav"><a class="brand" href="index.html">咩都有 <small>OMNI-HERE ART GROUP</small></a><nav class="nav-links"><a href="index.html" id="nav-home">首页</a><a href="line-1.html" id="nav-works" class="on">作品主线</a><a href="about.html" id="nav-about">成员与简历</a></nav></div></header><main><div class="crumb"><a href="index.html">首页</a> / <a href="line-3.html">主线三 · 新美安：垂直村落的邻里印画</a> / 「左邻右里印张画」版画聚会</div><div class="kicker">具体项目 · P11</div><p>「放假不想出門人擠人？不如上樓和我們一起印印版畫、聊聊天！」2025 年 10 月 2 日，新美安驻地的第一场公共活动。</p><div class="meta"><span><b>时间</b> 2025.10.2 14:00—17:00</span><span><b>地点</b> 澳門黑沙環新美安大廈二期6BE</span><span><b>背景</b> 「艺文薈澳：澳门国际艺术双年展2025」公共艺术板块《新美安社区共创与互助计划》</span></div><div class="hero"><figure><img src="assets/articles/a19/img_03.jpg" loading="lazy" alt="「左鄰右里印張畫」活动海报"><figcaption>「左鄰右里印張畫」活动海报</figcaption></figure></div><h2>01 / 我们为什么在这里</h2><p>「不同于小組以往在佛山順德村落裡近乎熟人社會的駐地背景，新美安——一棟有幾十年歷史的樓宇，像一座垂直的村落。從馬路邊狹小的開口進入這個四方筒形建築，彷彿進入了圍繞中庭天井和半開放走廊構造起的另一個生態環。這裡居住著本地老居民、來自各國的勞工，人口密集，故事也密集。」</p><p>「它面臨著許多老舊社區共同的難題：樓道沉默，公共空間缺席，鄰居之間可能住了十幾年還是陌生人。」但「我們在新美安看到的更有無限潛力」：能不能「通過一些不那麼沉重的方式，讓『鄰里』這個詞重新變得溫暖和具體」？</p><div class="gallery trio"><figure><img src="assets/articles/a19/img_06.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a19/img_09.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a19/img_10.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">婷欣在新美安走廊漫步、咩都有在临时业主会办公室、与居民红姐聚会聊天</p><h2>02 / 为什么是「左邻右里印张画」</h2><p>「版畫對我們來說，是這次邀請大家前來輕鬆聚會的一個完美的媒介。它簡單，上手快，在有極強複製性、傳播性的同時也保留著一種手工的溫情。一滾一壓之間，印痕就留在了紙面上，就像我們期待的一次握手、一次對視、一個擁抱、一個相互的微笑，印刻在記憶之中。」</p><p>「這場活動絕不是一堂藝術課，而是我們和大家的一次『共同玩樂』。我們想為大家提供一個理由走上樓，見見面，在協作和閒聊中自然而然地認識彼此。印出來的畫，可以送給鄰居當作一份獨特的見面禮，也可以是自己參與構建社區記憶的一個紀念。」</p><h2>03 / 为什么在 10 月 2 号</h2><p>「我們選擇在10月2日舉辦活動，有一個特別的原因：10月3日，新美安將召開關係重大的業主會大會。」「只有業主會成功成立，澳門政府才能名正言順地介入並啟動對樓宇的評估與修繕工作。這切實關乎每一位住戶的居住安全與生活品質。」</p><p>「因此，我們的版畫活動也可以看作一次業主大會前的鄰里熱身……希望這份由鄰里協作產生的暖意與共識，能為第二天業主會的順利舉行積攢一份小小的、美好的能量。」</p><h2>04 / 一次社区行动的温和前奏</h2><p>「接下來，我們希望通過口述史收集、身體工作坊、社區檔案梳理、視覺媒介創作等方式，繼續深入新美安的故事……共同書寫屬於新美安的『微觀民族誌』。」</p><blockquote>「我們相信，藝術不是高高在上的，它就在一起喝茶、一起勞作、一起印張畫的日常裡，是一種對人與人間的共同情感發起喚起作用的中介。在共同玩樂中，我們互相成為彼此的『野生家人』。」</blockquote><div class="gallery trio"><figure><img src="assets/articles/a20/img_01.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a20/img_03.jpg" loading="lazy" alt="咩都有小组项目图片"></figure><figure><img src="assets/articles/a20/img_05.jpg" loading="lazy" alt="咩都有小组项目图片"></figure></div><p class="fig-note">活动招募海报与现场</p><p><span class="note">背景：《新美安社區共創與互助計劃》發起人何志森，總策展人馮博一，聯合策展人劉鋼、吳蔚，主辦機構澳門特別行政區政府文化局。</span></p><div class="related"><h3>相关项目与主线</h3><ul><li><a href="line-3.html">主线三 · 新美安：垂直村落的邻里印画</a></li><li><a href="p12.html">p12.html</a></li><li><a href="line-3.html">主线 3</a></li><li><a href="line-1.html">主线 1</a></li></ul></div><div class="src">原文出处：<a href="https://mp.weixin.qq.com/s/eHybeerQKxtA28mP6FbFaw" target="_blank">https://mp.weixin.qq.com/s/eHybeerQKxtA28mP6FbFaw</a> · <a href="https://mp.weixin.qq.com/s/OA8c1gsA7OpqM2vCgml2nA" target="_blank">https://mp.weixin.qq.com/s/OA8c1gsA7OpqM2vCgml2nA</a></div></main><footer><span>咩都有小组 · Omni-here Art Group · 作品集（中文审看稿）</span><span><a href="admin.html" style="color:inherit;text-decoration:underline">后台编辑</a> · 基于公众号推文整理 · 2023—2026</span></footer><script>
+document.addEventListener('click',function(e){
+ var im=e.target.closest('main figure img'); if(!im) return;
+ var box=document.createElement('div');
+ box.style.cssText='position:fixed;inset:0;background:rgba(18,16,14,.9);z-index:99;display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out';
+ var big=document.createElement('img'); big.src=im.src;
+ big.style.cssText='max-width:96%;max-height:94%;object-fit:contain;border-radius:4px';
+ box.appendChild(big); box.onclick=function(){document.body.removeChild(box)};
+ document.body.appendChild(box);
+});
+</script></body></html>

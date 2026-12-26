@@ -1,0 +1,95 @@
+{
+ "id": "a14",
+ "url": "https://mp.weixin.qq.com/s/W3FhlG95kdPRdftou3iX5w",
+ "user_title": "预告 ｜ 明天在美术馆的一场对谈沙龙🌟🔥",
+ "user_date": "2025.8.2",
+ "title": "预告 ｜ 明天在美术馆的一场对谈沙龙🌟🔥",
+ "publish_time": "",
+ "nickname": "",
+ "desc": "",
+ "vids": [
+  ").concat(opt.vid, "
+ ],
+ "video_extra": [],
+ "items": [
+  {
+   "type": "text",
+   "text": "8月3日下午3点 我们会在广州美术学院美术馆（昌岗）参与一次展览现场的对谈沙龙，和来自各地的朋友们一起以当下的艺术小组实践回应一八艺社的集体经验\n 🔴一八艺社✖️🔴搭台DAPTOI✖️🔴咩都有小组（Omni-here Art Group）✖️🔴园丁公寓✖️🔴“艺起跃升”城乡融合美育研究小组✖️🔴“景观之下”实验艺术小组 \n期待和大家的见面，欢迎感兴趣的朋友们参与这次对话，到时见！"
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/rS2FBElfugjY9XjxymeByOcJ5yVERvAy6iab65f2dmKdBK0NZIibHTpaCPU9E6Zgew7faV6FDNoEgQXibLnWMSnibQ/0?wx_fmt=jpeg",
+   "alt": "",
+   "local": "assets/articles/a14/img_01.jpg",
+   "bytes": 86158
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/rS2FBElfugjY9XjxymeByOcJ5yVERvAyVFPzRkGy76e7Zrb6luFDGFMGJhOmka8M9O8uIWicwVX3K58TBYM7NJQ/0?wx_fmt=jpeg&amp;from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a14/img_02.jpg",
+   "bytes": 285495
+  },
+  {
+   "type": "img",
+   "src": "http://mmbiz.qpic.cn/mmbiz_jpg/rS2FBElfugjY9XjxymeByOcJ5yVERvAy7MGdTJ4ACP9gKAXsb0Gz4ichM1QuzlUafXek8q5685n2xGCKaiaYD45Q/0?wx_fmt=jpeg",
+   "alt": "",
+   "local": "assets/articles/a14/img_03.jpg",
+   "bytes": 276612
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/rS2FBElfugjY9XjxymeByOcJ5yVERvAyv98IGR2z9Z6Xvz256S5ic8EfSJksCILkTdYD4tmFTx3Mib1jbibjibUaWA/0?wx_fmt=jpeg",
+   "alt": "",
+   "local": "assets/articles/a14/img_04.jpg",
+   "bytes": 266617
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/rS2FBElfugjY9XjxymeByOcJ5yVERvAyOmKIjYGJ2ZtwGbzyPBibwxYDKGm4jmyToHt8DQiaBoSWsZOZ6QyDKfYA/0?wx_fmt=jpeg&amp;from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a14/img_05.jpg",
+   "bytes": 270110
+  },
+  {
+   "type": "img",
+   "src": "http://mmbiz.qpic.cn/mmbiz_jpg/rS2FBElfugjY9XjxymeByOcJ5yVERvAyZDoOUhM6rfl0LdDoTAfiaHyZXbwn7NForbTan4b6Du04AfRQfHVFaZQ/0?wx_fmt=jpeg",
+   "alt": "",
+   "local": "assets/articles/a14/img_06.jpg",
+   "bytes": 269341
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/rS2FBElfugjY9XjxymeByOcJ5yVERvAyDKBMpJHd5db8MicNrnAPTDPapgpWuJoLztTPOibib4NzSMCMHzZAdc2RA/0?wx_fmt=jpeg&amp;from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a14/img_07.jpg",
+   "bytes": 214323
+  },
+  {
+   "type": "img",
+   "src": "http://mmbiz.qpic.cn/mmbiz_jpg/rS2FBElfugjY9XjxymeByOcJ5yVERvAyIYNRrUjFbsm7liaWnqg78WkQnBvBYgVhib8unDODicbeNuAGbict4oiaa7w/0?wx_fmt=jpeg",
+   "alt": "",
+   "local": "assets/articles/a14/img_08.jpg",
+   "bytes": 214323
+  },
+  {
+   "type": "img",
+   "src": "https://mmbiz.qpic.cn/mmbiz_jpg/rS2FBElfugjY9XjxymeByOcJ5yVERvAy74Uib6QibRepWH8iclezkrxdCpicpffknkjy7XIApOjM508bbez96MLFFw/0?wx_fmt=jpeg&amp;from=appmsg",
+   "alt": "",
+   "local": "assets/articles/a14/img_09.jpg",
+   "bytes": 156062
+  },
+  {
+   "type": "img",
+   "src": "http://mmbiz.qpic.cn/mmbiz_jpg/rS2FBElfugjY9XjxymeByOcJ5yVERvAy9pOBGcZCic0LWnicTsojLhctLf0tthRyGFA3Q1KCKh1H2U9YO9icnicRLg/0?wx_fmt=jpeg",
+   "alt": "",
+   "local": "assets/articles/a14/img_10.jpg",
+   "bytes": 156448
+  }
+ ],
+ "image_count": 10,
+ "text_length": 191,
+ "item_show_type": "8",
+ "signature": "咩都有小组（Omni-here Art Group）是2023年12月于广州组建起的独立艺术团体，成员来自视觉艺术、舞蹈编导等领域。研究辐射大湾区周边，日常在一种地方视角下探索时代变迁中社区/共同体的生成方式以及个人世界观的相遇与碰撞。",
+ "source": "cgiDataNew"
+}

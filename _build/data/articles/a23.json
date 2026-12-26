@@ -1,0 +1,63 @@
+{
+ "id": "a23",
+ "url": "https://mp.weixin.qq.com/s/ul5UuPXQAKGOttZ-V7CnwQ",
+ "user_title": "咩都有外星人降临地球！",
+ "user_date": "2026.2.15",
+ "title": "咩都有外星人降临地球！",
+ "publish_time": "",
+ "nickname": "",
+ "desc": "",
+ "vids": [
+  ").concat(opt.vid, "
+ ],
+ "video_extra": [
+  "eoChannelRation"
+ ],
+ "items": [
+  {
+   "type": "text",
+   "text": "新年新气象，我们又添新成员啦！👽\n2026 让我们一起继续探索，一起咩都有！🧨"
+  },
+  {
+   "type": "img",
+   "src": "http://mmbiz.qpic.cn/mmbiz_jpg/bVVbticibVtUDlkwZRoCeqOvsR02a0Fc6INLhlqdojl7hHt4sfK4529wsqYUtD0SxFqPqgDEQoMEGlndjBSIfK1dv0jxLIGPXCzQMTgj4Rxyw/0?wx_fmt=jpeg",
+   "alt": "",
+   "local": "assets/articles/a23/img_01.jpg",
+   "bytes": 37635
+  }
+ ],
+ "image_count": 1,
+ "text_length": 39,
+ "item_show_type": "5",
+ "signature": "咩都有小组（Omni-here Art Group）是2023年12月于广州组建起的独立艺术团体，成员来自视觉艺术、舞蹈编导等领域。研究辐射大湾区周边，日常在一种地方视角下探索时代变迁中社区/共同体的生成方式以及个人世界观的相遇与碰撞。",
+ "source": "cgiDataNew",
+ "videos": {
+  "mp4": [
+   {
+    "url": "https://mpvideo.qpic.cn/0bc3kqabwaaaraalchertfuvavgddnkaagya.f10002.mp4?dis_k=8bb8cc0c08799b0bfa4657f0bd360677&dis_t=1798272238&play_scene=10120&auth_info=AJz//3YUf0jTmJ/dCVhyTFV1ZR8GSncuNQE0SUNiWy1sbRoSZGUaZjozHzowQGZNUnUqLn8Sbn1rVWVcQXtR&auth_key=d6129da01025bbc184ec01a5d57e05cf",
+    "local": "assets/videos/a23_v01.mp4",
+    "size": 428568,
+    "error": null
+   },
+   {
+    "url": "https://mpvideo.qpic.cn/0bc3kqabwaaaraalchertfuvavgddnkaagya.f10004.mp4?dis_k=60194277cc4fcb49386a1f50402dd28d&dis_t=1798272238&play_scene=10120&auth_info=RIb7hcJWEyxKhZzNi14KcEIGdG1MXUYmejIBZ0USOAB7ZTxERTFiSWRsN01sZxJkQwF0In0kHj8pbFU2UBAhCg==&auth_key=ed228aeee29d63982a5bafbd4ce79b1b",
+    "local": "assets/videos/a23_v02.mp4",
+    "size": 127170,
+    "error": null
+   },
+   {
+    "url": "https://mpvideo.qpic.cn/0bc3kqabwaaaraalchertfuvavgddnkaagya.f10102.mp4?dis_k=caf56cd2410fdf61249388dd34c54d49&dis_t=1798272238&play_scene=10120&auth_info=RvfZ6ooDGnIb0ZvJ2g9aJk5bITwbUUR3KTdWNUESPwR5bT1ISmNrFzU4MEk9NkIyT1whcyooHG56aQJkVBAmDg==&auth_key=5a3dc74f0673cbc1a8a215496744f6b6",
+    "local": "assets/videos/a23_v03.mp4",
+    "size": 286016,
+    "error": null
+   },
+   {
+    "url": "https://mpvideo.qpic.cn/0bc3kqabwaaaraalchertfuvavgddnkaagya.f10104.mp4?dis_k=8201fa602aa7a3e223202a3afe46d33c&dis_t=1798272238&play_scene=10120&auth_info=Fcf+rYMCECtM1M6YjQwKcUkBem9NVRR1ezVQZRBDOlEqbj1PQWBhTmI9ZRhqNRJlSAZ6IHwsTGwoawQ0BUEjWw==&auth_key=92e4e913753fa4e22fd94f3f3a59155f",
+    "local": "assets/videos/a23_v04.mp4",
+    "size": 93158,
+    "error": null
+   }
+  ],
+  "channels": []
+ }
+}
