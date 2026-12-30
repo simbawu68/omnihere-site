@@ -134,6 +134,12 @@ iframe{width:100%;height:100%;border:0;display:block}
           <button data-a="center">中</button>
           <button data-a="right">右</button>
         </div>
+        <div class="metabar" id="edit-lang-bar" style="background:#f6f3ec;align-items:center;gap:8px">
+          <span style="font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap">编辑语言：</span>
+          <button type="button" id="edit-lang-zh">中文页面</button>
+          <button type="button" id="edit-lang-en">English 页面</button>
+          <span style="font-size:12px;color:var(--muted)">（也可点左侧列表切换；预览框内链接已禁用跳转，不会串页）</span>
+        </div>
         <div class="metabar">
           <span style="font-size:12px;color:var(--muted);white-space:nowrap">正在编辑：<b id="cur-page-name"></b> · 页面标题：</span>
           <input id="doc-title" type="text">
@@ -270,6 +276,9 @@ iframe{width:100%;height:100%;border:0;display:block}
 
   var key = '';
   var currentFile = null;
+  var currentLabel = '';
+  var originalMainHtml = '';
+  var openSeq = 0;
   var currentMainHtml = '';
   var currentTitle = '';
   var originalDocHtml = '';
@@ -409,10 +418,14 @@ iframe{width:100%;height:100%;border:0;display:block}
     var gEnSec = secSorted.map(function (s) { return ['en/' + s.page, 'EN · 板块 ' + adminSecNo(s) + ' · ' + (s.title_en || s.title_zh)]; });
     var gEnP = pSorted.map(function (p) { return ['en/' + (p.page || p.id + '.html'), 'EN · ' + (p.title_en || p.title_zh) + '（' + p.id + '）']; });
     PAGES = [
-      { group: '总览', items: [['index.html', '首页 / 项目总览'], ['about.html', '成员与简历']] },
+      { group: '总览（首页与成员页 · 中英入口并列）', items: [
+        ['index.html', '首页（中文编辑）'],
+        ['en/index.html', '首页（English 编辑）'],
+        ['about.html', '成员与简历（中文编辑）'],
+        ['en/about.html', '成员与简历（English 编辑）']
+      ] },
       { group: '板块', items: gZhSec },
       { group: '项目', items: gZhP },
-      { group: '英文 EN · 总览', items: [['en/index.html', 'EN · Projects 首页'], ['en/about.html', 'EN · People & CV 成员与简历']] },
       { group: '英文 EN · 板块', items: gEnSec },
       { group: '英文 EN · 项目', items: gEnP }
     ];
@@ -898,28 +911,86 @@ iframe{width:100%;height:100%;border:0;display:block}
         b.type = 'button';
         b.className = 'page' + (currentFile === it[0] ? ' on' : '');
         b.textContent = it[1];
-        b.onclick = function () {
-          if (dirty && !confirm('当前页面有未保存的修改，切换后将丢失。确定切换吗？')) return;
-          openPage(it[0], it[1]);
-        };
+        b.onclick = function () { safeOpenPage(it[0], it[1]); };
         box.appendChild(b);
       });
     });
   }
 
+  function labelForFile(file) {
+    for (var g = 0; g < PAGES.length; g++) {
+      for (var i = 0; i < PAGES[g].items.length; i++) {
+        if (PAGES[g].items[i][0] === file) return PAGES[g].items[i][1];
+      }
+    }
+    return file;
+  }
+
+  function hasUnsavedChanges() {
+    if (dirty) return true;
+    try {
+      var m = frame.contentDocument && frame.contentDocument.querySelector('main');
+      if (m && originalDocHtml && m.innerHTML !== originalMainHtml) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  function syncEditLangBar() {
+    if (!currentFile) return;
+    var isEn = currentFile.indexOf('en/') === 0;
+    var zb = $('edit-lang-zh'), eb = $('edit-lang-en');
+    if (!zb || !eb) return;
+    zb.style.background = isEn ? '#fff' : 'var(--red)';
+    zb.style.color = isEn ? 'var(--ink)' : '#fff';
+    zb.style.fontWeight = '700';
+    zb.style.cursor = isEn ? 'pointer' : 'default';
+    eb.style.background = isEn ? 'var(--red)' : '#fff';
+    eb.style.color = isEn ? '#fff' : 'var(--ink)';
+    eb.style.fontWeight = '700';
+    eb.style.cursor = isEn ? 'default' : 'pointer';
+  }
+
+  function counterpartLangTarget(targetLang) {
+    if (!currentFile) return null;
+    var isEn = currentFile.indexOf('en/') === 0;
+    if ((targetLang === 'en' && isEn) || (targetLang === 'zh' && !isEn)) return currentFile;
+    return targetLang === 'en' ? ('en/' + currentFile) : currentFile.slice(3);
+  }
+
+  async function switchEditLang(targetLang) {
+    var target = counterpartLangTarget(targetLang);
+    if (!target) return;
+    if (target === currentFile) return;
+    await safeOpenPage(target, labelForFile(target));
+  }
+
+  async function safeOpenPage(file, label) {
+    if (!file) return;
+    if (hasUnsavedChanges()) {
+      if (!confirm('当前页面「' + (currentLabel || currentFile) + '」有未保存的修改。\n\n点「确定」放弃未保存修改并切换；\n点「取消」留在当前页（请先点下方「保存并发布」保存修改）。')) return;
+    }
+    await openPage(file, label || labelForFile(file));
+  }
+
+  $('edit-lang-zh').onclick = function () { switchEditLang('zh'); };
+  $('edit-lang-en').onclick = function () { switchEditLang('en'); };
+
   async function openPage(file, label) {
     setStatus('');
+    var seq = ++openSeq;
     try {
-      currentFile = file;
-      renderPageList();
-      syncProjSecBar();
       var htmlText = await apiRaw('contents/' + file);
+      if (seq !== openSeq) return; // superseded by a newer click
+      currentFile = file;
+      currentLabel = label || labelForFile(file);
       originalDocHtml = htmlText;
-      prepareEditor(htmlText, label);
-      syncProjSecBar();
-      $('open-live').href = file === 'index.html' ? '/' : (file === 'en/index.html' ? '/en/' : '/' + file.replace(/\.html$/, ''));
       dirty = false;
       pendingUploads = [];
+      renderPageList();
+      prepareEditor(htmlText, currentLabel);
+      syncProjSecBar();
+      syncEditLangBar();
+      $('open-live').href = file === 'index.html' ? '/' : (file === 'en/index.html' ? '/en/' : '/' + file.replace(/\.html$/, ''));
     } catch (e) {
       alert('打开页面失败：' + e.message);
     }
@@ -936,6 +1007,7 @@ iframe{width:100%;height:100%;border:0;display:block}
     $('placeholder-msg').hidden = true;
     $('editor-wrap').hidden = false;
     $('cur-page-name').textContent = label;
+    currentLabel = label;
     try {
       var initDoc = new DOMParser().parseFromString(htmlText, 'text/html');
       var initTitle = initDoc.querySelector('title');
@@ -956,8 +1028,25 @@ iframe{width:100%;height:100%;border:0;display:block}
       currentTitle = titleTag ? titleTag.textContent : '';
       $('doc-title').value = currentTitle;
       currentMainHtml = main.innerHTML;
+      originalMainHtml = main.innerHTML;
       history = [main.innerHTML];
       hi = 0;
+
+      // Block all link/form navigation inside the preview so the iframe never drifts away from currentFile.
+      idoc.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a') : null;
+        if (!a) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (a.closest('.lang-sw')) {
+          var curLang = (idoc.documentElement.getAttribute('lang') || '').toLowerCase();
+          switchEditLang(curLang.indexOf('en') === 0 ? 'zh' : 'en');
+        }
+      }, true);
+      idoc.addEventListener('auxclick', function (e) {
+        if (e.target && e.target.closest && e.target.closest('a')) { e.preventDefault(); e.stopPropagation(); }
+      }, true);
+      idoc.addEventListener('submit', function (e) { e.preventDefault(); }, true);
 
       main.addEventListener('input', function () { dirty = true; debounceSnap(); });
       idoc.addEventListener('click', function (e) {
@@ -1189,6 +1278,7 @@ iframe{width:100%;height:100%;border:0;display:block}
     if (!confirm('放弃当前未保存的所有修改并重新载入线上版本？')) return;
     prepareEditor(originalDocHtml, $('cur-page-name').textContent);
     dirty = false;
+    originalMainHtml = frame.contentDocument && frame.contentDocument.querySelector('main') ? frame.contentDocument.querySelector('main').innerHTML : originalMainHtml;
     pendingUploads = [];
     setStatus('已恢复为上次保存的版本');
   };
@@ -1201,7 +1291,34 @@ iframe{width:100%;height:100%;border:0;display:block}
     setStatus('正在提交到 GitHub…');
     try {
       var idoc = frame.contentDocument;
+      if (!idoc || !idoc.querySelector('main')) throw new Error('编辑器尚未加载完成，请稍候再试');
+      var locHref = '';
+      try { locHref = idoc.location.href; } catch (eLoc) {}
+      var htmlLang = (idoc.documentElement.getAttribute('lang') || '').toLowerCase();
+      var expectEn = currentFile.indexOf('en/') === 0;
+      if (locHref && locHref.indexOf('about:srcdoc') !== 0) {
+        $('save-btn').disabled = false;
+        setStatus('已阻止保存：预览框内容不是编辑器文档', 'err');
+        alert('预览框跳转到了其他网页，已阻止保存以防覆盖错文件。正在重新载入「' + currentFile + '」。');
+        openPage(currentFile, currentLabel || currentFile);
+        return;
+      }
+      if ((expectEn && htmlLang.indexOf('en') !== 0) || (!expectEn && htmlLang.indexOf('zh') !== 0)) {
+        $('save-btn').disabled = false;
+        setStatus('已阻止保存：编辑内容语言与目标文件不一致', 'err');
+        alert('当前预览内容语言（' + (htmlLang || '未知') + '）与要保存的文件（' + currentFile + '）不一致，已阻止保存以防中英文互相覆盖。正在重新载入正确页面。');
+        openPage(currentFile, currentLabel || currentFile);
+        return;
+      }
       var clone = idoc.documentElement.cloneNode(true);
+      // Strip browser translation-extension attributes (e.g. Immersive Translate)
+      var stripImm = function (el) {
+        Array.from(el.attributes || []).forEach(function (at) {
+          if (/^data-immersive-translate/i.test(at.name)) el.removeAttribute(at.name);
+        });
+      };
+      stripImm(clone);
+      clone.querySelectorAll('*').forEach(stripImm);
       // Remove editing-only helpers
       clone.querySelectorAll('base').forEach(function (n) { n.remove(); });
       clone.querySelectorAll('#omni-admin-css').forEach(function (n) { n.remove(); });
@@ -1314,6 +1431,7 @@ iframe{width:100%;height:100%;border:0;display:block}
       }
       originalDocHtml = fullHtml;
       currentMainHtml = mainHtml;
+      originalMainHtml = mainHtml;
       history = [mainHtml]; hi = 0;
       pendingUploads = [];
       dirty = false;
@@ -1340,7 +1458,7 @@ iframe{width:100%;height:100%;border:0;display:block}
     document.querySelector('#app-view > .layout').style.display = '';
   }
   $('visitors-top-btn').onclick = function () {
-    if (dirty && !confirm('当前页面有未保存的修改，查看统计后再回来不会自动保存。确定切换吗？')) return;
+    if (hasUnsavedChanges() && !confirm('当前页面有未保存的修改，查看统计后再回来不会自动保存。确定切换吗？')) return;
     showVisitorsView();
   };
   $('vis-back-btn').onclick = hideVisitorsView;
