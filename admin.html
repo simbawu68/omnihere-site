@@ -418,11 +418,13 @@ iframe{width:100%;height:100%;border:0;display:block}
     ];
   }
 
-  function thumbFig(thumb, lang) {
+  var CARD_IMG_POS = { p23: 'center 8%', p05: 'center 8%', p11: 'center 6%', p08: 'center 8%', p10: 'left center' };
+  function thumbFig(thumb, lang, pos) {
     if (!thumb) return '';
     var src = thumb;
     if (lang === 'en' && src.indexOf('/') !== 0) src = '/' + src;
-    return '<figure><img src="' + escH(src) + '" loading="lazy" alt=""></figure>';
+    var st = pos ? (' style="object-position:' + escH(pos) + '"') : '';
+    return '<figure><img src="' + escH(src) + '" loading="lazy" alt=""' + st + '></figure>';
   }
   function secOrderJs(sections) {
     function isInd(S) { return Number(S.id) === 7 || S.title_zh === '独立收录' || S.title === '独立收录'; }
@@ -484,7 +486,7 @@ iframe{width:100%;height:100%;border:0;display:block}
       var href = lang === 'zh' ? page : ('/en/' + page);
       var sid = P.section_id || '';
       return '<a class="proj-card" href="' + escH(href) + '" data-section="' + escH(String(sid)) + '">' +
-        thumbFig(P.thumb, lang) + '<div class="proj-card-body"><div class="proj-meta">' +
+        thumbFig(P.thumb, lang, CARD_IMG_POS[P.id] || '') + '<div class="proj-card-body"><div class="proj-meta">' +
         escH(meta) + '</div><h3>' + escH(title) + '</h3></div></a>';
     });
     return '<div class="proj-list">' + out.join('') + '</div>';

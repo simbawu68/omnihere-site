@@ -28,10 +28,10 @@ h3{font-size:18px;margin:0 0 6px;line-height:1.45}
 .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted);
 border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:22px 0 30px}
 .meta b{color:var(--ink);font-weight:600}
-.hero{margin:0 0 34px;border-radius:12px;overflow:hidden;background:#eee9df;box-shadow:0 12px 36px rgba(45,35,20,.08)}
+.hero{margin:0 0 34px;border-radius:0;overflow:hidden;background:#eee9df;box-shadow:0 12px 36px rgba(45,35,20,.08)}
 .hero img{width:100%;max-height:640px;object-fit:cover}
 figure{margin:26px 0}
-figure img{border-radius:8px;background:#eee9df;width:100%}
+figure img{border-radius:0;background:#eee9df;width:100%}
 figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:center;line-height:1.6}
 .gallery{display:grid;gap:14px;margin:26px 0}
 .gallery.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -43,17 +43,17 @@ blockquote{margin:28px 0;padding:18px 24px;background:var(--card);border-left:4p
 border-radius:0 8px 8px 0;color:#3d3831;font-size:15.5px}
 blockquote cite{display:block;text-align:right;font-size:13px;color:var(--muted);font-style:normal;margin-top:8px}
 .video{margin:30px 0}
-.video video{width:100%;border-radius:8px;background:#1b1a18}
-.video.placeholder .ph-inner{aspect-ratio:16/9;border:1px dashed #c9c0b1;border-radius:8px;
+.video video{width:100%;border-radius:0;background:#1b1a18}
+.video.placeholder .ph-inner{aspect-ratio:16/9;border:1px dashed #c9c0b1;border-radius:0;
 display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);background:#f2eee6}
 .ph-icon{font-size:26px;color:var(--red)}
 .video.placeholder small{font-size:12px}
 .proj-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px;margin:20px 0}
-.proj-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;
+.proj-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:0;
 overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
 .proj-card:hover{transform:translateY(-3px);border-color:#d8b5a8;box-shadow:0 10px 26px rgba(45,35,20,.08)}
-.proj-card figure{margin:0;width:100%;aspect-ratio:1/1;overflow:hidden;background:#eee9df}
-.proj-card figure img{width:100%;height:100%;object-fit:cover;object-position:center 28%;border-radius:0}
+.proj-card figure{margin:0;width:100%;aspect-ratio:4/3;overflow:hidden;background:#eee9df}
+.proj-card figure img{width:100%;height:100%;object-fit:cover;object-position:center 22%;border-radius:0}
 .proj-card-body{padding:12px 14px 14px}
 .proj-meta{font-size:11.5px;color:var(--muted);letter-spacing:.02em;margin-bottom:4px;line-height:1.45}
 .proj-card h3{font-size:15px;margin:0;line-height:1.45;font-weight:700}
@@ -66,7 +66,7 @@ border-radius:99px;padding:6px 14px;cursor:pointer}
 .proj-reset:hover{background:#f6dcd4}
 td strong{font-weight:700;color:var(--ink)}
 .line-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:26px 0}
-.line-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}
+.line-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:0;overflow:hidden;transition:.2s}
 .line-card:hover{transform:translateY(-2px);border-color:#d8b5a8;box-shadow:0 10px 26px rgba(45,35,20,.07)}
 .line-card figure{margin:0;height:190px;overflow:hidden}
 .line-card img{width:100%;height:100%;object-fit:cover;border-radius:0}
@@ -84,9 +84,10 @@ td strong{font-weight:700;color:var(--ink)}
 .members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}
 .member{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
 .member .top{display:flex;gap:16px;align-items:flex-start}
-.member .portrait{width:86px;height:86px;flex:none;border-radius:8px;overflow:hidden;background:#eee9df}
+.member .portrait{width:86px;height:86px;flex:none;border-radius:50%;overflow:hidden;background:#eee9df}
 .member .portrait figure{margin:0;width:100%;height:100%}
-.member .portrait img{width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:0}
+.member .portrait img{width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:50%}
+main img{border-radius:0}
 .member h3{margin:0 0 2px;font-size:19px}
 .member .role{font-size:12px;color:var(--red);font-weight:600;line-height:1.5}
 .member p{font-size:14px;margin:10px 0 0;line-height:1.8}
@@ -109,7 +110,7 @@ display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .sec-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:14px;align-items:start;margin:8px 0 0;padding-top:6px}
 .sec-item{position:relative;display:block;width:100%;background:none;border:0;padding:0;margin:0;
 font:inherit;color:inherit;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
-.sec-sq{display:block;width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#eee9df;
+.sec-sq{display:block;width:100%;aspect-ratio:1/1;border-radius:0;overflow:hidden;background:#eee9df;
 border:1px solid var(--line);box-shadow:0 3px 12px rgba(45,35,20,.06);
 transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
 .sec-sq img{width:100%;height:100%;object-fit:cover;border-radius:0;display:block}
@@ -138,7 +139,7 @@ transform:translateX(-50%) translateY(4px);transition:opacity .18s ease,transfor
 .sec-panel{display:flex;gap:22px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
 border-left:4px solid var(--red);border-radius:14px;padding:20px 22px;margin:18px 0 6px;
 box-shadow:0 8px 24px rgba(45,35,20,.05)}
-.sec-panel-fig{display:block;width:196px;height:196px;flex:none;border-radius:10px;overflow:hidden;background:#eee9df}
+.sec-panel-fig{display:block;width:196px;height:196px;flex:none;border-radius:0;overflow:hidden;background:#eee9df}
 .sec-panel-fig img{width:100%;height:100%;object-fit:cover;border-radius:0;display:block}
 .sec-panel-txt{flex:1;min-width:0}
 .sec-panel-kicker{font-size:12.5px;color:var(--red);font-weight:700;letter-spacing:.04em}
@@ -160,7 +161,7 @@ border-radius:99px;padding:7px 14px;cursor:pointer}
 .contact-panel a.c-item:hover{background:#f3efe6}
 .c-ico{width:26px;height:26px;flex:none;display:flex;align-items:center;justify-content:center}
 .wx-box{margin-top:6px;padding:10px 8px 4px;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center}
-.wx-box img{width:104px;height:104px;border-radius:6px;object-fit:contain;background:#fff}
+.wx-box img{width:104px;height:104px;border-radius:0;object-fit:contain;background:#fff}
 .wx-t{font-size:14px;margin:4px 0 2px}
 .wx-box small{display:block;color:var(--muted);font-size:12px;line-height:1.4}
 
@@ -186,7 +187,7 @@ border-radius:99px;padding:7px 14px;cursor:pointer}
 @media(max-width:540px){
  .sec-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-</style></head><body><header><div class="nav"><a class="brand" href="index.html">咩都有 <small>OMNI-HERE ART GROUP</small></a><nav class="nav-links"><a href="index.html" id="nav-home" class="on">项目</a><a href="about.html" id="nav-about">成员与简历</a><span class="contact-wrap"><button type="button" class="contact-btn" id="contact-btn" aria-expanded="false">联系我们</button><div class="contact-panel" id="contact-panel"><a class="c-item" href="https://www.xiaohongshu.com/user/profile/6003b45a0000000001003d13" target="_blank" rel="noopener"><span class="c-ico"><svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#ff2442"/><text x="12" y="16.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="sans-serif">红</text></svg></span><span>小红书</span></a><a class="c-item" href="https://www.instagram.com/omnihere_artgroup/" target="_blank" rel="noopener"><span class="c-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d64578" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#d64578" stroke="none"/></svg></span><span>Instagram</span></a><div class="wx-box"><div><span class="c-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="#07c160"><path d="M9.5 4C5.4 4 2 6.7 2 10c0 1.9 1 3.5 2.6 4.6L4 16.8l2.5-1.2c.9.3 1.9.4 3 .4h.4c-.2-.5-.4-1.1-.4-1.7 0-3.3 3.1-6 7-6h.4C16.4 5.9 13.2 4 9.5 4zm-2.6 4.6c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1-.5 1.1-1.1 1.1zm5.2 0c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1-.5 1.1-1.1 1.1zM16.5 11c-3.6 0-6.5 2.3-6.5 5.1s2.9 5.1 6.5 5.1c.8 0 1.6-.1 2.3-.3l2.2 1-.5-1.8c1.2-.9 2-2.1 2-3.6 0-2.9-2.9-5.5-6-5.5zm-2.2 4c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9zm4.4 0c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z"/></svg></span><div class="wx-t">微信公众号</div><small>咩都有工作室</small></div><img src="assets/wechat-qr.jpg" alt="咩都有工作室微信公众号二维码"></div></div></span><span class="lang-sw"><span>中</span><span>/</span><a href="/en/line-2">EN</a></span></nav></div></header><main><div class="crumb"><a href="index.html">板块</a> / 左滩：水面之下</div><p>受二高表演「左滩计划 Creative LAB 2024—青年创作实验室」邀约，从沙头迁移到龙江左滩村。不直接介入，而是潜入日常生活底部，以水为感知媒介，把身体参与的玩乐提炼为工作方法。</p><div class="meta"><span><b>时间</b> 2024.9—2025.7</span><span><b>地点</b> 佛山顺德龙江镇左滩村 · 二高表演·南方舞馆</span><span><b>关键词</b> 江与水 · 身体与触觉 · 混凝土的策略 · 对照组研究</span><span><b>项目</b> 5 个</span></div><div class="hero"><figure><img src="assets/articles/a13/img_02.jpg" loading="lazy" alt="驻地展览「水面之下」海报"><figcaption>驻地展览「水面之下」海报</figcaption></figure></div><h2>01 / 把两地观察作为对照组</h2><p>「届时，小组将围绕咩都有工作室（左滩分部）开启一系列的社区观察、公共活动及创作实践。」在左滩村的几次初步观察中，小组发现「村内事务、居民日常生计与娱乐总是围绕『江』展开的，这条江也理所应当地为村落气质的生成奠定了基调」。</p><p>「在本次小组即将开始的左滩驻留中，咩都有小组将延续此前于均安沙头社区驻地研究的问题和方法，计划把两地的观察所得作为对照组进行并行研究。」舞者煎锅（李润坚）作为新成员加入，为工作带来身体角度的新视角，「身体与触觉」由此成为新的研究关键词。</p><h2>02 / 潜入日常生活底部</h2><p>「展览以『水面之下』为题，隐喻着小组在左滩驻留期间的工作方法——不直接介入，而是潜入日常生活底部，以水为感知媒介，去理解驻地中人与事件交织的复杂网络。」小组经历了从岸边游荡观察到身体进入江体、亲身参与水的行动的转变，并把口述信息作为江边居民累积的「水的策略」进行解读。</p><p>在追踪口述信息中的高频事件与关键词时，小组梳理出四条材料的线索：蚕丝—头发—沙子—水泥，把这种混合且充满韧性的发展逻辑总结为「混凝土的策略」。两场公开工作坊「摸一条鱼」「蚊子的风景区」、驻地展览「水面之下」与广美方法分享，都是这条线索上的具体展开。</p><section class="sec-projects"><h2>收录项目</h2><!--SECTION_PROJECTS--><div class="proj-list"><a class="proj-card" href="p09.html" data-section="2"><figure><img src="assets/articles/a13/img_02.jpg" loading="lazy" alt=""></figure><div class="proj-card-body"><div class="proj-meta">2025.6 · 左滩：水面之下</div><h3>驻地展览「水面之下」</h3></div></a><a class="proj-card" href="p08.html" data-section="2"><figure><img src="assets/articles/a15/img_03.jpg" loading="lazy" alt=""></figure><div class="proj-card-body"><div class="proj-meta">2025.5 · 左滩：水面之下</div><h3>Workshop Vol.02「建设一个蚊子的风景区」</h3></div></a><a class="proj-card" href="p10.html" data-section="2"><figure><img src="assets/articles/a10/img_01.jpg" loading="lazy" alt=""></figure><div class="proj-card-body"><div class="proj-meta">2025.5—8 · 左滩：水面之下</div><h3>方法分享与美术馆对谈</h3></div></a><a class="proj-card" href="p07.html" data-section="2"><figure><img src="assets/articles/a09/img_02.jpg" loading="lazy" alt=""></figure><div class="proj-card-body"><div class="proj-meta">2025.5 · 左滩：水面之下</div><h3>Workshop Vol.01「摸一条鱼」</h3></div></a><a class="proj-card" href="p06.html" data-section="2"><figure><img src="assets/articles/a09/img_06.jpg" loading="lazy" alt=""></figure><div class="proj-card-body"><div class="proj-meta">2025.1 · 左滩：水面之下</div><h3>咩都有在左滩</h3></div></a></div><!--/SECTION_PROJECTS--></section></main><footer><span>咩都有小组 · Omni-here Art Group</span><span><a href="admin.html" style="color:inherit;text-decoration:underline">后台编辑</a></span></footer><script>
+</style></head><body><header><div class="nav"><a class="brand" href="index.html">咩都有 <small>OMNI-HERE ART GROUP</small></a><nav class="nav-links"><a href="index.html" id="nav-home" class="on">项目</a><a href="about.html" id="nav-about">成员与简历</a><span class="contact-wrap"><button type="button" class="contact-btn" id="contact-btn" aria-expanded="false">联系我们</button><div class="contact-panel" id="contact-panel"><a class="c-item" href="https://www.xiaohongshu.com/user/profile/6003b45a0000000001003d13" target="_blank" rel="noopener"><span class="c-ico"><svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#ff2442"/><text x="12" y="16.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="sans-serif">红</text></svg></span><span>小红书</span></a><a class="c-item" href="https://www.instagram.com/omnihere_artgroup/" target="_blank" rel="noopener"><span class="c-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d64578" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#d64578" stroke="none"/></svg></span><span>Instagram</span></a><div class="wx-box"><div><span class="c-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="#07c160"><path d="M9.5 4C5.4 4 2 6.7 2 10c0 1.9 1 3.5 2.6 4.6L4 16.8l2.5-1.2c.9.3 1.9.4 3 .4h.4c-.2-.5-.4-1.1-.4-1.7 0-3.3 3.1-6 7-6h.4C16.4 5.9 13.2 4 9.5 4zm-2.6 4.6c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1-.5 1.1-1.1 1.1zm5.2 0c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1-.5 1.1-1.1 1.1zM16.5 11c-3.6 0-6.5 2.3-6.5 5.1s2.9 5.1 6.5 5.1c.8 0 1.6-.1 2.3-.3l2.2 1-.5-1.8c1.2-.9 2-2.1 2-3.6 0-2.9-2.9-5.5-6-5.5zm-2.2 4c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9zm4.4 0c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z"/></svg></span><div class="wx-t">微信公众号</div><small>咩都有工作室</small></div><img src="assets/wechat-qr.jpg" alt="咩都有工作室微信公众号二维码"></div></div></span><span class="lang-sw"><span>中</span><span>/</span><a href="/en/line-2">EN</a></span></nav></div></header><main><div class="crumb"><a href="index.html">板块</a> / 左滩：水面之下</div><p>受二高表演「左滩计划 Creative LAB 2024—青年创作实验室」邀约，从沙头迁移到龙江左滩村。不直接介入，而是潜入日常生活底部，以水为感知媒介，把身体参与的玩乐提炼为工作方法。</p><div class="meta"><span><b>时间</b> 2024.9—2025.7</span><span><b>地点</b> 佛山顺德龙江镇左滩村 · 二高表演·南方舞馆</span><span><b>关键词</b> 江与水 · 身体与触觉 · 混凝土的策略 · 对照组研究</span><span><b>项目</b> 5 个</span></div><div class="hero"><figure><img src="assets/articles/a13/img_02.jpg" loading="lazy" alt="驻地展览「水面之下」海报"><figcaption>驻地展览「水面之下」海报</figcaption></figure></div><h2>01 / 把两地观察作为对照组</h2><p>「届时，小组将围绕咩都有工作室（左滩分部）开启一系列的社区观察、公共活动及创作实践。」在左滩村的几次初步观察中，小组发现「村内事务、居民日常生计与娱乐总是围绕『江』展开的，这条江也理所应当地为村落气质的生成奠定了基调」。</p><p>「在本次小组即将开始的左滩驻留中，咩都有小组将延续此前于均安沙头社区驻地研究的问题和方法，计划把两地的观察所得作为对照组进行并行研究。」舞者煎锅（李润坚）作为新成员加入，为工作带来身体角度的新视角，「身体与触觉」由此成为新的研究关键词。</p><h2>02 / 潜入日常生活底部</h2><p>「展览以『水面之下』为题，隐喻着小组在左滩驻留期间的工作方法——不直接介入，而是潜入日常生活底部，以水为感知媒介，去理解驻地中人与事件交织的复杂网络。」小组经历了从岸边游荡观察到身体进入江体、亲身参与水的行动的转变，并把口述信息作为江边居民累积的「水的策略」进行解读。</p><p>在追踪口述信息中的高频事件与关键词时，小组梳理出四条材料的线索：蚕丝—头发—沙子—水泥，把这种混合且充满韧性的发展逻辑总结为「混凝土的策略」。两场公开工作坊「摸一条鱼」「蚊子的风景区」、驻地展览「水面之下」与广美方法分享，都是这条线索上的具体展开。</p><section class="sec-projects"><h2>收录项目</h2><!--SECTION_PROJECTS--><div class="proj-list"><a class="proj-card" href="p09.html" data-section="2"><figure><img src="assets/articles/a13/img_02.jpg" loading="lazy" alt=""></figure><div class="proj-card-body"><div class="proj-meta">2025.6 · 左滩：水面之下</div><h3>驻地展览「水面之下」</h3></div></a><a class="proj-card" href="p08.html" data-section="2"><figure><img src="assets/articles/a15/img_03.jpg" loading="lazy" alt="" style="object-position:center 8%"></figure><div class="proj-card-body"><div class="proj-meta">2025.5 · 左滩：水面之下</div><h3>Workshop Vol.02「建设一个蚊子的风景区」</h3></div></a><a class="proj-card" href="p10.html" data-section="2"><figure><img src="assets/articles/a10/img_01.jpg" loading="lazy" alt="" style="object-position:left center"></figure><div class="proj-card-body"><div class="proj-meta">2025.5—8 · 左滩：水面之下</div><h3>方法分享与美术馆对谈</h3></div></a><a class="proj-card" href="p07.html" data-section="2"><figure><img src="assets/articles/a09/img_02.jpg" loading="lazy" alt=""></figure><div class="proj-card-body"><div class="proj-meta">2025.5 · 左滩：水面之下</div><h3>Workshop Vol.01「摸一条鱼」</h3></div></a><a class="proj-card" href="p06.html" data-section="2"><figure><img src="assets/articles/a09/img_06.jpg" loading="lazy" alt=""></figure><div class="proj-card-body"><div class="proj-meta">2025.1 · 左滩：水面之下</div><h3>咩都有在左滩</h3></div></a></div><!--/SECTION_PROJECTS--></section></main><footer><span>咩都有小组 · Omni-here Art Group</span><span><a href="admin.html" style="color:inherit;text-decoration:underline">后台编辑</a></span></footer><script>
 document.addEventListener('click',function(e){
  var btn=e.target.closest('#contact-btn');
  var panel=document.getElementById('contact-panel');
@@ -205,7 +206,7 @@ document.addEventListener('click',function(e){
  var box=document.createElement('div');
  box.style.cssText='position:fixed;inset:0;background:rgba(18,16,14,.9);z-index:99;display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out';
  var big=document.createElement('img'); big.src=im.src;
- big.style.cssText='max-width:96%;max-height:94%;object-fit:contain;border-radius:4px';
+ big.style.cssText='max-width:96%;max-height:94%;object-fit:contain;border-radius:0';
  box.appendChild(big); box.onclick=function(){document.body.removeChild(box)};
  document.body.appendChild(box);
 });
